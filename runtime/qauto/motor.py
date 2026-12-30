@@ -131,7 +131,8 @@ def arrancar(run_dir, pedido: dict, limite_usd: float, secreto: str | None = Non
     (run / "_control_stop").unlink(missing_ok=True)
     (run / "_motor").mkdir(exist_ok=True)
     entorno = {k: v for k, v in os.environ.items() if k not in _NO_HEREDAR}
-    entorno |= {"PYTHONUTF8": "1", "PATH": str(Path(sys.executable).parent) + os.pathsep + entorno.get("PATH", "")}
+    entorno |= {"PYTHONUTF8": "1", "PYTHONPATH": str(RAIZ / "runtime"),
+                "PATH": str(Path(sys.executable).parent) + os.pathsep + entorno.get("PATH", "")}
     if secreto:
         entorno["QAUTO_SECRETO"] = secreto
     pedido = {**pedido, "con_secreto": bool(secreto)}
