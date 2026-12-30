@@ -10,5 +10,6 @@ cd runtime
 python -m qauto panel
 ```
 
-Está en `http://127.0.0.1:8765/`. Solo se puede abrir desde este ordenador. Desde ahí
-se arranca Claude Code, así que esta conversación no tiene que hacer nada más.
+Está en `http://127.0.0.1:8765/`. Solo se puede abrir desde este ordenador. La persona
+elige ahí qué quiere probar, lo repasa y pulsa **Arrancar**. No rellenes ni arranques nada
+por ella: esta conversación acaba al darle la dirección.

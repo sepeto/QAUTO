@@ -1,0 +1,9 @@
+{"en": "2026-12-30T09:07:00+00:00", "fase": "1", "agente": "director", "salida": "Entorno listo. Falta k6: no se medirá con varios usuarios."}
+{"en": "2026-12-30T09:12:00+00:00", "fase": "2", "agente": "qauto-cartografo", "salida": "mapa.json: 7 pantallas"}
+{"en": "2026-12-30T09:14:00+00:00", "fase": "3", "agente": "qauto-explorador", "salida": "journeys.json: 8 recorridos, 1 esencial"}
+{"en": "2026-12-30T09:15:00+00:00", "fase": "4.2", "agente": "qauto-auditor", "salida": "Carga 82; seguridad y accesibilidad sin nota"}
+{"en": "2026-12-30T09:33:00+00:00", "fase": "4.1", "agente": "qauto-probador", "salida": "8 pruebas: 3 pasan y 5 fallan"}
+{"en": "2026-12-30T09:43:00+00:00", "fase": "5", "agente": "qauto-abogado-del-diablo", "salida": "6 hallazgos atacados, 1 retirado"}
+{"en": "2026-12-30T09:47:00+00:00", "fase": "6", "agente": "qauto-juez", "salida": "8 pruebas puntuadas"}
+{"en": "2026-12-30T09:49:00+00:00", "fase": "7", "agente": "qauto-respondedor-ciego", "salida": "5 de 5 respuestas cuadran"}
+{"en": "2026-12-30T09:50:00+00:00", "fase": "8", "agente": "director", "salida": "Informe y retrospectiva escritos"}

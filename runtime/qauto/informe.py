@@ -150,16 +150,25 @@ def datos(run_dir, provisional: bool | None = None) -> dict:
     previa = indice.anterior_de(run)
     return {"run": run.name, "web": run.resolve().parent.name, "objetivo": est.get("objetivo"),
             "profundidad": est.get("profundidad"), "preset": est.get("preset"), "relato": r,
+            "estilo": ((_leer(run, "motor.json") or {}).get("pedido") or {}).get("estilo"),
             "fases": resumen_fases(run), "jueces": JUECES, "archivos": archivos(run),
             "comparacion": indice.comparar(previa, run) if previa else None}
+
+
+# familia, fichero, pesos que cubre. Todas con licencia OFL, recortadas a español. Las dos «QAuto»
+# son Bowlby One y Marcellus: su licencia pide otro nombre al modificarlas.
+FUENTES = (("Geist", "geist.woff2", "100 900"), ("Manrope", "manrope.woff2", "800"), ("Michroma", "michroma.woff2", "400"),
+           ("Bodoni Moda", "bodoni.woff2", "700"), ("Archivo", "archivo.woff2", "800"), ("Martian Mono", "martian.woff2", "600"),
+           ("Tilt Neon", "tiltneon.woff2", "400"), ("Chakra Petch", "chakra.woff2", "600"), ("Fredoka", "fredoka.woff2", "600"),
+           ("QAuto Brutal", "bowlby.woff2", "400"), ("QAuto Esmeralda", "marcellus.woff2", "400"))
 
 
 def fuentes_css() -> str:
     def b64(n):
         return base64.b64encode((WEB / "fuentes" / n).read_bytes()).decode("ascii")
-    return "".join(f"@font-face{{font-family:{fam};src:url(data:font/woff2;base64,{b64(f)}) format('woff2');"
+    return "".join(f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{b64(f)}) format('woff2');"
                    f"font-weight:{peso};font-display:swap}}"
-                   for fam, f, peso in (("Unbounded", "unbounded.woff2", "200 900"), ("Geist", "geist.woff2", "100 900")))
+                   for fam, f, peso in FUENTES)
 
 
 def pagina(titulo: str, guion: str, datos_pagina=None) -> str:
@@ -168,13 +177,13 @@ def pagina(titulo: str, guion: str, datos_pagina=None) -> str:
     t = re.sub(r"[<>&]", "", titulo)
     # «<» escapado: un </script> dentro de un dato no puede cerrar la etiqueta.
     d = json.dumps(datos_pagina, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    return ('<!doctype html><html lang="es"><head><meta charset="utf-8">'
+    return ('<!doctype html><html lang="es" data-e="aurora"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f"<title>{t}</title><style>{fuentes_css()}{lee('qauto.css')}</style></head><body>"
             '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div id="app"></div>'
             "<noscript>Este informe necesita JavaScript para mostrarse.</noscript>"
             f'<script type="application/json" id="datos">{d}</script>'
-            f"<script>{lee('comun.js')}\n{lee(guion)}</script></body></html>")
+            f"<script>{lee('logos.js')}\n{lee('comun.js')}\n{lee(guion)}</script></body></html>")
 
 
 def escribir(run_dir, provisional: bool | None = None) -> Path:

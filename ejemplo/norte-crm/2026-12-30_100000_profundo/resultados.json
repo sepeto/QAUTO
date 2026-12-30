@@ -1,0 +1,575 @@
+{
+ "esquema": 4,
+ "resultados": [
+  {
+   "test": "A-01-contestar",
+   "veredicto": "pasa",
+   "tipo": "mixto",
+   "evidencia": [
+    {
+     "paso": "Dado que tres talleres esperan respuesta",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": 6.5,
+     "esperado": "El menú dice 3",
+     "ocurrido": "El menú dice 3",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Cuando abro el que más tiempo lleva esperando",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": 8.9,
+     "esperado": "Se abre Taller Brújula con su mensaje",
+     "ocurrido": "Se abre Taller Brújula, con su mensaje a la vista",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Y le contesto",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": 11.6,
+     "esperado": "La respuesta aparece en la conversación",
+     "ocurrido": "Aparece «Sí, el jueves a las 10 me va bien.»",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Entonces deja de contar como pendiente",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": 14.5,
+     "esperado": "El menú baja a 2 y el taller pierde la marca «Contesta tú»",
+     "ocurrido": "El menú dice 2 y la marca ya no está",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Y la respuesta sigue ahí al recargar",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": 16.9,
+     "esperado": "La respuesta sigue en la ficha",
+     "ocurrido": "Sigue: «Sí, el jueves a las 10 me va bien.»",
+     "estado": "pasa"
+    }
+   ],
+   "juicio": {
+    "metricas": {
+     "credibilidad": {
+      "valor": 100,
+      "banda": 100,
+      "anclaje_citado": "El veredicto se demuestra con evidencia directa y una comprobación de backend."
+     },
+     "impacto": {
+      "valor": 100,
+      "banda": 100,
+      "anclaje_citado": "Rompe el recorrido crítico del que depende el negocio (conversión, alta, pago)."
+     },
+     "claridad": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+     }
+    },
+    "metodo": "Demuestra que el aviso baja y que la respuesta sobrevive a una recarga. No demuestra que el mensaje llegue al otro lado: el envío está simulado.",
+    "nota": 95.0,
+    "procedencia": "qauto-juez",
+    "pesos_de": "conocimiento/calibracion.json",
+    "avisos": []
+   },
+   "hero": true,
+   "titulo": "Contesto y el aviso se quita",
+   "criterio_aceptacion": "Al contestar a quien espera, el aviso se quita solo y la respuesta queda guardada.",
+   "pasos_bdd": [
+    "Dado que tres talleres esperan respuesta",
+    "Cuando abro el que más tiempo lleva esperando",
+    "Y le contesto",
+    "Entonces deja de contar como pendiente",
+    "Y la respuesta sigue ahí al recargar"
+   ],
+   "video": "videos/A-01-contestar.webm",
+   "seccion": "ficha",
+   "tipo_seccion": "formulario",
+   "estado_breve": "✓ Al contestar, el aviso se quita y la respuesta queda guardada"
+  },
+  {
+   "test": "A-02-orden-de-espera",
+   "veredicto": "falla",
+   "tipo": "mixto",
+   "evidencia": [
+    {
+     "paso": "Dado que Taller Brújula espera desde hace tres días",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "Va el primero en Inicio",
+     "ocurrido": "Va el primero",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Cuando vuelve a escribir para insistir",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "El mensaje se guarda",
+     "ocurrido": "Guardado",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Entonces sigue el primero",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "Taller Brújula sigue el primero",
+     "ocurrido": "Baja al tercer puesto y su etiqueta dice «hace 1 minuto»",
+     "estado": "falla"
+    }
+   ],
+   "titulo": "Quien más espera sale primero",
+   "criterio_aceptacion": "En Inicio, quien más tiempo lleva sin respuesta va siempre el primero.",
+   "pasos_bdd": [
+    "Dado que Taller Brújula espera desde hace tres días",
+    "Cuando vuelve a escribir para insistir",
+    "Entonces sigue el primero"
+   ],
+   "seccion": "inicio",
+   "tipo_seccion": "listado",
+   "hero": false,
+   "video": null,
+   "estado_breve": "✗ Quien insiste baja puestos",
+   "clasificacion_fallo": "producto",
+   "juicio": {
+    "metricas": {
+     "credibilidad": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "El veredicto está respaldado por evidencia directa y reproducible."
+     },
+     "impacto": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "Afecta a un recorrido principal del negocio."
+     },
+     "claridad": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+     }
+    },
+    "metodo": "Demuestra el cambio de orden con tres talleres. No dice cuánto molesta con pocas conversaciones.",
+    "nota": 75.0,
+    "procedencia": "qauto-juez",
+    "pesos_de": "conocimiento/calibracion.json",
+    "avisos": []
+   }
+  },
+  {
+   "test": "A-03-escribe-un-cliente",
+   "veredicto": "falla",
+   "tipo": "mixto",
+   "evidencia": [
+    {
+     "paso": "Dado que Ruedas Alba está marcado como Cliente",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "La ficha dice Cliente",
+     "ocurrido": "La ficha dice Cliente",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Cuando escribe un mensaje",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "El mensaje se guarda y se avisa",
+     "ocurrido": "Se guarda y sale un aviso de cuatro segundos",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Entonces cuenta como pendiente en el menú",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "El menú pasa de 3 a 4",
+     "ocurrido": "El menú sigue en 3",
+     "estado": "falla"
+    },
+    {
+     "paso": "Y aparece en Inicio",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "Sale en la lista de pendientes",
+     "ocurrido": "No sale",
+     "estado": "falla"
+    }
+   ],
+   "titulo": "Me escribe alguien que ya es cliente",
+   "criterio_aceptacion": "Cualquiera que escriba queda como pendiente hasta contestarle, sea cual sea su estado.",
+   "pasos_bdd": [
+    "Dado que Ruedas Alba está marcado como Cliente",
+    "Cuando escribe un mensaje",
+    "Entonces cuenta como pendiente en el menú",
+    "Y aparece en Inicio"
+   ],
+   "seccion": "inicio",
+   "tipo_seccion": "listado",
+   "hero": false,
+   "video": null,
+   "estado_breve": "✗ Se guarda, pero nadie queda como pendiente",
+   "clasificacion_fallo": "producto",
+   "juicio": {
+    "metricas": {
+     "credibilidad": {
+      "valor": 100,
+      "banda": 100,
+      "anclaje_citado": "El veredicto se demuestra con evidencia directa y una comprobación de backend."
+     },
+     "impacto": {
+      "valor": 100,
+      "banda": 100,
+      "anclaje_citado": "Rompe el recorrido crítico del que depende el negocio (conversión, alta, pago)."
+     },
+     "claridad": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+     }
+    },
+    "metodo": "Demuestra que el mensaje se guarda y que ninguna pantalla lo marca. Se comprobó también en los datos guardados.",
+    "nota": 95.0,
+    "procedencia": "qauto-juez",
+    "pesos_de": "conocimiento/calibracion.json",
+    "avisos": []
+   }
+  },
+  {
+   "test": "B-01-primer-saludo",
+   "veredicto": "pasa",
+   "tipo": "mixto",
+   "evidencia": [
+    {
+     "paso": "Dado un taller nuevo con móvil",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "La ficha dice Nuevo",
+     "ocurrido": "La ficha dice Nuevo",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Cuando ajusto el saludo y pulso «Enviar»",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "El texto enviado es el de la pantalla",
+     "ocurrido": "Texto idéntico",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Entonces el taller pasa a «Contactado»",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "Contactado en pantalla y en los datos guardados",
+     "ocurrido": "Contactado en los dos sitios",
+     "estado": "pasa"
+    }
+   ],
+   "titulo": "Escribo por primera vez a un taller",
+   "criterio_aceptacion": "El saludo sale al número correcto, con el texto que se ve, y el taller pasa a Contactado.",
+   "pasos_bdd": [
+    "Dado un taller nuevo con móvil",
+    "Cuando ajusto el saludo y pulso «Enviar»",
+    "Entonces el taller pasa a «Contactado»"
+   ],
+   "seccion": "ficha",
+   "tipo_seccion": "listado",
+   "hero": false,
+   "video": null,
+   "estado_breve": "✓ Número y texto correctos",
+   "clasificacion_fallo": null,
+   "juicio": {
+    "metricas": {
+     "credibilidad": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "El veredicto está respaldado por evidencia directa y reproducible."
+     },
+     "impacto": {
+      "valor": 100,
+      "banda": 100,
+      "anclaje_citado": "Rompe el recorrido crítico del que depende el negocio (conversión, alta, pago)."
+     },
+     "claridad": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+     }
+    },
+    "metodo": "Demuestra número, texto y cambio de estado. El envío real queda fuera de la prueba.",
+    "nota": 85.0,
+    "procedencia": "qauto-juez",
+    "pesos_de": "conocimiento/calibracion.json",
+    "avisos": []
+   }
+  },
+  {
+   "test": "B-02-abrir-y-no-enviar",
+   "veredicto": "falla",
+   "tipo": "mixto",
+   "evidencia": [
+    {
+     "paso": "Dado un taller nuevo",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "La ficha dice Nuevo",
+     "ocurrido": "La ficha dice Nuevo",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Cuando abro el saludo y lo cierro sin enviar",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "No se envía nada",
+     "ocurrido": "No sale ningún envío",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Entonces sigue como «Nuevo»",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "La ficha dice Nuevo",
+     "ocurrido": "Dice «Contactado» y pone un recordatorio a cinco días",
+     "estado": "falla"
+    }
+   ],
+   "titulo": "Abro el saludo y al final no lo envío",
+   "criterio_aceptacion": "Si no se envía nada, el taller sigue como Nuevo.",
+   "pasos_bdd": [
+    "Dado un taller nuevo",
+    "Cuando abro el saludo y lo cierro sin enviar",
+    "Entonces sigue como «Nuevo»"
+   ],
+   "seccion": "ficha",
+   "tipo_seccion": "listado",
+   "hero": false,
+   "video": null,
+   "estado_breve": "✗ Cuenta como contactado sin haber enviado nada",
+   "clasificacion_fallo": "producto",
+   "juicio": {
+    "metricas": {
+     "credibilidad": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "El veredicto está respaldado por evidencia directa y reproducible."
+     },
+     "impacto": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "Afecta a un recorrido principal del negocio."
+     },
+     "claridad": {
+      "valor": 100,
+      "banda": 100,
+      "anclaje_citado": "Cualquiera lo entiende y sabe exactamente qué accionar y por qué."
+     }
+    },
+    "metodo": "Demuestra el cambio de estado sin envío. No mide con qué frecuencia ocurre.",
+    "nota": 80.0,
+    "procedencia": "qauto-juez",
+    "pesos_de": "conocimiento/calibracion.json",
+    "avisos": []
+   }
+  },
+  {
+   "test": "B-03-fallo-al-guardar",
+   "veredicto": "falla",
+   "tipo": "mixto",
+   "evidencia": [
+    {
+     "paso": "Dado que el servidor responde con un error",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "Las escrituras fallan",
+     "ocurrido": "Las escrituras fallan",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Cuando cambio una nota",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "Sale un aviso claro",
+     "ocurrido": "Sale un aviso de tres segundos",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Entonces la pantalla deja claro que no está guardado",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "La nota queda marcada como pendiente",
+     "ocurrido": "La nota se ve como guardada y desaparece al recargar",
+     "estado": "falla"
+    }
+   ],
+   "titulo": "Falla el guardado",
+   "criterio_aceptacion": "Si un cambio no se guarda, la pantalla lo dice y no lo da por hecho.",
+   "pasos_bdd": [
+    "Dado que el servidor responde con un error",
+    "Cuando cambio una nota",
+    "Entonces la pantalla deja claro que no está guardado"
+   ],
+   "seccion": "ficha",
+   "tipo_seccion": "listado",
+   "hero": false,
+   "video": null,
+   "estado_breve": "✗ Parece guardado y luego se pierde",
+   "clasificacion_fallo": "producto",
+   "juicio": {
+    "metricas": {
+     "credibilidad": {
+      "valor": 100,
+      "banda": 100,
+      "anclaje_citado": "El veredicto se demuestra con evidencia directa y una comprobación de backend."
+     },
+     "impacto": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "Afecta a un recorrido principal del negocio."
+     },
+     "claridad": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+     }
+    },
+    "metodo": "El fallo se provocó a propósito. Demuestra lo que hace la pantalla, no cada cuánto falla el servidor.",
+    "nota": 85.0,
+    "procedencia": "qauto-juez",
+    "pesos_de": "conocimiento/calibracion.json",
+    "avisos": []
+   }
+  },
+  {
+   "test": "C-01-movil-ficha",
+   "veredicto": "falla",
+   "tipo": "mixto",
+   "evidencia": [
+    {
+     "paso": "Dado que he bajado por la lista en el móvil",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "La lista baja",
+     "ocurrido": "La lista baja",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Cuando toco un taller",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "Se abre su ficha",
+     "ocurrido": "Se abre su ficha",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Entonces veo su nombre sin moverme",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "El nombre está a la vista",
+     "ocurrido": "Se abre a media página, sin el nombre",
+     "estado": "falla"
+    }
+   ],
+   "titulo": "Abro un taller desde el móvil",
+   "criterio_aceptacion": "La ficha se abre desde arriba, con el nombre a la vista.",
+   "pasos_bdd": [
+    "Dado que he bajado por la lista en el móvil",
+    "Cuando toco un taller",
+    "Entonces veo su nombre sin moverme"
+   ],
+   "seccion": "movil-ficha",
+   "tipo_seccion": "listado",
+   "hero": false,
+   "video": null,
+   "estado_breve": "✗ La ficha se abre a media página",
+   "clasificacion_fallo": "producto",
+   "juicio": {
+    "metricas": {
+     "credibilidad": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "El veredicto está respaldado por evidencia directa y reproducible."
+     },
+     "impacto": {
+      "valor": 50,
+      "banda": 50,
+      "anclaje_citado": "Afecta a un recorrido secundario con alternativa."
+     },
+     "claridad": {
+      "valor": 100,
+      "banda": 100,
+      "anclaje_citado": "Cualquiera lo entiende y sabe exactamente qué accionar y por qué."
+     }
+    },
+    "metodo": "Se probó en un móvil simulado de 390 píxeles, no en un teléfono real.",
+    "nota": 70.0,
+    "procedencia": "qauto-juez",
+    "pesos_de": "conocimiento/calibracion.json",
+    "avisos": []
+   }
+  },
+  {
+   "test": "C-02-exportar",
+   "veredicto": "pasa",
+   "tipo": "mixto",
+   "evidencia": [
+    {
+     "paso": "Dado un filtro que deja dos talleres",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "Se ven dos filas",
+     "ocurrido": "Se ven dos filas",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Cuando pulso «Exportar»",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "Se descarga un fichero",
+     "ocurrido": "Se descarga un fichero",
+     "estado": "pasa"
+    },
+    {
+     "paso": "Entonces lleva las mismas filas, con sus tildes",
+     "captura": "capturas/ejemplo.webp",
+     "t_video": null,
+     "esperado": "Las mismas dos filas",
+     "ocurrido": "Las mismas dos filas, tildes correctas",
+     "estado": "pasa"
+    }
+   ],
+   "titulo": "Exporto lo que estoy viendo",
+   "criterio_aceptacion": "El fichero lleva exactamente las filas de la pantalla.",
+   "pasos_bdd": [
+    "Dado un filtro que deja dos talleres",
+    "Cuando pulso «Exportar»",
+    "Entonces lleva las mismas filas, con sus tildes"
+   ],
+   "seccion": "conversaciones",
+   "tipo_seccion": "listado",
+   "hero": false,
+   "video": null,
+   "estado_breve": "✓ El fichero es fiel",
+   "clasificacion_fallo": null,
+   "juicio": {
+    "metricas": {
+     "credibilidad": {
+      "valor": 100,
+      "banda": 100,
+      "anclaje_citado": "El veredicto se demuestra con evidencia directa y una comprobación de backend."
+     },
+     "impacto": {
+      "valor": 50,
+      "banda": 50,
+      "anclaje_citado": "Afecta a un recorrido secundario con alternativa."
+     },
+     "claridad": {
+      "valor": 75,
+      "banda": 75,
+      "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+     }
+    },
+    "metodo": "Se comparó fila a fila lo descargado con lo que había en pantalla.",
+    "nota": 75.0,
+    "procedencia": "qauto-juez",
+    "pesos_de": "conocimiento/calibracion.json",
+    "avisos": []
+   }
+  }
+ ]
+}

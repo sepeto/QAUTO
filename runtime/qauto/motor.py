@@ -27,6 +27,11 @@ PERMITIDAS = ("Read", "Write", "Edit", "Glob", "Grep", "Agent", "Skill",
               *(f"{t}({c}:*)" for t in ("Bash", "PowerShell")
                 for c in ("python", "cd", "ls", "cat", "mkdir", "echo", "export", "curl", "head", "tail", "wc", "grep")))
 LIMITE_USD = (1.0, 200.0)
+MODELOS = ("", "opus", "sonnet", "fable")                 # vacío: el que la persona tenga puesto
+ESFUERZOS = ("", "low", "medium", "high", "xhigh")
+PERMITIDO = {"mirar": "Solo mirar: navega y lee. No envíes formularios ni crees, cambies o borres nada. El grabador ya "
+                      "corta los envíos; lo que no se pueda comprobar así va como «no_evaluado», con su motivo",
+             "probar": "Probar de verdad: puede rellenar, guardar y crear datos de prueba, que se reconozcan como tales"}
 _NO_HEREDAR = {"CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "CLAUDE_CODE_SSE_PORT", "CLAUDE_CODE_SESSION_ID", "QAUTO_SECRETO"}
 _PROCESOS: dict[int, subprocess.Popen] = {}
 _SECRETOS: dict[str, str] = {}      # solo en memoria, para tacharlos de la salida al acabar
@@ -40,7 +45,11 @@ Lee primero CLAUDE.md, .claude/skills/qauto/SKILL.md y .claude/commands/qauto-ru
 - Web: {url}
 - Nivel: {nivel}
 - Tipo de web (preset): {preset}
+- Dónde se usa: {dispositivos}. Prueba ahí los recorridos importantes, y solo ahí
+- Recorridos esenciales (los hero, en vídeo): {esenciales}
 - Qué le importa a quien la pide: {foco}
+- Qué puedes hacer: {permitido}
+- Qué NO puedes tocar: {evitar}
 
 Condiciones de este arranque:
 1. Nadie puede contestarte. No preguntes: ante una duda elige lo más prudente y anótalo en el journal.
@@ -72,6 +81,11 @@ def _origen(url: str) -> str:
     return f"{p.scheme}://{p.netloc}"
 
 
+def _aparatos(pedido: dict) -> str:
+    n = {"ordenador": "ordenador", "movil": "móvil"}
+    return " y ".join(n[x] for x in pedido.get("dispositivos") or n)
+
+
 def prompt(run_dir, pedido: dict, continuar=False) -> str:
     una = lambda s: " ".join(str(s or "").split())  # noqa: E731
     extra = ("8. Este run ya estaba empezado: lee estado.json y journal.jsonl y sigue por donde iba, "
@@ -82,6 +96,9 @@ def prompt(run_dir, pedido: dict, continuar=False) -> str:
                   "nunca la imprimas ni la escribas en un fichero.")
     return PROMPT.format(run=run_dir, url=una(pedido["url"]), nivel=pedido["profundidad"],
                          preset=pedido.get("preset") or "sin preset", origen=_origen(pedido["url"]),
+                         dispositivos=_aparatos(pedido), permitido=PERMITIDO[pedido.get("permitido") or "probar"],
+                         esenciales="; ".join(map(una, pedido.get("esenciales") or [])) or "elígelos tú, de uno a cuatro",
+                         evitar=una(pedido.get("evitar")) or "nada en concreto, además de las condiciones de abajo",
                          foco=una(pedido.get("foco")) or "no ha indicado nada; elige tú lo que más importe",
                          extra=extra)
 
@@ -89,13 +106,19 @@ def prompt(run_dir, pedido: dict, continuar=False) -> str:
 def orden(pedido: dict) -> str:
     """Lo que se copia y se pega en Claude Code si no se quiere el botón."""
     una = lambda s: " ".join(str(s or "").split())  # noqa: E731
-    foco = f" Lo que más me importa: {una(pedido['foco'])}." if una(pedido.get("foco")) else ""
+    foco = "".join(f" {t}: {una(v)}." for t, v in (
+        ("Recorridos esenciales", "; ".join(pedido.get("esenciales") or [])), ("Lo que más me importa", pedido.get("foco")),
+        ("No toques", pedido.get("evitar"))) if una(v))
+    foco = (f" Pruébala en {_aparatos(pedido)}. "
+            + ("Solo mirar: no envíes formularios ni cambies nada." if pedido.get("permitido") == "mirar"
+               else "Puedes crear datos de prueba.") + foco)
     return (f"/qauto-run {una(pedido['url'])} · nivel {pedido['profundidad']} · "
             f"preset {pedido.get('preset') or 'sin preset'}. Tengo permiso para auditar esta web.{foco}")
 
 
-def argumentos(limite_usd: float) -> list[str]:
-    return ["-p", "--output-format", "stream-json", "--verbose",
+def argumentos(limite_usd: float, modelo: str = "", esfuerzo: str = "") -> list[str]:
+    return [*(("--model", modelo) if modelo else ()), *(("--effort", esfuerzo) if esfuerzo else ()),
+            "-p", "--output-format", "stream-json", "--verbose",
             "--permission-mode", "dontAsk", "--setting-sources", "project", "--strict-mcp-config",
             "--max-budget-usd", f"{limite_usd:g}", "--allowedTools", ",".join(PERMITIDAS)]
 
@@ -135,11 +158,12 @@ def arrancar(run_dir, pedido: dict, limite_usd: float, secreto: str | None = Non
                 "PATH": str(Path(sys.executable).parent) + os.pathsep + entorno.get("PATH", "")}
     if secreto:
         entorno["QAUTO_SECRETO"] = secreto
+    entorno["QAUTO_SOLO_MIRAR"] = "1" if pedido.get("permitido") == "mirar" else ""
     pedido = {**pedido, "con_secreto": bool(secreto)}
     salida = run / "_motor" / "salida.jsonl"
     desde = salida.stat().st_size if salida.exists() else 0
     with salida.open("ab") as f:
-        p = subprocess.Popen([b, *argumentos(limite_usd)], cwd=RAIZ, env=entorno, stdin=subprocess.PIPE,
+        p = subprocess.Popen([b, *argumentos(limite_usd, pedido.get("modelo") or "", pedido.get("esfuerzo") or "")], cwd=RAIZ, env=entorno, stdin=subprocess.PIPE,
                              stdout=f, stderr=subprocess.STDOUT, start_new_session=os.name != "nt",
                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     _PROCESOS[p.pid] = p

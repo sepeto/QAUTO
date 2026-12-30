@@ -1,3 +1,5 @@
+![QAuto](docs/panel.webp)
+
 # QAuto
 
 Auditoría de webs dirigida por un agente de IA. Le das una dirección y te devuelve un
@@ -13,6 +15,16 @@ informe con **qué funciona, qué falla y cuánto te puedes fiar de cada resulta
 
 > Audita solo webs tuyas o con permiso. Puede crear datos de prueba: usa un entorno de
 > pruebas siempre que puedas.
+
+## Mira lo que vas a recibir
+
+En `ejemplo/` hay un análisis completo con **datos inventados**: el informe, sus fallos, las
+notas de los jueces y un recorrido en vídeo. Descarga el repositorio y abre
+`ejemplo/norte-crm/2026-12-30_100000_profundo/informe/index.html` con doble clic. También
+sale en el panel. Para que pese poco, repite un solo pantallazo; en uno real, cada paso
+tiene el suyo.
+
+![Un informe de ejemplo](docs/informe.webp)
 
 ## Instalar
 
@@ -51,8 +63,15 @@ cd runtime
 python -m qauto panel
 ```
 
-Se abre `http://127.0.0.1:8765/`. Escribe la dirección, elige el tipo de web y el nivel, y
-pulsa **Arrancar**. Puedes cerrar la página y también el panel: la auditoría sigue.
+Se abre `http://127.0.0.1:8765/`. Nada viene elegido y nada empieza solo:
+
+1. **La web**: dirección, tipo y, si hace falta, contraseña.
+2. **Qué probar**: ordenador, móvil o los dos; lo esencial, que irá en vídeo; lo que te preocupa.
+3. **Hasta dónde**: el nivel, si puede crear datos de prueba o solo mirar, y qué no debe tocar.
+4. **Claude Code**: modelo, esfuerzo y límite de gasto.
+
+Pulsa **Revisar**, comprueba el resumen y pulsa **Arrancar**. Claude Code hace las ocho fases
+seguidas. Puedes cerrar la página y también el panel: la auditoría sigue.
 
 | Nivel | Qué hace |
 |---|---|
@@ -61,7 +80,15 @@ pulsa **Arrancar**. Puedes cerrar la página y también el panel: la auditoría 
 | Exhaustivo | Casi todas las pantallas. Puede llevar horas |
 
 ¿Prefieres el terminal? Abre `claude` en la carpeta del proyecto y escribe
-`/qauto-run https://mi-web.com`.
+`/qauto-run https://mi-web.com`. Te preguntará lo que falte antes de empezar.
+
+### Diez estilos
+
+Arriba a la derecha, en **Estilo**, eliges el aspecto del panel y de los informes: Aurora,
+Obsidiana, Gaceta, Suizo, Terminal, Neón, Plano, Arcilla, Brutal o Esmeralda. Se recuerda
+en ese navegador.
+
+![Los diez estilos](docs/estilos.webp)
 
 ### Qué hace el botón
 
@@ -125,6 +152,7 @@ con «Lee AGENTS.md» delante.
 runtime/qauto/       el motor, el informe y el panel
 runtime/contracts/   el formato de cada fichero
 runtime/tests/       los tests de QAuto
+ejemplo/             un análisis con datos inventados
 verificar.py         comprueba que todo encaja
 ```
 

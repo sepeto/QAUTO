@@ -1,0 +1,51 @@
+{
+ "esquema": 4,
+ "scores": {
+  "ux": 76,
+  "confianza": 55,
+  "claridad": 80,
+  "adecuacion_negocio": 68
+ },
+ "por_que": {
+  "ux": "La lista y la conversación están juntas: se contesta sin cambiar de pantalla. En el móvil hay que recolocarse al abrir una ficha.",
+  "confianza": "Lo normal se guarda bien. Pero a veces la pantalla da por hecho algo que no ha pasado.",
+  "claridad": "Frases cortas y órdenes directas: «Contesta tú», «Enviar».",
+  "adecuacion_negocio": "Cumple con quien está en proceso. Deja fuera a quien ya es cliente y vuelve a escribir."
+ },
+ "evidencias": {
+  "ux": [
+   {
+    "texto": "Quien espera, a la izquierda; su conversación, a la derecha.",
+    "captura": "capturas/ejemplo.webp"
+   }
+  ],
+  "confianza": [
+   {
+    "texto": "El número del menú baja al contestar.",
+    "captura": "capturas/ejemplo.webp"
+   }
+  ],
+  "claridad": [
+   {
+    "texto": "El titular dice cuántos esperan.",
+    "captura": "capturas/ejemplo.webp"
+   }
+  ],
+  "adecuacion_negocio": [
+   {
+    "texto": "Cada taller muestra cuánto lleva esperando.",
+    "captura": "capturas/ejemplo.webp"
+   }
+  ]
+ },
+ "mejoras": {
+  "ux": "Abrir la ficha desde arriba en el móvil.",
+  "confianza": "Decir «guardado» o «contactado» solo cuando haya pasado.",
+  "claridad": "Usar los mismos nombres en el móvil y en el ordenador.",
+  "adecuacion_negocio": "Dejar como pendiente a todo el que escriba, también a los clientes."
+ },
+ "opinion": "Hace bien su trabajo principal: enseña a quién contestar y quita el aviso al hacerlo. El problema está en los bordes, justo donde se pierde gente. Antes de añadir pantallas, conviene que nadie que escriba quede fuera de los pendientes.",
+ "fiabilidad": "Es una opinión, no una medida: sale de 8 pruebas y 7 pantallas. Los mensajes son inventados y el móvil es simulado.",
+ "procedencia": "qauto-evaluador",
+ "nota_global": 70.0
+}

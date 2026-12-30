@@ -26,6 +26,7 @@ Qué hace por su cuenta:
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import sys
@@ -33,6 +34,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlsplit
 
+SOLO_MIRAR = bool(os.environ.get("QAUTO_SOLO_MIRAR"))     # lo pone el panel: la web no recibe ningún envío
 TAPA = r"""(()=>{ if(!window.Highlight||!CSS.highlights) return
 const RE=/(?<![\d.])(?:\+?34[\s.-]?)?[6789]\d(?:[\s.-]?\d){7}(?!\d)|[\w.+-]+@[\w-]+\.[\w.-]+\w/g, h=new Highlight(); CSS.highlights.set('qauto-dato',h)
 const s=new CSSStyleSheet(); s.replaceSync('::highlight(qauto-dato){color:transparent;background-color:#8b91a8}'); let pend=0
@@ -71,6 +73,7 @@ class Prueba:
     """Una prueba de navegador. Se hereda para añadir los atajos propios de cada web."""
     RUN: Path = Path(".")
     URL = ""
+    ENTRADA = r"(?!)"        # con «solo mirar», la única dirección a la que se puede enviar: la de iniciar sesión
     PERMITE = r"(?!)"        # expresión con otros orígenes permitidos (fuentes, CDN…)
     VETA = r"(?!)"           # lo que nunca se llama, aunque sea del mismo origen
     GUION = ""               # JavaScript propio que se carga antes que la página
@@ -124,7 +127,8 @@ class Prueba:
         u = route.request.url
         o = urlsplit(self.URL)
         propio = u == f"{o.scheme}://{o.netloc}" or u.startswith((f"{o.scheme}://{o.netloc}/", "data:", "blob:", "about:"))
-        if re.search(self.VETA, u) or not (propio or re.match(self.PERMITE, u)):
+        envio = SOLO_MIRAR and route.request.method not in ("GET", "HEAD", "OPTIONS") and not re.search(self.ENTRADA, u)
+        if envio or re.search(self.VETA, u) or not (propio or re.match(self.PERMITE, u)):
             self.bloqueadas.append(u)
             return route.abort()
         return route.continue_()

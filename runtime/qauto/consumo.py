@@ -155,6 +155,7 @@ def calcular(run_dir, proyectos: Path | None = None) -> dict | None:
             "tarifas": {"consultadas": PRECIOS_DEL, "por_millon": {m: dict(zip(CAMPOS, PRECIOS[m])) for m in (modelos or {i.get("model"): 0}) if m in PRECIOS}},
             "cobro": "clave_api" if i.get("apiKeySource") not in (None, "none") else "sesion_claude",
             "configuracion": {"url": p.get("url"), "nivel": p.get("profundidad"), "preset": p.get("preset"), "foco": p.get("foco"),
+                              **{k: p.get(k) for k in ("dispositivos", "permitido", "esenciales", "evitar")},
                               "con_usuario": bool(p.get("usuario")), "con_contrasena": bool(p.get("con_secreto")),
                               "limite_usd": motor.get("limite_usd"), "modelo": _modelo(i.get("model")),
                               "esfuerzo": next((t["esfuerzo"] for t in tareas if t.get("esfuerzo")), None),

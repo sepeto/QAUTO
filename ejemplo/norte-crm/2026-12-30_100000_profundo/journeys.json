@@ -1,0 +1,128 @@
+{
+ "esquema": 4,
+ "journeys": [
+  {
+   "id": "A-01-contestar",
+   "titulo": "Contesto y el aviso se quita",
+   "hero": true,
+   "criterio_aceptacion": "Al contestar a quien espera, el aviso se quita solo y la respuesta queda guardada.",
+   "pasos_bdd": [
+    "Dado que tres talleres esperan respuesta",
+    "Cuando abro el que más tiempo lleva esperando",
+    "Y le contesto",
+    "Entonces deja de contar como pendiente",
+    "Y la respuesta sigue ahí al recargar"
+   ],
+   "estados_implicados": [
+    "ficha"
+   ],
+   "tipo_seccion": "formulario"
+  },
+  {
+   "id": "A-02-orden-de-espera",
+   "titulo": "Quien más espera sale primero",
+   "hero": false,
+   "criterio_aceptacion": "En Inicio, quien más tiempo lleva sin respuesta va siempre el primero.",
+   "pasos_bdd": [
+    "Dado que Taller Brújula espera desde hace tres días",
+    "Cuando vuelve a escribir para insistir",
+    "Entonces sigue el primero"
+   ],
+   "estados_implicados": [
+    "inicio"
+   ],
+   "tipo_seccion": "listado"
+  },
+  {
+   "id": "A-03-escribe-un-cliente",
+   "titulo": "Me escribe alguien que ya es cliente",
+   "hero": false,
+   "criterio_aceptacion": "Cualquiera que escriba queda como pendiente hasta contestarle, sea cual sea su estado.",
+   "pasos_bdd": [
+    "Dado que Ruedas Alba está marcado como Cliente",
+    "Cuando escribe un mensaje",
+    "Entonces cuenta como pendiente en el menú",
+    "Y aparece en Inicio"
+   ],
+   "estados_implicados": [
+    "inicio"
+   ],
+   "tipo_seccion": "listado"
+  },
+  {
+   "id": "B-01-primer-saludo",
+   "titulo": "Escribo por primera vez a un taller",
+   "hero": false,
+   "criterio_aceptacion": "El saludo sale al número correcto, con el texto que se ve, y el taller pasa a Contactado.",
+   "pasos_bdd": [
+    "Dado un taller nuevo con móvil",
+    "Cuando ajusto el saludo y pulso «Enviar»",
+    "Entonces el taller pasa a «Contactado»"
+   ],
+   "estados_implicados": [
+    "ficha"
+   ],
+   "tipo_seccion": "listado"
+  },
+  {
+   "id": "B-02-abrir-y-no-enviar",
+   "titulo": "Abro el saludo y al final no lo envío",
+   "hero": false,
+   "criterio_aceptacion": "Si no se envía nada, el taller sigue como Nuevo.",
+   "pasos_bdd": [
+    "Dado un taller nuevo",
+    "Cuando abro el saludo y lo cierro sin enviar",
+    "Entonces sigue como «Nuevo»"
+   ],
+   "estados_implicados": [
+    "ficha"
+   ],
+   "tipo_seccion": "listado"
+  },
+  {
+   "id": "B-03-fallo-al-guardar",
+   "titulo": "Falla el guardado",
+   "hero": false,
+   "criterio_aceptacion": "Si un cambio no se guarda, la pantalla lo dice y no lo da por hecho.",
+   "pasos_bdd": [
+    "Dado que el servidor responde con un error",
+    "Cuando cambio una nota",
+    "Entonces la pantalla deja claro que no está guardado"
+   ],
+   "estados_implicados": [
+    "ficha"
+   ],
+   "tipo_seccion": "listado"
+  },
+  {
+   "id": "C-01-movil-ficha",
+   "titulo": "Abro un taller desde el móvil",
+   "hero": false,
+   "criterio_aceptacion": "La ficha se abre desde arriba, con el nombre a la vista.",
+   "pasos_bdd": [
+    "Dado que he bajado por la lista en el móvil",
+    "Cuando toco un taller",
+    "Entonces veo su nombre sin moverme"
+   ],
+   "estados_implicados": [
+    "movil-ficha"
+   ],
+   "tipo_seccion": "listado"
+  },
+  {
+   "id": "C-02-exportar",
+   "titulo": "Exporto lo que estoy viendo",
+   "hero": false,
+   "criterio_aceptacion": "El fichero lleva exactamente las filas de la pantalla.",
+   "pasos_bdd": [
+    "Dado un filtro que deja dos talleres",
+    "Cuando pulso «Exportar»",
+    "Entonces lleva las mismas filas, con sus tildes"
+   ],
+   "estados_implicados": [
+    "conversaciones"
+   ],
+   "tipo_seccion": "listado"
+  }
+ ]
+}

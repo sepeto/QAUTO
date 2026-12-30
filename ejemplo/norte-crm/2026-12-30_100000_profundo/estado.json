@@ -1,0 +1,125 @@
+{
+ "esquema": 4,
+ "run": "2026-12-30_100000_profundo",
+ "objetivo": "https://norte-crm.example/",
+ "preset": "saas-dashboard-bi",
+ "idioma": "es",
+ "tipo_run": "linea_base",
+ "profundidad": "profundo",
+ "presupuesto_eur": 25,
+ "degradaciones_vivas": [],
+ "fases": {
+  "1": {
+   "estado": "completada",
+   "artefactos": [],
+   "tokens": null,
+   "coste_eur": null,
+   "medido": true,
+   "motivo": null,
+   "degradaciones": [],
+   "abierta_en": "2026-12-30T09:07:12+00:00",
+   "cerrada_en": "2026-12-30T09:07:12+00:00"
+  },
+  "2": {
+   "estado": "completada",
+   "artefactos": [
+    "mapa.json"
+   ],
+   "tokens": null,
+   "coste_eur": null,
+   "medido": true,
+   "motivo": null,
+   "degradaciones": [],
+   "abierta_en": "2026-12-30T09:12:12+00:00",
+   "cerrada_en": "2026-12-30T09:12:12+00:00"
+  },
+  "3": {
+   "estado": "completada",
+   "artefactos": [
+    "journeys.json"
+   ],
+   "tokens": null,
+   "coste_eur": null,
+   "medido": true,
+   "motivo": null,
+   "degradaciones": [],
+   "abierta_en": "2026-12-30T09:15:02+00:00",
+   "cerrada_en": "2026-12-30T09:15:02+00:00"
+  },
+  "4.1": {
+   "estado": "completada",
+   "artefactos": [
+    "resultados.json"
+   ],
+   "tokens": null,
+   "coste_eur": null,
+   "medido": true,
+   "motivo": null,
+   "degradaciones": [],
+   "abierta_en": "2026-12-30T09:33:09+00:00",
+   "cerrada_en": "2026-12-30T09:33:09+00:00"
+  },
+  "4.2": {
+   "estado": "completada",
+   "artefactos": [],
+   "tokens": null,
+   "coste_eur": null,
+   "medido": true,
+   "motivo": null,
+   "degradaciones": [],
+   "abierta_en": "2026-12-30T09:07:24+00:00",
+   "cerrada_en": "2026-12-30T09:15:03+00:00"
+  },
+  "5": {
+   "estado": "completada",
+   "artefactos": [],
+   "tokens": null,
+   "coste_eur": null,
+   "medido": true,
+   "motivo": null,
+   "degradaciones": [],
+   "abierta_en": "2026-12-30T09:34:01+00:00",
+   "cerrada_en": "2026-12-30T09:43:04+00:00"
+  },
+  "6": {
+   "estado": "completada",
+   "artefactos": [
+    "auditoria.json",
+    "relato.json",
+    "informe/index.html"
+   ],
+   "tokens": null,
+   "coste_eur": null,
+   "medido": true,
+   "motivo": null,
+   "degradaciones": [],
+   "abierta_en": "2026-12-30T09:44:01+00:00",
+   "cerrada_en": "2026-12-30T09:44:01+00:00"
+  },
+  "7": {
+   "estado": "completada",
+   "artefactos": [],
+   "tokens": null,
+   "coste_eur": null,
+   "medido": true,
+   "motivo": null,
+   "degradaciones": [],
+   "abierta_en": "2026-12-30T09:50:23+00:00",
+   "cerrada_en": "2026-12-30T09:50:23+00:00"
+  },
+  "8": {
+   "estado": "completada",
+   "artefactos": [
+    "relato.json",
+    "informe/index.html"
+   ],
+   "tokens": null,
+   "coste_eur": null,
+   "medido": true,
+   "motivo": null,
+   "degradaciones": [],
+   "abierta_en": "2026-12-30T09:50:23+00:00",
+   "cerrada_en": "2026-12-30T09:50:23+00:00"
+  }
+ }
+}

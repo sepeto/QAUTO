@@ -1,0 +1,363 @@
+{
+ "esquema": 1,
+ "total": {
+  "tokens": {
+   "entrada": 308,
+   "cache_5m": 1644610,
+   "cache_1h": 271117,
+   "cache_leida": 15799633,
+   "salida": 306677
+  },
+  "coste_usd": 19.6867,
+  "fuente": "Claude Code"
+ },
+ "suma_tareas": {
+  "tokens": {
+   "entrada": 308,
+   "cache_5m": 1644610,
+   "cache_1h": 271117,
+   "cache_leida": 15799633,
+   "salida": 306677
+  },
+  "coste_usd": 19.6867,
+  "cuadra": true
+ },
+ "tareas": [
+  {
+   "tarea": "Dirigir la auditoría",
+   "agente": "director",
+   "fase": null,
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 39,
+   "herramientas": 120,
+   "tokens": {
+    "entrada": 78,
+    "cache_5m": 0,
+    "cache_1h": 271117,
+    "cache_leida": 7248582,
+    "salida": 67075
+   },
+   "coste_usd": 4.9605,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:06:54.024Z",
+   "fin": "2026-12-30T09:50:43.201Z"
+  },
+  {
+   "tarea": "Mapa de la web",
+   "agente": "qauto-cartografo",
+   "fase": "2",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 10,
+   "herramientas": 36,
+   "tokens": {
+    "entrada": 20,
+    "cache_5m": 93171,
+    "cache_1h": 0,
+    "cache_leida": 488201,
+    "salida": 13783
+   },
+   "coste_usd": 0.8392,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:09:07.068Z",
+   "fin": "2026-12-30T09:12:20.103Z"
+  },
+  {
+   "tarea": "Medidas de calidad no funcional",
+   "agente": "qauto-auditor",
+   "fase": "4.2",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 10,
+   "herramientas": 25,
+   "tokens": {
+    "entrada": 20,
+    "cache_5m": 53998,
+    "cache_1h": 0,
+    "cache_leida": 432049,
+    "salida": 16621
+   },
+   "coste_usd": 0.6889,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:09:15.291Z",
+   "fin": "2026-12-30T09:14:08.381Z"
+  },
+  {
+   "tarea": "Elegir recorridos a probar",
+   "agente": "qauto-explorador",
+   "fase": "3",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 9,
+   "herramientas": 24,
+   "tokens": {
+    "entrada": 18,
+    "cache_5m": 100920,
+    "cache_1h": 0,
+    "cache_leida": 493440,
+    "salida": 17102
+   },
+   "coste_usd": 0.9454,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:12:26.542Z",
+   "fin": "2026-12-30T09:14:59.209Z"
+  },
+  {
+   "tarea": "Pruebas lote A",
+   "agente": "qauto-probador",
+   "fase": "4.1",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 12,
+   "herramientas": 32,
+   "tokens": {
+    "entrada": 24,
+    "cache_5m": 199969,
+    "cache_1h": 0,
+    "cache_leida": 919867,
+    "salida": 31954
+   },
+   "coste_usd": 1.823,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:15:11.398Z",
+   "fin": "2026-12-30T09:27:04.996Z"
+  },
+  {
+   "tarea": "Pruebas lote B",
+   "agente": "qauto-probador",
+   "fase": "4.1",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 12,
+   "herramientas": 38,
+   "tokens": {
+    "entrada": 24,
+    "cache_5m": 278997,
+    "cache_1h": 0,
+    "cache_leida": 683284,
+    "salida": 36427
+   },
+   "coste_usd": 2.2603,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:15:18.480Z",
+   "fin": "2026-12-30T09:33:12.779Z"
+  },
+  {
+   "tarea": "Pruebas lote C",
+   "agente": "qauto-probador",
+   "fase": "4.1",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 14,
+   "herramientas": 38,
+   "tokens": {
+    "entrada": 28,
+    "cache_5m": 197067,
+    "cache_1h": 0,
+    "cache_leida": 1842421,
+    "salida": 42595
+   },
+   "coste_usd": 2.2058,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:15:26.567Z",
+   "fin": "2026-12-30T09:27:54.321Z"
+  },
+  {
+   "tarea": "Refutar hallazgos",
+   "agente": "qauto-abogado-del-diablo",
+   "fase": "5",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 9,
+   "herramientas": 18,
+   "tokens": {
+    "entrada": 18,
+    "cache_5m": 128691,
+    "cache_1h": 0,
+    "cache_leida": 631837,
+    "salida": 20829
+   },
+   "coste_usd": 1.1865,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:34:12.277Z",
+   "fin": "2026-12-30T09:40:23.999Z"
+  },
+  {
+   "tarea": "Puntuar las 8 pruebas",
+   "agente": "qauto-juez",
+   "fase": "6",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 15,
+   "herramientas": 54,
+   "tokens": {
+    "entrada": 32,
+    "cache_5m": 392268,
+    "cache_1h": 0,
+    "cache_leida": 2013313,
+    "salida": 22275
+   },
+   "coste_usd": 2.8096,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:34:18.353Z",
+   "fin": "2026-12-30T09:43:54.325Z"
+  },
+  {
+   "tarea": "Opinión de conjunto de la web",
+   "agente": "qauto-evaluador",
+   "fase": "6",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 7,
+   "herramientas": 22,
+   "tokens": {
+    "entrada": 14,
+    "cache_5m": 47567,
+    "cache_1h": 0,
+    "cache_leida": 277436,
+    "salida": 6991
+   },
+   "coste_usd": 0.4332,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:34:22.853Z",
+   "fin": "2026-12-30T09:35:17.091Z"
+  },
+  {
+   "tarea": "Examen a ciegas de la web",
+   "agente": "qauto-respondedor-ciego",
+   "fase": "7",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 10,
+   "herramientas": 15,
+   "tokens": {
+    "entrada": 20,
+    "cache_5m": 93383,
+    "cache_1h": 0,
+    "cache_leida": 496983,
+    "salida": 22223
+   },
+   "coste_usd": 1.0109,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:42:59.753Z",
+   "fin": "2026-12-30T09:48:33.875Z"
+  },
+  {
+   "tarea": "Cotejar el examen a ciegas",
+   "agente": "qauto-juez",
+   "fase": "7",
+   "modelos": [
+    "claude-opus-5-6"
+   ],
+   "llamadas": 6,
+   "herramientas": 15,
+   "tokens": {
+    "entrada": 12,
+    "cache_5m": 58579,
+    "cache_1h": 0,
+    "cache_leida": 272220,
+    "salida": 8802
+   },
+   "coste_usd": 0.5234,
+   "esfuerzo": "medium",
+   "ini": "2026-12-30T09:48:41.181Z",
+   "fin": "2026-12-30T09:50:06.025Z"
+  }
+ ],
+ "modelos": {
+  "claude-opus-5-6": {
+   "entrada": 308,
+   "cache_5m": 1644610,
+   "cache_1h": 271117,
+   "cache_leida": 15799633,
+   "salida": 306677,
+   "coste_usd": 19.6867
+  }
+ },
+ "tarifas": {
+  "consultadas": "2026-12-30",
+  "por_millon": {
+   "claude-opus-5-6": {
+    "entrada": 4,
+    "cache_5m": 5,
+    "cache_1h": 8,
+    "cache_leida": 0.2,
+    "salida": 20
+   }
+  }
+ },
+ "cobro": "sesion_claude",
+ "configuracion": {
+  "url": "https://norte-crm.example/",
+  "nivel": "profundo",
+  "preset": "saas-dashboard-bi",
+  "foco": "Que nadie se quede sin respuesta",
+  "con_usuario": false,
+  "con_contrasena": false,
+  "limite_usd": 25.0,
+  "modelo": "claude-opus-5-6",
+  "esfuerzo": "medium",
+  "claude_code": "2.1.358",
+  "permisos": "dontAsk",
+  "herramientas": [
+   "Read",
+   "Write",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Agent",
+   "Skill",
+   "Bash(python:*)",
+   "Bash(cd:*)",
+   "Bash(ls:*)",
+   "Bash(cat:*)",
+   "Bash(mkdir:*)",
+   "Bash(echo:*)",
+   "Bash(export:*)",
+   "Bash(curl:*)",
+   "Bash(head:*)",
+   "Bash(tail:*)",
+   "Bash(wc:*)",
+   "Bash(grep:*)",
+   "PowerShell(python:*)",
+   "PowerShell(cd:*)",
+   "PowerShell(ls:*)",
+   "PowerShell(cat:*)",
+   "PowerShell(mkdir:*)",
+   "PowerShell(echo:*)",
+   "PowerShell(export:*)",
+   "PowerShell(curl:*)",
+   "PowerShell(head:*)",
+   "PowerShell(tail:*)",
+   "PowerShell(wc:*)",
+   "PowerShell(grep:*)"
+  ],
+  "mcp": [],
+  "ordenes_denegadas": 0,
+  "arranques": 1,
+  "inicio": "2026-12-30T09:06:54.372Z",
+  "fin": "2026-12-30T09:50:43.217Z",
+  "dispositivos": [
+   "ordenador",
+   "movil"
+  ],
+  "permitido": "probar",
+  "esenciales": [
+   "Contestar a quien espera"
+  ],
+  "evitar": "La pantalla Ajustes"
+ },
+ "avisos": []
+}

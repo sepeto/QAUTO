@@ -1,4 +1,4 @@
-"""QAuto v10 — runtime determinista. Los comandos están registrados en cli.MODULOS."""
+"""QAuto v11 — runtime determinista. Los comandos están registrados en cli.MODULOS."""
 from __future__ import annotations
 
 import sys

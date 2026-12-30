@@ -77,7 +77,7 @@ def resumir_run(run_dir: Path) -> dict:
         lista = aud.get("hallazgos") or []
         for h in lista:
             sev = h.get("severidad")
-            if sev in hallazgos:
+            if sev in hallazgos and (h.get("refutacion") or {}).get("estado") != "retirado":
                 hallazgos[sev] += 1
         sin_refutar = sum(
             1 for h in lista

@@ -1,0 +1,73 @@
+{
+  "preset": "saas-dashboard-bi",
+  "escala": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "metricas_fijas": {
+    "credibilidad": {
+      "bandas": {
+        "0": "El veredicto depende por completo de una interpretación que la evidencia no muestra.",
+        "25": "El veredicto se apoya en una inferencia débil sobre el texto renderizado.",
+        "50": "El veredicto tiene evidencia parcial: una captura o una aserción, no ambas.",
+        "75": "El veredicto está respaldado por evidencia directa y reproducible.",
+        "100": "El veredicto se demuestra con evidencia directa y una comprobación de backend."
+      }
+    },
+    "impacto": {
+      "bandas": {
+        "0": "Si esto está mal, no afecta a ningún objetivo de negocio.",
+        "25": "Afecta a un caso marginal que casi nadie recorre.",
+        "50": "Afecta a un recorrido secundario con alternativa.",
+        "75": "Afecta a un recorrido principal del negocio.",
+        "100": "Rompe el recorrido crítico del que depende el negocio (conversión, alta, pago)."
+      }
+    },
+    "claridad": {
+      "bandas": {
+        "0": "Solo lo entiende quien escribió el test.",
+        "25": "Requiere conocimiento técnico para accionarlo.",
+        "50": "Un perfil técnico lo entiende; un stakeholder no.",
+        "75": "Se entiende con una lectura, incluye qué hacer.",
+        "100": "Cualquiera lo entiende y sabe exactamente qué accionar y por qué."
+      }
+    }
+  },
+  "metricas_libres": {
+    "cobertura_tras_la_sesion": {
+      "que_mide": "¿El hallazgo/test cubre de verdad lo que solo existe tras iniciar sesión, que es donde vive el valor real de un SaaS de panel?",
+      "bandas": {
+        "0": "El hallazgo se limita a páginas públicas, sin entrar nunca en la sesión autenticada.",
+        "25": "Toca la sesión de pasada (una captura tras login) sin explorar más allá de la pantalla de entrada.",
+        "50": "Cubre la vista principal tras sesión, pero no los flujos secundarios (filtrar, exportar, gestionar cuenta).",
+        "75": "Cubre la vista principal y al menos un flujo secundario relevante tras sesión.",
+        "100": "Cubre el panel principal y los flujos secundarios clave (filtrar, exportar, gestionar cuenta) con evidencia propia de cada uno."
+      }
+    },
+    "aislamiento_entre_cuentas": {
+      "que_mide": "¿Se comprobó de verdad que una cuenta no puede ver ni tocar datos de otra, o se asumió?",
+      "bandas": {
+        "0": "No se comprobó el aislamiento entre cuentas en ningún momento del run.",
+        "25": "Se asume el aislamiento por diseño del producto, sin ninguna comprobación real (ni con una segunda cuenta, ni revisando si la URL/API filtra por un identificador manipulable).",
+        "50": "Se revisaron indicios indirectos (p. ej. identificadores de recurso no consecutivos o no adivinables) pero sin probar con una segunda cuenta real.",
+        "75": "Se comprobó con una segunda cuenta de prueba que no puede ver ni editar datos de la primera en al menos una vista.",
+        "100": "Se comprobó con una segunda cuenta de prueba en varias vistas y vías (UI y API), confirmando que ningún parámetro manipulable expone datos de otra cuenta."
+      }
+    }
+  },
+  "pesos": {
+    "credibilidad": 0.3,
+    "impacto": 0.3,
+    "claridad": 0.15,
+    "cobertura_tras_la_sesion": 0.125,
+    "aislamiento_entre_cuentas": 0.125
+  },
+  "umbrales": {
+    "credibilidad_minima_para_creer_un_verde": 50,
+    "aviso_desviacion_plana": 15
+  },
+  "justificacion": "Pesos por defecto de fábrica (heredados de v1): credibilidad e impacto pesan el doble que claridad porque un hallazgo bien escrito pero sin evidencia o sin efecto en el negocio no debería salvar la nota. Edita este texto por proyecto para dejar escrito el porqué de tu propia calibración — el informe lo publica junto a la sección de credibilidad, no se queda solo en este JSON."
+}

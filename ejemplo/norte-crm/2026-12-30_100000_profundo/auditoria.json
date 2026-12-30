@@ -1,0 +1,329 @@
+{
+ "esquema": 4,
+ "objetivo": "https://norte-crm.example/",
+ "run": "2026-12-30_100000_profundo",
+ "idioma": "es",
+ "preset": "saas-dashboard-bi",
+ "profundidad": "profundo",
+ "ejes": [
+  {
+   "eje": "carga",
+   "estado": "medido",
+   "nota": 82,
+   "motor": "Lighthouse",
+   "motivo": "Simula un móvil lento con mala conexión. Una sola pasada."
+  },
+  {
+   "eje": "seguridad",
+   "estado": "medido",
+   "nota": null,
+   "motor": "qauto medida",
+   "motivo": "Sin nota: el medidor cuenta avisos, no puntúa. Falta una protección de refuerzo y no hay fallos graves."
+  },
+  {
+   "eje": "seo",
+   "estado": "no_evaluado",
+   "nota": null,
+   "motor": null,
+   "motivo": "No aplica: es una herramienta privada."
+  },
+  {
+   "eje": "accesibilidad",
+   "estado": "medido",
+   "nota": null,
+   "motor": "axe-core",
+   "motivo": "Sin nota: axe cuenta avisos, no puntúa. No se probó con lector de pantalla."
+  }
+ ],
+ "hallazgos": [
+  {
+   "id": "H01",
+   "titulo": "Un cliente que escribe no queda como pendiente",
+   "eje": "funcional",
+   "severidad": "alta",
+   "clase": "producto",
+   "descripcion": "Si escribe alguien marcado como Cliente, el mensaje se guarda y sale un aviso de unos segundos. Después nada dice que espera respuesta.",
+   "evidencia": [
+    "capturas/ejemplo.webp"
+   ],
+   "arreglo": "Contar como pendiente a cualquiera que haya escrito el último, sea cual sea su estado.",
+   "como_repetir": [
+    "Marca un taller como Cliente.",
+    "Haz que llegue un mensaje suyo.",
+    "Mira el número del menú: no cambia."
+   ],
+   "test": "A-03-escribe-un-cliente",
+   "anterior": null,
+   "refutacion": {
+    "estado": "verificado",
+    "refutadores": [
+     {
+      "lente": "reproduce",
+      "refuta": false,
+      "argumento": "Se repite con otro cliente. Con un taller interesado, en la misma prueba, el número sí sube.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     },
+     {
+      "lente": "severidad",
+      "refuta": false,
+      "argumento": "Es a quien menos conviene dejar sin contestar.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     },
+     {
+      "lente": "alcance",
+      "refuta": false,
+      "argumento": "Pasa con todos los clientes, también con los descartados.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     }
+    ],
+    "motivo_de_retirada": null
+   }
+  },
+  {
+   "id": "H02",
+   "titulo": "Quien insiste baja puestos en la lista",
+   "eje": "funcional",
+   "severidad": "media",
+   "clase": "producto",
+   "descripcion": "El tiempo de espera se cuenta desde el último mensaje. Quien vuelve a escribir pasa por detrás de quien espera desde hace menos.",
+   "evidencia": [
+    "capturas/ejemplo.webp"
+   ],
+   "arreglo": "Contar la espera desde el primer mensaje sin contestar.",
+   "como_repetir": [
+    "Elige al taller que más espera.",
+    "Haz que vuelva a escribir.",
+    "Mira Inicio: ya no está el primero."
+   ],
+   "test": "A-02-orden-de-espera",
+   "anterior": null,
+   "refutacion": {
+    "estado": "verificado",
+    "refutadores": [
+     {
+      "lente": "reproduce",
+      "refuta": false,
+      "argumento": "Ocurre en Inicio y en Conversaciones.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     },
+     {
+      "lente": "severidad",
+      "refuta": false,
+      "argumento": "Con pocas conversaciones se nota poco; con muchas, alguien se queda abajo.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     }
+    ],
+    "motivo_de_retirada": null
+   }
+  },
+  {
+   "id": "H03",
+   "titulo": "Un fallo al guardar parece guardado",
+   "eje": "funcional",
+   "severidad": "media",
+   "clase": "producto",
+   "descripcion": "Si el servidor falla, sale un aviso de tres segundos y la nota sigue en pantalla como si estuviera guardada. Al recargar, desaparece.",
+   "evidencia": [
+    "capturas/ejemplo.webp"
+   ],
+   "arreglo": "Marcar lo que no se ha guardado y ofrecer «Reintentar».",
+   "como_repetir": [
+    "Corta la conexión.",
+    "Escribe una nota.",
+    "Recarga: la nota no está."
+   ],
+   "test": "B-03-fallo-al-guardar",
+   "anterior": null,
+   "refutacion": {
+    "estado": "verificado",
+    "refutadores": [
+     {
+      "lente": "reproduce",
+      "refuta": false,
+      "argumento": "Se repite cortando la red y con un error del servidor.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     },
+     {
+      "lente": "evidencia",
+      "refuta": false,
+      "argumento": "La nota se ve en pantalla y no está en los datos guardados.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     }
+    ],
+    "motivo_de_retirada": null
+   }
+  },
+  {
+   "id": "H04",
+   "titulo": "Abrir el saludo ya cuenta como contactado",
+   "eje": "funcional",
+   "severidad": "media",
+   "clase": "producto",
+   "descripcion": "Aunque no se envíe nada, el taller pasa a Contactado y se pone un recordatorio.",
+   "evidencia": [
+    "capturas/ejemplo.webp"
+   ],
+   "arreglo": "Preguntar «¿Lo has enviado?» al volver, y no cambiar nada si la respuesta es no.",
+   "como_repetir": [
+    "Abre el saludo de un taller nuevo.",
+    "Ciérralo sin enviar.",
+    "La ficha dice «Contactado»."
+   ],
+   "test": "B-02-abrir-y-no-enviar",
+   "anterior": null,
+   "refutacion": {
+    "estado": "verificado",
+    "refutadores": [
+     {
+      "lente": "reproduce",
+      "refuta": false,
+      "argumento": "Se repite con tres talleres distintos.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     },
+     {
+      "lente": "severidad",
+      "refuta": false,
+      "argumento": "Descuadra las cifras y deja sin saludar a quien nunca recibió nada.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     }
+    ],
+    "motivo_de_retirada": null
+   }
+  },
+  {
+   "id": "H05",
+   "titulo": "En el móvil, la ficha se abre a media página",
+   "eje": "funcional",
+   "severidad": "media",
+   "clase": "producto",
+   "descripcion": "Si antes se ha bajado por la lista, la ficha hereda esa posición y no se ve a quién se va a escribir.",
+   "evidencia": [
+    "capturas/ejemplo.webp"
+   ],
+   "arreglo": "Volver arriba al abrir una ficha.",
+   "como_repetir": [
+    "En el móvil, baja por la lista.",
+    "Toca un taller.",
+    "No se ve su nombre."
+   ],
+   "test": "C-01-movil-ficha",
+   "anterior": null,
+   "refutacion": {
+    "estado": "verificado",
+    "refutadores": [
+     {
+      "lente": "reproduce",
+      "refuta": false,
+      "argumento": "Se repite con tres alturas distintas.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     },
+     {
+      "lente": "alcance",
+      "refuta": false,
+      "argumento": "Solo en el móvil. En el ordenador la ficha va al lado.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     }
+    ],
+    "motivo_de_retirada": null
+   }
+  },
+  {
+   "id": "H06",
+   "titulo": "Dos ventanas abiertas se pisan las notas",
+   "eje": "funcional",
+   "severidad": "baja",
+   "clase": "producto",
+   "descripcion": "Al escribir una nota en dos ventanas, se perdería la primera.",
+   "evidencia": [
+    "capturas/ejemplo.webp"
+   ],
+   "arreglo": "Ninguno: no era un fallo.",
+   "como_repetir": [
+    "Abre el mismo taller en dos ventanas.",
+    "Escribe en las dos."
+   ],
+   "test": "A-01-contestar",
+   "anterior": null,
+   "refutacion": {
+    "estado": "retirado",
+    "refutadores": [
+     {
+      "lente": "reproduce",
+      "refuta": true,
+      "argumento": "La segunda ventana se actualiza sola y conserva las dos notas.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     },
+     {
+      "lente": "evidencia",
+      "refuta": true,
+      "argumento": "La captura enseña los dos textos.",
+      "artefactos": [
+       "capturas/ejemplo.webp"
+      ]
+     }
+    ],
+    "motivo_de_retirada": "No se pudo reproducir: las dos ventanas se ponen al día solas."
+   }
+  },
+  {
+   "id": "AUD-01",
+   "titulo": "Poco contraste en «Contesta tú»",
+   "eje": "accesibilidad",
+   "severidad": "baja",
+   "clase": "producto",
+   "descripcion": "La etiqueta se queda algo por debajo del mínimo recomendado.",
+   "evidencia": [
+    "capturas/ejemplo.webp"
+   ],
+   "arreglo": "Oscurecer el color de la etiqueta.",
+   "como_repetir": [
+    "Mide el contraste de la etiqueta en Inicio."
+   ],
+   "test": null,
+   "anterior": null,
+   "refutacion": {
+    "estado": "inferido",
+    "refutadores": [],
+    "motivo_de_retirada": null
+   }
+  }
+ ],
+ "accesibilidad_detalle": [
+  {
+   "id": "color-contrast",
+   "help": "Contraste insuficiente entre texto y fondo",
+   "impact": "serious",
+   "nodos": 3,
+   "modulos": 1
+  }
+ ],
+ "no_me_los_creeria": [],
+ "coste_eur": null,
+ "degradaciones": [
+  "No se midió con varios usuarios a la vez: falta el medidor k6."
+ ]
+}

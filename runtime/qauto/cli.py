@@ -20,7 +20,7 @@ MODULOS = (
 
 
 def construir_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="qauto", description="QAuto v10 — runtime")
+    parser = argparse.ArgumentParser(prog="qauto", description="QAuto v11 — runtime")
     sub = parser.add_subparsers(dest="comando")
     for nombre in MODULOS:
         modulo = importlib.import_module(f".{nombre}", package="qauto")

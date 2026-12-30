@@ -7,8 +7,11 @@ aportan el criterio que el código no puede. La carpeta es autocontenida.
 ## Cómo arrancar una auditoría
 
 - **Con botón**: `/qauto-panel`, o `python -m qauto panel` desde `runtime/`.
-- **En el terminal**: `/qauto-run <url>`. Necesitas la URL, el nivel (`estandar`,
-  `profundo` o `exhaustivo`) y que confirmen que tienen permiso para auditar esa web.
+- **En el terminal**: `/qauto-run <url>`. Antes de empezar, pregunta lo que falte.
+
+**Nunca arranques una auditoría por tu cuenta.** Si alguien abre la carpeta o pide «usar
+QAuto» sin más, abre el panel: ahí elige la web, qué probar, hasta dónde y con qué límite.
+`ejemplo/` es un análisis inventado, para enseñar el resultado: no es una auditoría suya.
 
 Antes, `python -m qauto doctor --json`. Si falta Playwright, di cómo instalarlo (`README.md`).
 
@@ -39,7 +42,7 @@ las webs auditadas.
 | `runtime/qauto/prueba.py` | El grabador: captura por paso, vídeo guiado de los hero y la regla de evidencias |
 | `runtime/qauto/consumo.py` | Tokens y coste por tarea. Tarifas en `PRECIOS`: si cambian, se cambian ahí con su fecha |
 | `runtime/qauto/panel.py` | Servidor local: solo lee el disco y habla con `motor` |
-| `runtime/qauto/web/` | Estilos y pantallas, sin dependencias |
+| `runtime/qauto/web/` | Pantallas, sin dependencias. Los diez estilos están al principio de `qauto.css`; el logotipo, en `logos.js` |
 
 **Otro motor** (por ejemplo, el SDK de Anthropic en la nube) implementa `orden`,
 `arrancar`, `parar` y `estado` de `motor.py` y deja los mismos ficheros en el run. Las

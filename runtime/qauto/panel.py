@@ -66,7 +66,21 @@ def revisar_pedido(d: dict) -> dict:
         raise ValueError("Elige el tipo de web.")
     if d.get("permiso") is not True:
         raise ValueError("Confirma que tienes permiso para auditar esta web.")
+    disp = d.get("dispositivos")
+    if not isinstance(disp, list) or not disp or set(map(str, disp)) - {"ordenador", "movil"}:
+        raise ValueError("Elige dónde se usa: ordenador, móvil o los dos.")
+    if d.get("permitido") not in motor.PERMITIDO:
+        raise ValueError("Elige qué puede hacer: solo mirar o probar de verdad.")
+    esenciales = [x.strip() for x in str(d.get("esenciales") or "")[:800].splitlines() if x.strip()]
+    if len(esenciales) > 4:
+        raise ValueError("Pon como mucho cuatro recorridos esenciales.")
+    if (d.get("modelo") or "") not in motor.MODELOS or (d.get("esfuerzo") or "") not in motor.ESFUERZOS:
+        raise ValueError("Ese modelo o ese esfuerzo no están en la lista.")
     return {"url": url, "profundidad": d["profundidad"], "preset": d["preset"],
+            "dispositivos": [x for x in ("ordenador", "movil") if x in disp], "permitido": d["permitido"],
+            "esenciales": esenciales, "evitar": str(d.get("evitar") or "")[:800],
+            "modelo": d.get("modelo") or "", "esfuerzo": d.get("esfuerzo") or "",
+            "estilo": re.sub(r"[^a-z]", "", str(d.get("estilo") or ""))[:20],
             "foco": str(d.get("foco") or "")[:1500], "usuario": str(d.get("usuario") or "")[:200]}
 
 
@@ -78,6 +92,9 @@ def crear(base: Path, pedido: dict, limite: float) -> Path:
     return run
 
 
+EJEMPLO = Path(__file__).resolve().parents[2] / "ejemplo"      # un análisis inventado, para ver qué se va a encontrar
+
+
 def biblioteca(base: Path) -> dict:
     d = indice.construir(base)
     for w in d["webs"]:
@@ -87,7 +104,8 @@ def biblioteca(base: Path) -> dict:
             if a["motor"].get("estado") in ("trabajando", "interrumpido", "parado") or a["estado"] != "cerrado":
                 f = Estado.cargar(run).datos["fases"]
                 a["fases"] = [{"id": k, "nombre": NOMBRES[k], "estado": v["estado"]} for k, v in f.items()]
-    return {"webs": d["webs"], "presets": presets(), "claude": motor.disponible()}
+    ejemplo = [{**w, "ejemplo": True} for w in indice.construir(EJEMPLO)["webs"]] if EJEMPLO.is_dir() else []
+    return {"webs": d["webs"], "ejemplo": ejemplo, "presets": presets(), "claude": motor.disponible()}
 
 
 def manejador(base: Path):
@@ -120,12 +138,13 @@ def manejador(base: Path):
             return self.headers.get("Host") in validos and (
                 origen is None or origen in {f"http://{v}" for v in validos})
 
-        def _run(self, s, r) -> Path:
-            run = base / str(s) / str(r)
-            if (not dentro(run, base) or run.resolve().parent.parent != base
-                    or not (run / "estado.json").is_file()):
-                raise ValueError("No encuentro esa auditoría.")
-            return run.resolve()
+        def _run(self, s, r, ejemplo=False) -> Path:
+            for raiz in (base, *([EJEMPLO] if ejemplo else [])):
+                run = raiz / str(s) / str(r)
+                if (dentro(run, raiz) and run.resolve().parent.parent == raiz.resolve()
+                        and (run / "estado.json").is_file()):
+                    return run.resolve()
+            raise ValueError("No encuentro esa auditoría.")
 
         def _fichero(self, f: Path):
             total = f.stat().st_size
@@ -175,7 +194,7 @@ def manejador(base: Path):
                     a, b = sorted((q.get("a", ""), q.get("b", "")))
                     return self._manda(indice.comparar(self._run(q.get("web"), a), self._run(q.get("web"), b)))
                 if t[0] == "r" and len(t) >= 4:
-                    run = self._run(t[1], t[2])
+                    run = self._run(t[1], t[2], ejemplo=True)       # el ejemplo solo se lee
                     f = (run / "/".join(t[3:])).resolve()
                     if not dentro(f, run) or not f.is_file() or informe.RESERVADO.search(f.relative_to(run).as_posix()):
                         raise ValueError("No encuentro ese archivo.")

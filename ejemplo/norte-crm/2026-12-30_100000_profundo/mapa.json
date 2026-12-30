@@ -1,0 +1,105 @@
+{
+ "esquema": 4,
+ "objetivo": "Contestar a los talleres interesados sin perder a nadie.",
+ "universo_estimado": 7,
+ "fuente_del_universo": "rastreo",
+ "estados": [
+  {
+   "id": "inicio",
+   "nombre": "Inicio",
+   "url": "https://norte-crm.example/",
+   "tras_login": false,
+   "captura": "capturas/ejemplo.webp",
+   "selectores": [
+    "main"
+   ],
+   "transiciones": [
+    "talleres",
+    "ficha",
+    "conversaciones",
+    "ajustes"
+   ]
+  },
+  {
+   "id": "talleres",
+   "nombre": "Talleres",
+   "url": "https://norte-crm.example/",
+   "tras_login": false,
+   "captura": "capturas/ejemplo.webp",
+   "selectores": [
+    "main"
+   ],
+   "transiciones": [
+    "inicio",
+    "ficha"
+   ]
+  },
+  {
+   "id": "ficha",
+   "nombre": "Ficha de un taller",
+   "url": "https://norte-crm.example/",
+   "tras_login": false,
+   "captura": "capturas/ejemplo.webp",
+   "selectores": [
+    "main"
+   ],
+   "transiciones": [
+    "inicio",
+    "talleres"
+   ]
+  },
+  {
+   "id": "conversaciones",
+   "nombre": "Conversaciones",
+   "url": "https://norte-crm.example/",
+   "tras_login": false,
+   "captura": "capturas/ejemplo.webp",
+   "selectores": [
+    "main"
+   ],
+   "transiciones": [
+    "inicio",
+    "ficha"
+   ]
+  },
+  {
+   "id": "ajustes",
+   "nombre": "Ajustes",
+   "url": "https://norte-crm.example/",
+   "tras_login": false,
+   "captura": "capturas/ejemplo.webp",
+   "selectores": [
+    "main"
+   ],
+   "transiciones": [
+    "inicio"
+   ]
+  },
+  {
+   "id": "movil-inicio",
+   "nombre": "Inicio en el móvil",
+   "url": "https://norte-crm.example/",
+   "tras_login": false,
+   "captura": "capturas/ejemplo.webp",
+   "selectores": [
+    "main"
+   ],
+   "transiciones": [
+    "movil-ficha"
+   ]
+  },
+  {
+   "id": "movil-ficha",
+   "nombre": "Ficha en el móvil",
+   "url": "https://norte-crm.example/",
+   "tras_login": false,
+   "captura": "capturas/ejemplo.webp",
+   "selectores": [
+    "main"
+   ],
+   "transiciones": [
+    "movil-inicio"
+   ]
+  }
+ ]
+}

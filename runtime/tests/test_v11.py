@@ -1,4 +1,4 @@
-"""Lo nuevo de la v10: informe, biblioteca, motor y panel."""
+"""Lo nuevo de la v11: informe, biblioteca, motor y panel."""
 from __future__ import annotations
 
 import http.client
@@ -14,7 +14,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from qauto import ensayo, indice, informe, juicio, medida, motor, panel
+from qauto import ensayo, indice, informe, juicio, medida, motor, panel, prueba
 from qauto.estado import Estado, FASES
 
 
@@ -129,7 +129,10 @@ open(os.environ["ECO"],"w",encoding="utf-8").write(t)
 if os.environ["MODO"]=="dormir": time.sleep(60)
 p({"type":"result","subtype":os.environ["MODO"],"is_error":os.environ["MODO"]!="success","total_cost_usd":1.25})
 """
-PEDIDO = {"url": "https://x.invalid/", "profundidad": "estandar", "preset": "tienda", "foco": "comprar\nrápido"}
+PEDIDO = {"url": "https://x.invalid/", "profundidad": "estandar", "preset": "tienda", "foco": "comprar\nrápido",
+          "dispositivos": ["ordenador", "movil"], "permitido": "probar", "esenciales": ["Comprar", "Devolver"],
+          "evitar": "la sección Facturas", "modelo": "", "esfuerzo": ""}
+ENVIO = {**PEDIDO, "esenciales": "Comprar\n\nDevolver"}      # como sale del formulario
 
 
 class TestMotor(ConCarpeta):
@@ -141,7 +144,7 @@ class TestMotor(ConCarpeta):
         falso.write_text(FALSO, encoding="utf-8")
         self.eco = self.base / "eco.txt"
         for p in (mock.patch.object(motor, "_binario", lambda: sys.executable),
-                  mock.patch.object(motor, "argumentos", lambda _l: [str(falso)])):
+                  mock.patch.object(motor, "argumentos", lambda *_: [str(falso)])):
             p.start()
             self.addCleanup(p.stop)
 
@@ -215,6 +218,62 @@ class TestArgumentos(unittest.TestCase):
         o = motor.orden(PEDIDO)
         self.assertNotIn("\n", o)
         self.assertIn("/qauto-run https://x.invalid/", o)
+        for x in ("Comprar; Devolver", "la sección Facturas", "ordenador y móvil", "datos de prueba"):
+            self.assertIn(x, o)
+        self.assertIn("Solo mirar", motor.orden({**PEDIDO, "permitido": "mirar"}))
+
+    def test_modelo_y_esfuerzo_solo_si_se_eligen(self):
+        self.assertFalse({"--model", "--effort"} & set(motor.argumentos(7)))
+        a = motor.argumentos(7, "sonnet", "high")
+        self.assertEqual((a[a.index("--model") + 1], a[a.index("--effort") + 1]), ("sonnet", "high"))
+
+    def test_lo_elegido_llega_al_encargo(self):
+        t = motor.prompt(Path("run"), PEDIDO)
+        for x in ("Comprar; Devolver", "la sección Facturas", "ordenador y móvil", "Probar de verdad"):
+            self.assertIn(x, t)
+        self.assertIn("Solo mirar", motor.prompt(Path("run"), {**PEDIDO, "permitido": "mirar"}))
+
+
+class TestSoloMirar(unittest.TestCase):
+    def _pasa(self, metodo, url, solo=True, entrada=r"(?!)"):
+        class P(prueba.Prueba):
+            URL, ENTRADA = "https://x.invalid/", entrada
+        ruta = mock.Mock(request=mock.Mock(method=metodo, url=url))
+        with mock.patch.object(prueba, "SOLO_MIRAR", solo):
+            P("t")._filtro(ruta)
+        return ruta.continue_.called
+
+    def test_corta_los_envios_menos_el_de_entrar(self):
+        self.assertTrue(self._pasa("GET", "https://x.invalid/a"))
+        self.assertFalse(self._pasa("POST", "https://x.invalid/pedido"))
+        self.assertFalse(self._pasa("DELETE", "https://x.invalid/pedido"))
+        self.assertTrue(self._pasa("POST", "https://x.invalid/entrar", entrada=r"/entrar$"))
+        self.assertTrue(self._pasa("POST", "https://x.invalid/pedido", solo=False))
+
+
+class TestVirgen(ConCarpeta):
+    def test_el_ejemplo_esta_y_no_se_mezcla_con_lo_tuyo(self):
+        d = panel.biblioteca(self.base / "nada")
+        self.assertEqual(d["webs"], [])
+        self.assertEqual([w["slug"] for w in d["ejemplo"]], ["norte-crm"])
+        self.assertEqual(sum(d["ejemplo"][0]["analisis"][0]["hallazgos"].values()), 6)      # el retirado no cuenta
+        peso = sum(f.stat().st_size for f in panel.EJEMPLO.rglob("*") if f.is_file())
+        self.assertLess(peso, 2_000_000)
+
+    def test_el_formulario_no_trae_nada_elegido(self):
+        js = (informe.WEB / "panel.js").read_text(encoding="utf-8")
+        self.assertNotIn(" checked", js)
+        self.assertEqual(js.count("'/api/arrancar'"), 1)        # solo el botón del resumen arranca
+
+    def test_diez_estilos_con_letra_logo_y_variables(self):
+        import re
+        css, logos = ((informe.WEB / n).read_text(encoding="utf-8") for n in ("qauto.css", "logos.js"))
+        ids = re.findall(r"^  (\w+): \{", logos, re.M)
+        self.assertEqual(len(ids), 10)
+        for k in ids:
+            fam = re.search(r'--fd:"?([^",;]+)', re.search(rf"^\[data-e={k}\]\{{(.+)\}}", css, re.M)[1] if "--fd" in
+                            re.search(rf"^\[data-e={k}\]\{{(.+)\}}", css, re.M)[1] else css)[1]
+            self.assertIn(fam, [f[0] for f in informe.FUENTES], k)
 
 
 class TestPanel(ConCarpeta):
@@ -288,9 +347,11 @@ class TestPanel(ConCarpeta):
         self.assertEqual(self.pide(r, Range="bytes=500-")[0].status, 416)
 
     def test_pedidos_malos_se_explican(self):
-        bien = {**PEDIDO, "permiso": True, "limite": 5}
+        bien = {**ENVIO, "permiso": True, "limite": 5}
         for cambio in ({"url": "javascript:alert(1)"}, {"url": "file:///c:/x"}, {"url": "https://u:p@x.invalid"},
-                       {"permiso": False}, {"profundidad": "x"}, {"preset": "../x"}, {"limite": 0}, {"limite": "nan"}):
+                       {"permiso": False}, {"profundidad": "x"}, {"preset": "../x"}, {"limite": 0}, {"limite": "nan"},
+                       {"dispositivos": []}, {"dispositivos": "movil"}, {"permitido": None}, {"modelo": "--x"},
+                       {"esfuerzo": "x"}, {"esenciales": "a\nb\nc\nd\ne"}):
             r, b = self.post("/api/arrancar", {**bien, **cambio})
             self.assertEqual(r.status, 400, cambio)
             self.assertTrue(json.loads(b)["error"])
@@ -300,7 +361,7 @@ class TestPanel(ConCarpeta):
         def falso(run, pedido, limite, secreto=None, continuar=False):
             return motor._guardar(Path(run), estado="trabajando", pid=1, pedido=pedido, limite_usd=limite)
         with mock.patch.object(motor, "arrancar", falso), mock.patch.object(motor, "_vivo", lambda _p: True):
-            bien = {**PEDIDO, "permiso": True, "limite": 5, "secreto": "Cl4ve"}
+            bien = {**ENVIO, "permiso": True, "limite": 5, "secreto": "Cl4ve"}
             r, b = self.post("/api/arrancar", bien)
             self.assertEqual(r.status, 200, b)
             d = json.loads(b)

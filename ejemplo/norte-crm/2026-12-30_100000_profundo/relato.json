@@ -1,0 +1,160 @@
+{
+ "esquema": 1,
+ "titulo": "Norte CRM: contestar a los talleres sin perder a nadie",
+ "titulo_corto": "Norte CRM",
+ "subtitulo": "Análisis de ejemplo, con datos inventados",
+ "objetivo": "Contestar a los talleres interesados sin perder a nadie, también desde el móvil.",
+ "provisional": false,
+ "veredicto": {
+  "estado": "aviso",
+  "frase": "Sirve para el día a día, pero puede dejar sin respuesta a un cliente que vuelve a escribir.",
+  "parrafos": [
+   "El camino normal funciona: ves quién espera, contestas y el aviso se quita.",
+   "Falla en los bordes: hay quien escribe y no queda como pendiente, y la pantalla a veces da por hecho algo que no ha pasado."
+  ]
+ },
+ "ideas_clave": [
+  {
+   "estado": "pasa",
+   "titulo": "Contestar es fiable",
+   "texto": "El aviso baja al momento y la respuesta sigue ahí al recargar."
+  },
+  {
+   "estado": "falla",
+   "titulo": "Un cliente que escribe pasa desapercibido",
+   "texto": "Sale un aviso de unos segundos y después nada dice que espera."
+  },
+  {
+   "estado": "aviso",
+   "titulo": "Lo guardado no siempre es verdad",
+   "texto": "Un fallo al guardar parece guardado, y abrir el saludo ya cuenta como contactado."
+  }
+ ],
+ "flujos": [
+  {
+   "test": "A-01-contestar",
+   "nombre": "Contesto y el aviso se quita",
+   "resumen": "Al contestar, el aviso se quita y la respuesta queda guardada.",
+   "pasos": {}
+  },
+  {
+   "test": "A-02-orden-de-espera",
+   "nombre": "Quien más espera sale primero",
+   "resumen": "Quien insiste baja puestos.",
+   "pasos": {}
+  },
+  {
+   "test": "A-03-escribe-un-cliente",
+   "nombre": "Me escribe alguien que ya es cliente",
+   "resumen": "Se guarda, pero nadie queda como pendiente.",
+   "pasos": {}
+  },
+  {
+   "test": "B-01-primer-saludo",
+   "nombre": "Escribo por primera vez a un taller",
+   "resumen": "Número y texto correctos.",
+   "pasos": {}
+  },
+  {
+   "test": "B-02-abrir-y-no-enviar",
+   "nombre": "Abro el saludo y al final no lo envío",
+   "resumen": "Cuenta como contactado sin haber enviado nada.",
+   "pasos": {}
+  },
+  {
+   "test": "B-03-fallo-al-guardar",
+   "nombre": "Falla el guardado",
+   "resumen": "Parece guardado y luego se pierde.",
+   "pasos": {}
+  },
+  {
+   "test": "C-01-movil-ficha",
+   "nombre": "Abro un taller desde el móvil",
+   "resumen": "La ficha se abre a media página.",
+   "pasos": {}
+  },
+  {
+   "test": "C-02-exportar",
+   "nombre": "Exporto lo que estoy viendo",
+   "resumen": "El fichero es fiel.",
+   "pasos": {}
+  }
+ ],
+ "grupos_hallazgos": [
+  {
+   "tema": "Gente que se puede quedar sin respuesta",
+   "idea": "El mensaje siempre se guarda, pero no siempre queda a la vista.",
+   "items": [
+    {
+     "id": "H01",
+     "severidad": "alta",
+     "titulo": "Un cliente no queda pendiente",
+     "idea": "Tras el aviso, nada dice que espera."
+    },
+    {
+     "id": "H02",
+     "severidad": "media",
+     "titulo": "Quien insiste baja puestos",
+     "idea": "La espera se cuenta desde el último mensaje."
+    }
+   ]
+  },
+  {
+   "tema": "Que lo guardado sea verdad",
+   "idea": "En el uso normal lo es; falla cuando algo se interrumpe.",
+   "items": [
+    {
+     "id": "H03",
+     "severidad": "media",
+     "titulo": "Un fallo al guardar parece guardado",
+     "idea": "El cambio desaparece al recargar."
+    },
+    {
+     "id": "H04",
+     "severidad": "media",
+     "titulo": "Abrir el saludo cuenta como contactado",
+     "idea": "Aunque no se envíe nada."
+    },
+    {
+     "id": "H06",
+     "severidad": "baja",
+     "titulo": "Retirado: dos ventanas se pisan",
+     "idea": "No era verdad: se ponen al día solas."
+    }
+   ]
+  },
+  {
+   "tema": "Móvil y lectura",
+   "idea": "Se puede trabajar, con algún tropiezo.",
+   "items": [
+    {
+     "id": "H05",
+     "severidad": "media",
+     "titulo": "La ficha se abre a media página",
+     "idea": "No se ve a quién vas a escribir."
+    },
+    {
+     "id": "AUD-01",
+     "severidad": "baja",
+     "titulo": "Poco contraste en «Contesta tú»",
+     "idea": "Algo por debajo del mínimo."
+    }
+   ]
+  }
+ ],
+ "fases": {
+  "1": "El entorno estaba listo, salvo el medidor de varios usuarios a la vez.",
+  "2": "Siete pantallas: cinco de ordenador y dos de móvil.",
+  "3": "Ocho recorridos en tres grupos. Uno, el esencial, va en vídeo.",
+  "4.1": "Ocho pruebas en el navegador: 3 pasan y 5 fallan.",
+  "4.2": "Carga: 82 sobre 100 simulando un móvil lento. Seguridad y accesibilidad, sin fallos graves.",
+  "5": "Se intentaron tumbar seis hallazgos. Cinco aguantaron y uno se retiró.",
+  "6": "Nota de conjunto: 70 sobre 100. Lo más flojo es la confianza, con 55.",
+  "7": "Cinco preguntas contestadas sin ver el informe. Las cinco cuadran.",
+  "8": "Se anotó qué repetir la próxima vez."
+ },
+ "correcciones_jueces": [
+  "El abogado tumbó «dos ventanas se pisan»: las dos notas se conservan.",
+  "El juez pidió repetir A-03 con otro cliente antes de darla por fallida."
+ ]
+}
