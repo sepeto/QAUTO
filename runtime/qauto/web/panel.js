@@ -3,7 +3,7 @@ document.body.classList.add('portada')
 let B = null, comparando = null, ultimo = ''
 const pide = async (u, d) => { const r = await fetch(u, d ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-QAuto': D.ficha }, body: JSON.stringify(d) } : {}), j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || 'No se ha podido hacer.'); return j }
 const DIC = { estandar: 'Vistazo general y recorridos principales', profundo: 'Prueba todas las secciones', exhaustivo: 'Casi todas las pantallas. Puede llevar horas' }
-document.getElementById('app').innerHTML = `<div class="caja"><header><div class="sup"><span class="m s">Auditoría de webs con pruebas a la vista</span>${PALETAS}</div><div class="hero">${LOGO}</div></header><main id="marcha"></main><main id="biblio"></main><section class="sec" id="nueva" style="padding-bottom:110px"></section></div>`
+document.getElementById('app').innerHTML = `<div class="caja"><header><div class="sup"><span class="m s">Auditoría de webs con pruebas a la vista</span>${PALETAS}</div><div class="hero">${LOGO}<button class="b g" data-nueva>Auditar mi web</button></div></header><main id="marcha"></main><main id="biblio"></main><section class="sec" id="nueva" style="padding-bottom:110px"></section></div>`
 $('#biblio').outerHTML = '<section id="biblio"></section>'
 aspecto()
 const enlace = (w, a) => `/r/${encodeURIComponent(w.slug)}/${encodeURIComponent(a.run)}/informe/index.html`
@@ -34,7 +34,7 @@ const pasof = (n, t, m, h) => `<div class="pasof"><div><h3>${n}. ${t}</h3><p cla
 const opc = '<span class="m" style="font-weight:400">(opcional)</span>'
 /* Nada viene elegido: la auditoría es de quien la pide. */
 function formulario() {
-  return `<h2>Nueva auditoría</h2><p class="m">Elige qué quieres que se pruebe. Antes de empezar verás un resumen, y nada arranca hasta que lo confirmes.</p><form class="v form" style="margin-top:24px" id="f">
+  return `<h2>Nueva auditoría</h2><p class="m">Elige qué quieres que se pruebe. Antes de empezar verás un resumen, y nada arranca hasta que lo confirmes.</p><div class="rapida"><button type="button" class="b" data-rapida>Prueba rápida</button><span class="m s">Marca ordenador, Estándar, Solo mirar y 5 $. Puedes cambiarlo.</span></div><form class="v form" style="margin-top:24px" id="f">
   ${pasof(1, 'La web', 'La dirección y a qué se dedica.', `<fieldset><label for="url">Dirección</label><input class="in" id="url" name="url" type="url" required placeholder="https://" autocomplete="off" spellcheck="false"></fieldset>
   <fieldset><legend>Tipo de web</legend><div class="ops dos">${B.presets.map(p => op('radio', 'preset', p.id, p.nombre)).join('')}</div></fieldset>
   <details class="d"><summary><h4>La web pide contraseña</h4></summary><div class="dn dosc"><div><label for="usuario">Usuario</label><input class="in" id="usuario" name="usuario" autocomplete="off"></div><div><label for="secreto">Contraseña</label><input class="in" id="secreto" name="secreto" type="password" autocomplete="new-password"></div><p class="m s" style="grid-column:1/-1;margin-top:10px">La contraseña no se guarda. El usuario sí, en la carpeta de la auditoría.</p></div></details>`)}
@@ -72,6 +72,8 @@ document.addEventListener('click', async v => {
     if ('arranca' in q) { b.disabled = true; await pide('/api/arrancar', pedido()); $('#repaso').close(); $('#secreto').value = ''; $('#f').permiso.checked = false; avisa('Auditoría en marcha'); await refresca(); $('#marcha').scrollIntoView({ block: 'center' }) }
     else if ('vuelve' in q) $('#repaso').close()
     else if (q.copia) { $('#orden').innerHTML = `<p style="margin:18px 0 8px">Pégala en Claude Code, abierto en la carpeta de QAuto:</p><pre class="aj">${e(q.copia)}</pre>`; try { await navigator.clipboard.writeText(q.copia); b.textContent = 'Copiada' } catch { b.textContent = 'Cópiala de abajo' } }
+    else if ('nueva' in q) $('#nueva').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' })
+    else if ('rapida' in q) { const f = $('#f'); for (const [k, x] of [['dispositivos', 'ordenador'], ['profundidad', 'estandar'], ['permitido', 'mirar']]) $(`[name=${k}][value=${x}]`, f).checked = true; f.limite.value = 5; $('#url').focus(); avisa('Marcado. Falta la dirección, el tipo de web y tu permiso.') }
     else if ('otra' in q) { $('#url').value = q.otra; $('#nueva').scrollIntoView(); $('#url').focus({ preventScroll: true }) }
     else if ('para' in q) { if (confirm('¿Parar esta auditoría? Lo que ya está hecho se conserva y podrás continuar.')) { b.disabled = true; await pide('/api/parar', { web: q.w, run: q.r }); refresca() } }
     else if ('sigue' in q) { if (!confirm(`¿Continuar? Podrá gastar hasta otros ${q.limite} $.`)) return; b.disabled = true; await pide('/api/continuar', { web: q.w, run: q.r, secreto: $('#secreto').value }); $('#secreto').value = ''; avisa('Sigue por donde iba'); refresca() }

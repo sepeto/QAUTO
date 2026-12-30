@@ -19,7 +19,7 @@ PASOS_YA = [("📦", "Necesitas", "Claude Code con la sesión iniciada y Python 
             ("⬇️", "Descarga", f'El <a href="{REPO}/archive/refs/heads/main.zip">ZIP de GitHub</a>, y descomprímelo.'),
             ("▶️", "Abre «iniciar»", "Doble clic en <code>iniciar.bat</code> (Windows) o <code>iniciar.command</code> (Mac). En Linux, <code>./iniciar.command</code>. La primera vez instala lo que falta y tarda unos minutos."),
             ("🖥️", "Se abre el panel", "En tu navegador. Solo funciona en ese ordenador."),
-            ("✍️", "Rellena", "La web, qué probar, hasta dónde y el límite de gasto. Para estrenarlo: Estándar, Solo mirar y 5 $."),
+            ("✍️", "Rellena", "La web, qué probar, hasta dónde y el límite de gasto. Para estrenarlo, pulsa Prueba rápida."),
             ("🚀", "Lanza", "Marca que tienes permiso, pulsa Revisar y luego Arrancar."),
             ("⏳", "Espera", "Desde unos 6 minutos, en una web sencilla. No apagues el ordenador."),
             ("📊", "Lee el informe", "Aparece en la Biblioteca del panel, con notas, fallos y vídeos.")]
@@ -92,7 +92,7 @@ python verificar.py</pre><button class="b" data-copia>Copiar</button></div></sec
 python -m qauto panel</pre><button class="b" data-copia>Copiar</button></div>
 <ol class="lista">{li([(n, a, b) for n, (a, b) in enumerate(PASOS, 1)])}</ol><p class="consejo w">Pulsa Revisar, comprueba el resumen y pulsa Arrancar. Puedes cerrar la página, pero deja el ordenador encendido.</p>
 <div class="dos"><div><h3>Niveles</h3><ul><li><b>Estándar.</b> Vistazo general y recorridos principales.</li><li><b>Profundo.</b> Prueba todas las secciones.</li><li><b>Exhaustivo.</b> Casi todas las pantallas. Puede llevar horas.</li></ul></div><div><h3>Qué puede hacer</h3><ul><li><b>Solo mirar.</b> Navega y lee. Las pruebas cortan los envíos de formularios.</li><li><b>Probar de verdad.</b> Rellena, guarda y crea datos de prueba. Mejor en un entorno de pruebas.</li></ul></div></div>
-<p class="consejo w"><b>Para la primera vez:</b> nivel Estándar, Solo mirar y un límite de 5 $.</p></section>
+<p class="consejo w"><b>Para la primera vez:</b> pulsa Prueba rápida. Marca ordenador, nivel Estándar, Solo mirar y un límite de 5 $.</p></section>
 <section class="sec" id="informe"><h2>Qué recibes</h2><p class="m">Un informe que se abre con doble clic. El panel trae uno de ejemplo, con datos inventados.</p><div class="dos"><img src="informe.webp" alt="Informe de ejemplo: la nota y el veredicto" width="1200" height="844"><ul class="lista sin" style="margin:0">{li(PARTES)}</ul></div></section>
 <section class="sec" id="fases"><h2>Cómo trabaja</h2><p class="m">El orden lo lleva un programa, no la IA: una fase no se cierra si faltan sus pruebas. Lo que no se ha podido medir se dice.</p><ol class="lista">{li(FASES)}</ol></section>
 <section class="sec" id="coste"><h2>Cuánto cuesta y cuánto tarda</h2><p class="m">QAuto es gratis. Lo que consume es Claude Code. Estos son dos casos reales, a precio de API.</p><div class="cif"><div class="v p"><p>Una página sencilla</p><strong>1,32 $</strong><p class="m">6 minutos. Nivel Estándar, con Sonnet</p></div><div class="v p"><p>Un CRM con 17 pantallas</p><strong>19,69 $</strong><p class="m">44 minutos. Nivel Profundo, con Opus</p></div></div><p class="consejo w">Con suscripción no es un cargo aparte, pero sí gasta de tu plan. Al llegar al límite que pongas, se para.</p></section>

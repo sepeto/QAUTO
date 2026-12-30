@@ -1,6 +1,6 @@
 # Guía de QAuto
 
-[▶ Tutorial de un minuto](https://cdn.jsdelivr.net/gh/sepeto/QAUTO@v11.1/docs/tutorial.mp4) · [Volver al inicio](../README.md)
+[▶ Tutorial de un minuto](https://cdn.jsdelivr.net/gh/sepeto/QAUTO@v11.2/docs/tutorial.mp4) · [Volver al inicio](../README.md)
 
 **En breve:** descarga, abre `iniciar`, rellena, pulsa **Revisar** y **Arrancar**, y lee el informe.
 Los pasos justos están en [Empieza aquí](../README.md#empieza-aquí). Esta guía explica cada uno.
@@ -53,7 +53,8 @@ el panel: la auditoría sigue. El ordenador tiene que quedarse encendido.
 | Solo mirar | Navega y lee. Las pruebas cortan los envíos de formularios. Lo que no se pueda comprobar así sale «Sin evaluar» |
 | Probar de verdad | Rellena, guarda y crea datos de prueba. Úsalo en un entorno de pruebas siempre que puedas |
 
-Para la primera vez: nivel **Estándar**, **Solo mirar** y un límite de 5 $.
+Para la primera vez, pulsa **Prueba rápida**: marca ordenador, nivel **Estándar**, **Solo mirar** y un
+límite de 5 $. No arranca nada.
 
 ## Qué recibes
 
