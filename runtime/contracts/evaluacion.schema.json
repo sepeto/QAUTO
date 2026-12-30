@@ -1,0 +1,28 @@
+{
+  "titulo": "evaluacion.json — opinión holística de la web (evaluador)",
+  "type": "object",
+  "required": ["esquema", "scores", "opinion", "procedencia"],
+  "properties": {
+    "esquema": {"const": 4},
+    "scores": {
+      "type": "object",
+      "required": ["ux", "confianza", "claridad", "adecuacion_negocio"],
+      "properties": {
+        "ux": {"type": "integer"},
+        "confianza": {"type": "integer"},
+        "claridad": {"type": "integer"},
+        "adecuacion_negocio": {"type": "integer"}
+      }
+    },
+    "por_que": {
+      "type": "object",
+      "properties": {
+        "ux": {"type": "string"}, "confianza": {"type": "string"},
+        "claridad": {"type": "string"}, "adecuacion_negocio": {"type": "string"}
+      }
+    },
+    "opinion": {"type": "string", "minLength": 1},
+    "nota_global": {"type": ["number", "null"]},
+    "procedencia": {"type": "string", "minLength": 1}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "esquema": 1,
+  "preset": "saas-dashboard-bi",
+  "nota": "Anclajes de las 2 métricas libres de este preset. Documento vivo: si un run real con este preset destapa un matiz que estas bandas no cubren bien, actualízalas — no hace falta esperar a una revisión formal.",
+  "como_se_usa": "Al arrancar un run con este preset, compón conocimiento/calibracion.json así: metricas_fijas, umbrales y justificacion vienen literales de rubrica.json; metricas_libres viene literal de aquí abajo; y pesos se construye tomando credibilidad/impacto/claridad de rubrica.json.pesos_por_defecto MÁS las dos claves de 'pesos' de aquí abajo — NO copies libre_1/libre_2 de rubrica.json, son solo el placeholder genérico del núcleo: este preset los sustituye por sus nombres reales para que ponderar() (juicio.py) los reconozca.",
+  "pesos": {"cobertura_tras_la_sesion": 0.125, "aislamiento_entre_cuentas": 0.125},
+  "metricas_libres": {
+    "cobertura_tras_la_sesion": {
+      "que_mide": "¿El hallazgo/test cubre de verdad lo que solo existe tras iniciar sesión, que es donde vive el valor real de un SaaS de panel?",
+      "bandas": {
+        "0": "El hallazgo se limita a páginas públicas, sin entrar nunca en la sesión autenticada.",
+        "25": "Toca la sesión de pasada (una captura tras login) sin explorar más allá de la pantalla de entrada.",
+        "50": "Cubre la vista principal tras sesión, pero no los flujos secundarios (filtrar, exportar, gestionar cuenta).",
+        "75": "Cubre la vista principal y al menos un flujo secundario relevante tras sesión.",
+        "100": "Cubre el panel principal y los flujos secundarios clave (filtrar, exportar, gestionar cuenta) con evidencia propia de cada uno."
+      }
+    },
+    "aislamiento_entre_cuentas": {
+      "que_mide": "¿Se comprobó de verdad que una cuenta no puede ver ni tocar datos de otra, o se asumió?",
+      "bandas": {
+        "0": "No se comprobó el aislamiento entre cuentas en ningún momento del run.",
+        "25": "Se asume el aislamiento por diseño del producto, sin ninguna comprobación real (ni con una segunda cuenta, ni revisando si la URL/API filtra por un identificador manipulable).",
+        "50": "Se revisaron indicios indirectos (p. ej. identificadores de recurso no consecutivos o no adivinables) pero sin probar con una segunda cuenta real.",
+        "75": "Se comprobó con una segunda cuenta de prueba que no puede ver ni editar datos de la primera en al menos una vista.",
+        "100": "Se comprobó con una segunda cuenta de prueba en varias vistas y vías (UI y API), confirmando que ningún parámetro manipulable expone datos de otra cuenta."
+      }
+    }
+  }
+}

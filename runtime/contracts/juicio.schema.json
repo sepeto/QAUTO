@@ -1,0 +1,23 @@
+{
+  "titulo": "juicio.schema.json — juicio de 5 métricas por test",
+  "type": "object",
+  "required": ["metricas", "nota", "pesos_de"],
+  "properties": {
+    "metricas": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["valor", "banda", "anclaje_citado"],
+        "properties": {
+          "valor": {"type": "number"},
+          "banda": {"type": "integer", "enum": [0, 25, 50, 75, 100]},
+          "anclaje_citado": {"type": "string", "minLength": 1},
+          "por_que": {"type": "string"}
+        }
+      }
+    },
+    "nota": {"type": "number"},
+    "pesos_de": {"type": "string"},
+    "avisos": {"type": "array", "items": {"type": "string"}}
+  }
+}

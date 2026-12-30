@@ -1,0 +1,27 @@
+{
+  "titulo": "mapa.json — mapa por estados de la web",
+  "type": "object",
+  "required": ["esquema", "objetivo", "estados"],
+  "properties": {
+    "esquema": {"const": 4},
+    "objetivo": {"type": "string"},
+    "universo_estimado": {"type": ["integer", "null"]},
+    "fuente_del_universo": {"type": ["string", "null"], "enum": ["sitemap", "rastreo", "declarado", null]},
+    "estados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nombre", "url", "captura"],
+        "properties": {
+          "id": {"type": "string"},
+          "nombre": {"type": "string"},
+          "url": {"type": "string"},
+          "tras_login": {"type": "boolean"},
+          "captura": {"type": "string"},
+          "selectores": {"type": "array", "items": {"type": "string"}},
+          "transiciones": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

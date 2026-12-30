@@ -1,0 +1,299 @@
+{
+  "titulo": "auditoria.json — agregado final del run (entra al dashboard)",
+  "type": "object",
+  "required": [
+    "esquema",
+    "objetivo",
+    "run",
+    "ejes",
+    "hallazgos"
+  ],
+  "properties": {
+    "esquema": {
+      "const": 4
+    },
+    "objetivo": {
+      "type": "string"
+    },
+    "run": {
+      "type": "string"
+    },
+    "idioma": {
+      "type": "string"
+    },
+    "preset": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ejes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "eje",
+          "estado"
+        ],
+        "properties": {
+          "eje": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "medido",
+              "no_evaluado",
+              "degradado"
+            ]
+          },
+          "nota": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "motor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "motivo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "hallazgos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Cada elemento cumple hallazgo.schema.json; sus propiedades se replican aqui para que el validador y el inventario de compatibilidad las vean sin resolver referencias.",
+        "required": [
+          "id",
+          "titulo",
+          "eje",
+          "severidad",
+          "descripcion",
+          "evidencia",
+          "refutacion"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "eje": {
+            "type": "string",
+            "enum": [
+              "funcional",
+              "carga",
+              "seguridad",
+              "seo",
+              "accesibilidad"
+            ]
+          },
+          "severidad": {
+            "type": "string",
+            "enum": [
+              "critica",
+              "alta",
+              "media",
+              "baja"
+            ]
+          },
+          "descripcion": {
+            "type": "string"
+          },
+          "clase": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "producto",
+              "arnes",
+              "entorno",
+              null
+            ]
+          },
+          "evidencia": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "refutacion": {
+            "type": "object",
+            "required": [
+              "estado",
+              "refutadores",
+              "motivo_de_retirada"
+            ],
+            "properties": {
+              "estado": {
+                "type": "string",
+                "enum": [
+                  "sin_refutar",
+                  "verificado",
+                  "inferido",
+                  "retirado"
+                ]
+              },
+              "refutadores": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "lente",
+                    "refuta",
+                    "argumento"
+                  ],
+                  "properties": {
+                    "lente": {
+                      "type": "string",
+                      "enum": [
+                        "reproduce",
+                        "evidencia",
+                        "severidad",
+                        "alcance"
+                      ]
+                    },
+                    "refuta": {
+                      "type": "boolean"
+                    },
+                    "argumento": {
+                      "type": "string"
+                    },
+                    "artefactos": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "motivo_de_retirada": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "no_me_los_creeria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Pruebas que pasan pero cuya evidencia no da para afirmarlo.",
+        "properties": {
+          "test": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "titulo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "motivo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nota": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "credibilidad": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "justificacion_calibracion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "coste_eur": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "degradaciones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "profundidad": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Nivel con el que corrio el run."
+    },
+    "accesibilidad_detalle": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "Desglose por regla de axe-core, cuando el eje se midio.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "help": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "impact": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nodos": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "modulos": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "_valvula": "Valvula declarada: un campo que empieza por '_' es de trabajo del especialista, no forma parte del contrato, y NINGUNA vista puede depender de el. Si algo merece verse en pantalla, se promueve a propiedad con nombre propio."
+}

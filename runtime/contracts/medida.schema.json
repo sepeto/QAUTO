@@ -1,0 +1,26 @@
+{
+  "titulo": "medida.schema.json — salida de un motor de medida por eje",
+  "type": "object",
+  "required": ["eje", "motor", "estado", "checks"],
+  "properties": {
+    "eje": {"type": "string", "enum": ["carga", "seguridad", "seo", "accesibilidad"]},
+    "motor": {"type": "string"},
+    "estado": {"type": "string", "enum": ["medido", "no_evaluado", "degradado"]},
+    "motivo": {"type": ["string", "null"]},
+    "bruto": {"type": ["string", "null"]},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nombre", "resultado", "fuente"],
+        "properties": {
+          "nombre": {"type": "string"},
+          "resultado": {"type": "string", "enum": ["ok", "aviso", "fallo", "no_evaluado"]},
+          "valor": {"type": ["string", "number", "null"]},
+          "fuente": {"type": "string"},
+          "detalle": {"type": "string"}
+        }
+      }
+    }
+  }
+}

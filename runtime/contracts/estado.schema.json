@@ -1,0 +1,144 @@
+{
+  "titulo": "estado.json — única fuente de verdad del run",
+  "type": "object",
+  "required": [
+    "esquema",
+    "run",
+    "objetivo",
+    "tipo_run",
+    "fases"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "esquema": {
+      "const": 4
+    },
+    "run": {
+      "type": "string"
+    },
+    "objetivo": {
+      "type": "string"
+    },
+    "preset": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "idioma": {
+      "type": "string"
+    },
+    "tipo_run": {
+      "type": "string",
+      "enum": [
+        "linea_base",
+        "vigilancia"
+      ]
+    },
+    "profundidad": {
+      "type": "string",
+      "enum": [
+        "estandar",
+        "profundo",
+        "exhaustivo"
+      ]
+    },
+    "presupuesto_eur": {
+      "type": "number"
+    },
+    "degradaciones_vivas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "estado"
+        ],
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "pendiente",
+              "en_curso",
+              "completada",
+              "fallida",
+              "omitida"
+            ]
+          },
+          "artefactos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tokens": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "in",
+              "out",
+              "cache_r",
+              "cache_w"
+            ],
+            "properties": {
+              "in": {
+                "type": "integer"
+              },
+              "out": {
+                "type": "integer"
+              },
+              "cache_r": {
+                "type": "integer"
+              },
+              "cache_w": {
+                "type": "integer"
+              }
+            }
+          },
+          "coste_eur": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "medido": {
+            "type": "boolean"
+          },
+          "motivo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "degradaciones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "abierta_en": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO-8601 UTC de la primera apertura. Con cerrada_en define la ventana que permite atribuir el consumo del transcript a esta fase."
+          },
+          "cerrada_en": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO-8601 UTC del cierre. Ver abierta_en."
+          }
+        }
+      }
+    }
+  }
+}

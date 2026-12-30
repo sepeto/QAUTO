@@ -1,0 +1,7 @@
+#!/bin/sh
+# Rechaza el commit si verificar.py falla.
+# Instalar (opcional): cp hooks/pre-commit .git/hooks/pre-commit
+set -e
+raiz="$(git rev-parse --show-toplevel)"
+PY="$(command -v python3 || command -v python)"
+"$PY" "$raiz/verificar.py"

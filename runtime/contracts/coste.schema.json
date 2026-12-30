@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "coste",
+  "description": "Coste del run en tokens y dinero. El esquema 1 solo admitia ESTIMACION porque se creia que el harness no exponia el consumo. El esquema 2 admite MEDICION: el transcript de la sesion de Claude Code lleva usage por peticion (entrada, escritura de cache por TTL, lectura de cache, salida, razonamiento, herramientas de servidor) y eso es un dato real, no una suposicion. Cuando no hay transcript se sigue pudiendo estimar: 'es_estimacion' distingue los dos casos y ninguna vista puede confundirlos.",
+  "type": "object",
+  "required": ["esquema", "es_estimacion", "metodo", "tarifa", "fases"],
+  "properties": {
+    "esquema": { "const": 2 },
+    "es_estimacion": {
+      "type": "boolean",
+      "description": "false = medido desde el transcript. true = estimado. Regla 6: si es estimacion hay que decirlo, y si es medicion hay que poder comprobarla con 'procedencia'."
+    },
+    "metodo": { "type": "string", "description": "Como se obtuvo, en prosa. Obligatorio." },
+    "supuestos": { "type": "array", "items": { "type": "string" } },
+    "procedencia": {
+      "type": ["object", "null"],
+      "description": "De donde sale la medicion, para que se pueda rehacer. Obligatorio si es_estimacion es false.",
+      "properties": {
+        "transcript": { "type": ["string", "null"], "description": "Ruta del .jsonl leido." },
+        "sesiones": { "type": "array", "items": { "type": "string" } },
+        "peticiones": { "type": ["integer", "null"], "description": "Peticiones al modelo contabilizadas." },
+        "peticiones_subagente": { "type": ["integer", "null"], "description": "De las anteriores, cuantas son sidechain (subagentes). Son las llamadas que no se ven en la conversacion." },
+        "ventana": { "type": ["string", "null"], "description": "Intervalo ISO-8601 cubierto." },
+        "sin_atribuir": { "type": ["integer", "null"], "description": "Peticiones que caen fuera de toda ventana de fase. No se reparten: se declaran." }
+      }
+    },
+    "tarifa": {
+      "type": "object",
+      "required": ["modelo", "entrada_usd_mtok", "salida_usd_mtok", "fuente"],
+      "properties": {
+        "modelo": { "type": "string" },
+        "entrada_usd_mtok": { "type": "number" },
+        "salida_usd_mtok": { "type": "number" },
+        "cache_lectura_usd_mtok": { "type": ["number", "null"], "description": "Tipico: 0,1x la entrada." },
+        "cache_escritura_5m_usd_mtok": { "type": ["number", "null"], "description": "Tipico: 1,25x la entrada." },
+        "cache_escritura_1h_usd_mtok": { "type": ["number", "null"], "description": "Tipico: 2x la entrada." },
+        "usd_eur": { "type": ["number", "null"] },
+        "fuente": { "type": "string" },
+        "fecha_tarifa": { "type": ["string", "null"] }
+      }
+    },
+    "tokens": {
+      "type": ["object", "null"],
+      "description": "Totales del run. Cada concepto por separado porque cada uno tiene precio distinto: agregarlos en un solo numero de 'tokens' esconde que la lectura de cache suele ser la mitad de la factura.",
+      "properties": {
+        "entrada": { "type": ["integer", "null"] },
+        "cache_escritura_5m": { "type": ["integer", "null"] },
+        "cache_escritura_1h": { "type": ["integer", "null"] },
+        "cache_lectura": { "type": ["integer", "null"] },
+        "salida": { "type": ["integer", "null"] },
+        "razonamiento": { "type": ["integer", "null"], "description": "Subconjunto de 'salida', no se suma aparte. Se declara porque es la palanca de coste que se puede bajar con el nivel de esfuerzo." },
+        "busquedas_web": { "type": ["integer", "null"] },
+        "fetch_web": { "type": ["integer", "null"] }
+      }
+    },
+    "fases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fase", "nombre", "naturaleza"],
+        "properties": {
+          "fase": { "type": "string" },
+          "nombre": { "type": "string" },
+          "naturaleza": {
+            "type": "string",
+            "enum": ["determinista", "orquestacion", "mixta", "no_ejecutada"],
+            "description": "determinista = codigo, no gasta tokens. orquestacion = pasa por el modelo."
+          },
+          "medido": {
+            "type": "object",
+            "description": "Lo que SI se midio de verdad.",
+            "properties": {
+              "segundos": { "type": ["number", "null"] },
+              "peticiones": { "type": ["integer", "null"] },
+              "peticiones_subagente": { "type": ["integer", "null"] },
+              "tokens_entrada": { "type": ["integer", "null"] },
+              "tokens_cache_escritura": { "type": ["integer", "null"] },
+              "tokens_cache_lectura": { "type": ["integer", "null"] },
+              "tokens_salida": { "type": ["integer", "null"] },
+              "tokens_razonamiento": { "type": ["integer", "null"] },
+              "usd": { "type": ["number", "null"] },
+              "bytes_leidos": { "type": ["integer", "null"] },
+              "bytes_producidos": { "type": ["integer", "null"] },
+              "peticiones_http": { "type": ["integer", "null"] }
+            }
+          },
+          "estimado": {
+            "type": "object",
+            "properties": {
+              "tokens_entrada": { "type": ["integer", "null"] },
+              "tokens_salida": { "type": ["integer", "null"] },
+              "usd": { "type": ["number", "null"] }
+            }
+          },
+          "confianza": { "type": "string", "enum": ["alta", "media", "baja", "ninguna"] },
+          "nota": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "total_usd": { "type": ["number", "null"] },
+    "total_eur": { "type": ["number", "null"] },
+    "total_estimado_usd": { "type": ["number", "null"], "description": "Compatibilidad con esquema 1." },
+    "aviso": { "type": "string" }
+  }
+}

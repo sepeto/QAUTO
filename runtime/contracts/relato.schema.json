@@ -1,0 +1,98 @@
+{
+  "titulo": "relato.json — la narrativa del informe legible (v8)",
+  "_nota": "Lo escribe el Cronista o el Director siguiendo la skill qauto-informe, y se valida al escribir con `python -m qauto artefacto --nombre relato`. El código no inventa texto: compone la página (`python -m qauto relato`) con lo que hay aquí más las fichas, vídeos y refutaciones del run. Las reglas de longitud que el esquema no puede expresar (título < 8 palabras, sin jerga en `idea`) las avisa `relato.revisar_redaccion`.",
+  "type": "object",
+  "required": ["esquema", "titulo", "veredicto", "ideas_clave", "flujos", "grupos_hallazgos"],
+  "additionalProperties": false,
+  "properties": {
+    "esquema": {"const": 1},
+    "titulo": {"type": "string", "minLength": 1},
+    "titulo_corto": {"type": ["string", "null"]},
+    "subtitulo": {"type": ["string", "null"]},
+    "objetivo": {"type": ["string", "null"]},
+    "provisional": {"type": "boolean"},
+    "veredicto": {
+      "type": "object",
+      "required": ["estado", "frase"],
+      "additionalProperties": false,
+      "properties": {
+        "estado": {"type": "string", "enum": ["pasa", "aviso", "falla", "pend", "no_evaluado"]},
+        "frase": {"type": "string", "minLength": 1},
+        "parrafos": {"type": "array", "maxItems": 2, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "ideas_clave": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["estado", "titulo", "texto"],
+        "additionalProperties": false,
+        "properties": {
+          "estado": {"type": "string", "enum": ["pasa", "aviso", "falla", "pend", "no_evaluado"]},
+          "titulo": {"type": "string", "minLength": 1},
+          "texto": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "pasos_hero": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "flujos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["test", "nombre", "pasos"],
+        "additionalProperties": false,
+        "properties": {
+          "test": {"type": "string", "minLength": 1},
+          "nombre": {"type": "string", "minLength": 1},
+          "url": {"type": ["string", "null"]},
+          "resumen": {"type": ["string", "null"]},
+          "pasos": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["estado", "idea"],
+              "additionalProperties": false,
+              "properties": {
+                "estado": {"type": "string", "enum": ["pasa", "aviso", "falla", "pend", "no_evaluado"]},
+                "idea": {"type": "string", "minLength": 1},
+                "detalle": {"type": ["string", "null"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "grupos_hallazgos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tema", "idea", "items"],
+        "additionalProperties": false,
+        "properties": {
+          "tema": {"type": "string", "minLength": 1},
+          "idea": {"type": "string", "minLength": 1},
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "severidad", "titulo", "idea"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "severidad": {"type": "string", "enum": ["critica", "alta", "media", "baja"]},
+                "titulo": {"type": "string", "minLength": 1},
+                "idea": {"type": "string", "minLength": 1},
+                "detalle": {"type": ["string", "null"]},
+                "evidencia": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

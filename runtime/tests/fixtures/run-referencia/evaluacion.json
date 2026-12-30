@@ -1,0 +1,18 @@
+{
+  "scores": {
+    "ux": 74,
+    "confianza": 63,
+    "claridad": 86,
+    "adecuacion_negocio": 85
+  },
+  "por_que": {
+    "ux": "Los 12 recorridos probados (listado con filtros, wizard de presupuesto, simulador, glosario, FAQ) pasan sin fallos y con validación real, pero un TBT de 1.25-2.32s en las páginas de más peso y defectos de accesibilidad reales (etiquetas solo por placeholder, landmarks inconsistentes) penalizan la experiencia de una parte real de los usuarios.",
+    "confianza": "Los sellos de 'Verified', las cifras de captación, los casos antes/después con fecha y los avisos de protección de datos en el wizard transmiten seriedad, pero la ausencia de CSP/X-Frame-Options/X-Content-Type-Options en páginas que piden fotos y datos de salud, y una foto de caso con marca de agua en turco sin traducir, son grietas de profesionalidad para un negocio que vive de que te fíes.",
+    "claridad": "La propuesta de valor ('Your smart finder of hair transplant clinics'), el proceso en 3 pasos y un glosario dedicado a la jerga del sector hacen que cualquier visitante sin conocimiento previo entienda qué es Clínicas Demo y cómo usarlo.",
+    "adecuacion_negocio": "Reúne exactamente las piezas de un marketplace de captación de leads médicos (listado con filtros, casos, países, simulador de match, wizard de presupuesto, blog/glosario para SEO, página para clínicas socias) y el SEO mide 99/100, dándole alcance orgánico; el rendimiento y la seguridad son los puntos que más probablemente filtran leads antes de completar el formulario."
+  },
+  "opinion": "Clínicas Demo se presenta como un directorio de trasplante capilar bien pensado para su modelo de negocio: en una sola visita se entiende que es un buscador de clínicas verificadas, con casos antes/después fechados, un simulador tipo wizard que empareja al usuario con clínicas y un formulario de presupuesto con validación real y mensajes explícitos de protección de datos — las piezas de un marketplace de leads médicos completo y coherente, reforzado por un SEO casi perfecto (99/100) que le da alcance orgánico y por doce recorridos de negocio probados que pasan todos sin fallos. Lo que resta credibilidad no es tanto lo que se ve sino lo que no se ve: no hay cabeceras de seguridad básicas (CSP, X-Frame-Options, X-Content-Type-Options) en páginas donde se piden fotos y datos de salud, el hilo principal se bloquea 1.2-2.3 segundos en las fichas de clínica y en el blog, y persisten defectos de accesibilidad reales -aunque bastante menos graves de lo que sugería la primera lectura del hallazgo, que la refutación obligó a matizar- que dejan fuera a usuarios de tecnología asistiva; a eso se suma un detalle menor pero visible, una foto de antes/después con marca de agua en turco sin traducir, que rompe la pulcritud del resto del sitio. Para un negocio donde la decisión de dejar tus datos médicos depende de cuánto te fíes en los primeros segundos, lo accionable es concreto: cerrar primero las cabeceras de seguridad del formulario de asistencia, aligerar el JavaScript de las páginas de ficha de clínica y artículo de blog, y homogeneizar el idioma de las imágenes de casos antes de seguir invirtiendo en tráfico -el motor de captación ya funciona, pero cada segundo de bloqueo y cada hueco de confianza visible es un lead que no llega a completar el wizard.",
+  "procedencia": "qauto-evaluador (fase-de-run 6, evaluación holística)",
+  "esquema": 4,
+  "nota_global": 77.0
+}

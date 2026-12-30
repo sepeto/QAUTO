@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "indice",
+  "description": "Agregado de los analisis que hay en disco. Solo recoge lo ya escrito: si un dato no esta en un artefacto, va null (regla 6).",
+  "type": "object",
+  "required": ["esquema", "generado", "webs"],
+  "properties": {
+    "esquema": { "const": 1 },
+    "generado": { "type": "string" },
+    "webs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "analisis"],
+        "properties": {
+          "slug": { "type": "string" },
+          "objetivo": { "type": ["string", "null"] },
+          "analisis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["run", "estado"],
+              "properties": {
+                "run": { "type": "string" },
+                "fecha": { "type": ["string", "null"] },
+                "profundidad": { "type": ["string", "null"] },
+                "estado": {
+                  "type": "string",
+                  "enum": ["cerrado", "en_curso", "incompleto", "sin_estado"]
+                },
+                "nota": { "type": ["number", "null"] },
+                "hallazgos": {
+                  "type": "object",
+                  "properties": {
+                    "critica": { "type": "integer" },
+                    "alta": { "type": "integer" },
+                    "media": { "type": "integer" },
+                    "baja": { "type": "integer" }
+                  }
+                },
+                "sin_refutar": { "type": ["integer", "null"] },
+                "degradaciones": { "type": ["integer", "null"] },
+                "artefactos": { "type": "array", "items": { "type": "string" } },
+                "informe": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "esquema": 4,
+  "objetivo": "https://clinicas-demo.example/",
+  "universo_estimado": 21,
+  "fuente_del_universo": "declarado",
+  "estados": [
+    {
+      "id": "home",
+      "nombre": "Inicio",
+      "url": "https://clinicas-demo.example/",
+      "tras_login": false,
+      "captura": "capturas/home.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": [
+        "clinicas-listado",
+        "resultados-listado",
+        "paises-listado",
+        "faq",
+        "about-us",
+        "asistencia",
+        "login",
+        "signup",
+        "simulador"
+      ]
+    },
+    {
+      "id": "clinicas-listado",
+      "nombre": "Listado de clínicas",
+      "url": "https://clinicas-demo.example/hair-transplant-clinics",
+      "tras_login": false,
+      "captura": "capturas/clinics-listado.png",
+      "selectores": [
+        "h1.lg:text-4xl",
+        "main"
+      ],
+      "transiciones": [
+        "clinica-detalle"
+      ]
+    },
+    {
+      "id": "clinica-detalle",
+      "nombre": "Ficha de clínica",
+      "url": "https://clinicas-demo.example/hair-transplant-clinic/clinica-de-ejemplo",
+      "tras_login": false,
+      "captura": "capturas/clinica-detalle.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": [
+        "caso-detalle",
+        "pais-detalle",
+        "asistencia"
+      ]
+    },
+    {
+      "id": "resultados-listado",
+      "nombre": "Listado de resultados antes/después",
+      "url": "https://clinicas-demo.example/results-before-after-hair-transplant",
+      "tras_login": false,
+      "captura": "capturas/resultados-listado.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": [
+        "caso-detalle"
+      ]
+    },
+    {
+      "id": "caso-detalle",
+      "nombre": "Ficha de caso antes/después",
+      "url": "https://clinicas-demo.example/results-before-after-hair-transplant/caso-de-ejemplo-1",
+      "tras_login": false,
+      "captura": "capturas/caso-detalle.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "paises-listado",
+      "nombre": "Listado de países",
+      "url": "https://clinicas-demo.example/countries",
+      "tras_login": false,
+      "captura": "capturas/paises-listado.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": [
+        "pais-detalle"
+      ]
+    },
+    {
+      "id": "pais-detalle",
+      "nombre": "Ficha de país",
+      "url": "https://clinicas-demo.example/country/best-hair-transplant-clinics-in-spain",
+      "tras_login": false,
+      "captura": "capturas/pais-detalle.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": [
+        "clinica-detalle"
+      ]
+    },
+    {
+      "id": "faq",
+      "nombre": "Preguntas frecuentes",
+      "url": "https://clinicas-demo.example/hair-transplant-clinics-faq",
+      "tras_login": false,
+      "captura": "capturas/faq.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "about-us",
+      "nombre": "Sobre nosotros",
+      "url": "https://clinicas-demo.example/about-us",
+      "tras_login": false,
+      "captura": "capturas/about-us.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "asistencia",
+      "nombre": "Asistencia / solicitar presupuesto (formulario wizard)",
+      "url": "https://clinicas-demo.example/assistance",
+      "tras_login": false,
+      "captura": "capturas/assistance.png",
+      "selectores": [
+        "h1",
+        "#treatment-0"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "login",
+      "nombre": "Inicio de sesión",
+      "url": "https://clinicas-demo.example/auth/login",
+      "tras_login": false,
+      "captura": "capturas/login.png",
+      "selectores": [
+        "#email",
+        "#password"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "signup",
+      "nombre": "Registro de usuario",
+      "url": "https://clinicas-demo.example/auth/signup",
+      "tras_login": false,
+      "captura": "capturas/signup.png",
+      "selectores": [
+        "#name",
+        "#email",
+        "#password",
+        "#confirmPassword"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "blog-listado",
+      "nombre": "Listado del blog",
+      "url": "https://clinicas-demo.example/blog",
+      "tras_login": false,
+      "captura": "capturas/blog.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": [
+        "blog-articulo",
+        "glosario"
+      ]
+    },
+    {
+      "id": "blog-articulo",
+      "nombre": "Artículo del blog",
+      "url": "https://clinicas-demo.example/blog/discover-effective-dht-blockers-for-preventing-hair-loss",
+      "tras_login": false,
+      "captura": "capturas/blog-articulo.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "glosario",
+      "nombre": "Glosario de términos",
+      "url": "https://clinicas-demo.example/glossary",
+      "tras_login": false,
+      "captura": "capturas/glosario.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "our-services",
+      "nombre": "Nuestros servicios (para clínicas)",
+      "url": "https://clinicas-demo.example/our-services",
+      "tras_login": false,
+      "captura": "capturas/our-services.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": [
+        "partner-with-clinicas-demo"
+      ]
+    },
+    {
+      "id": "simulador",
+      "nombre": "Simulador Clínicas Demo (asistente modal)",
+      "url": "https://clinicas-demo.example/",
+      "tras_login": false,
+      "captura": "capturas/simulador.png",
+      "selectores": [
+        "#simulationModal"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "procedimientos",
+      "nombre": "Procedimientos",
+      "url": "https://clinicas-demo.example/procedures",
+      "tras_login": false,
+      "captura": "capturas/procedures.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "metodologia",
+      "nombre": "Metodología",
+      "url": "https://clinicas-demo.example/methodology",
+      "tras_login": false,
+      "captura": "capturas/methodology.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "legal-terminos",
+      "nombre": "Términos de uso (legal)",
+      "url": "https://clinicas-demo.example/legal/terms-of-use",
+      "tras_login": false,
+      "captura": "capturas/legal-terminos.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": []
+    },
+    {
+      "id": "partner-with-clinicas-demo",
+      "nombre": "Únete a Clínicas Demo (clínicas)",
+      "url": "https://clinicas-demo.example/partner-with-clinicas-demo",
+      "tras_login": false,
+      "captura": "capturas/partner-with-clinicas-demo.png",
+      "selectores": [
+        "h1"
+      ],
+      "transiciones": []
+    }
+  ]
+}

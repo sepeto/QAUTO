@@ -1,0 +1,477 @@
+{
+  "esquema": 4,
+  "objetivo": "https://clinicas-demo.example/",
+  "run": "2026-08-12_175244_estandar_web",
+  "idioma": "es",
+  "preset": null,
+  "ejes": [
+    {
+      "eje": "carga",
+      "estado": "medido",
+      "nota": 43,
+      "motor": "Lighthouse 13.4.1 (performance-only) sobre 3 páginas, atacando el Chrome real ya vivo en localhost:9222 (perfil C:\\chrome-mcp-profile) con --port=9222",
+      "motivo": "El lanzador propio del runtime (npx lighthouse --chrome-flags=--remote-debugging-port=0) falló con 'Unable to connect to Chrome' porque este equipo no tiene un Chrome instalable/lanzable para chrome-launcher (doctor.chrome=false). Se relanzó Lighthouse apuntando a la instancia real vía --port=9222 en su lugar: la medida es real, pero corre sobre un perfil de Chrome persistente con extensiones y estado propio, no una instancia headless limpia — degradación metodológica declarada, no ausencia de medida. Evidencia: conocimiento/_bruto/medida-carga-multi.json, lighthouse-home.json, lighthouse-clinica-detalle.json, lighthouse-blog-articulo.json"
+    },
+    {
+      "eje": "carga-concurrente",
+      "estado": "no_evaluado",
+      "nota": null,
+      "motor": "k6",
+      "motivo": "k6 no está disponible en el entorno (doctor.json lo marca ausente) y, aunque lo estuviera, no hay autorización expresa del Director para pruebas multiusuario en este run — regla de oro del Auditor. ⚪ declarado, no estimado."
+    },
+    {
+      "eje": "seguridad",
+      "estado": "medido",
+      "nota": 50,
+      "motor": "urllib (cabeceras HTTP, TLS del esquema de la URL, Set-Cookie) sobre 8 páginas muestreadas",
+      "motivo": "Nota calculada como media de ok=1/aviso=0.5/fallo=0 sobre los 7 checks de medida.py, idéntica en las 8 páginas muestreadas (50/100 en cada una: fallan CSP, X-Frame-Options y X-Content-Type-Options; HTTPS, HSTS y Secure-cookie-por-ausencia pasan; Server queda en aviso). No mide mixed-content activo (requeriría render con navegador, no solo la respuesta HTML de origen) ni cabeceras de recursos de terceros — evidencia: conocimiento/_bruto/medida-seguridad-multi.json"
+    },
+    {
+      "eje": "seo",
+      "estado": "medido",
+      "nota": 99,
+      "motor": "urllib+regex (título/H1/meta description/canonical/OG/JSON-LD/lang) sobre 20 páginas + verificación directa de robots.txt y sitemap-index.xml",
+      "motivo": "Nota calculada igual que seguridad (media ok/aviso/fallo) sobre los 20 estados muestreados. robots.txt y sitemap-index.xml se verificaron aparte con curl (no es un check de medida.py). Evidencia: conocimiento/_bruto/medida-seo-multi.json, robots.txt, sitemap-index.xml"
+    },
+    {
+      "eje": "accesibilidad",
+      "estado": "medido",
+      "nota": 51,
+      "motor": "axe-core (vendorizado, assets/axe/axe.min.js) inyectado con tools/axe_scan.js (Playwright headless, sin sesión — ninguno de los 19 estados muestreados exige login) sobre 19 páginas",
+      "motivo": "Nota = media de 100 − Σ(peso_impacto) por regla infringida en cada página (peso: critical=15, serious=10, moderate=5, minor=2; conteo por regla, no por nodo, para no sobre-penalizar páginas verbosas). Con un pass-rate crudo de reglas (passes/(passes+violations)) la media sube a 85, pero esa cifra no pesa que 'label' (critical) y 'summary-name' (serious) aparecen en las 19/19 páginas muestreadas, por eso se usa la nota ponderada como más representativa del impacto real. Evidencia: conocimiento/_bruto/axe-scan.json"
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "a11y-001",
+      "titulo": "Formularios sin etiquetas accesibles en todas las páginas muestreadas",
+      "eje": "accesibilidad",
+      "severidad": "critica",
+      "descripcion": "axe-core reporta la regla 'label' (Form elements must have labels, impact=critical) en las 19/19 páginas escaneadas, con 42 nodos afectados en total. Un lector de pantalla no puede anunciar qué introduce el usuario en esos campos — bloquea el uso del formulario de asistencia, login, signup y cualquier buscador/filtro del sitio para usuarios de tecnología asistiva.",
+      "clase": "producto",
+      "evidencia": [
+        "conocimiento/_bruto/axe-scan.json (regla 'label', 42 nodos, 19/19 páginas)",
+        "https://clinicas-demo.example/assistance",
+        "https://clinicas-demo.example/auth/login",
+        "https://clinicas-demo.example/auth/signup"
+      ],
+      "refutacion": {
+        "estado": "retirado",
+        "refutadores": [
+          {
+            "lente": "reproduce",
+            "refuta": true,
+            "argumento": "Re-ejecutado en vivo: el nodo que dispara 'label' en /assistance, /auth/login, /auth/signup es SIEMPRE #navigation-drawer (toggle oculto del menu hamburguesa), NO los campos reales del formulario (#email/#password/checkboxes SI tienen label y pasan). Los 18 nodos de FAQ son un acordeon radio CSS-only. La regla tecnica reproduce pero la narrativa de 'bloquea formularios' no se sostiene.",
+            "artefactos": [
+              "conocimiento/_bruto/axe-scan.json",
+              "verificacion en vivo axe-core sobre /assistance, /auth/login, /auth/signup, /hair-transplant-clinics-faq"
+            ]
+          },
+          {
+            "lente": "evidencia",
+            "refuta": true,
+            "argumento": "El conteo agregado (19/19, 42 nodos) esta bien evidenciado, pero axe-scan.json solo cuenta nodos por regla/pagina sin selector ni HTML - no permite confirmar QUE campo concreto carece de label. La mencion a 'buscadores/filtros' no tiene respaldo en las URLs citadas como evidencia.",
+            "artefactos": [
+              "conocimiento/_bruto/axe-scan.json",
+              "tools/axe_scan.js"
+            ]
+          },
+          {
+            "lente": "severidad",
+            "refuta": true,
+            "argumento": "El arbol de accesibilidad real (el que consume un lector de pantalla via la API del SO) muestra que TODOS los campos de login/signup/assistance exponen nombre accesible via fallback de placeholder -> el formulario NO esta bloqueado como afirma el hallazgo. El defecto es real (anti-patron WCAG placeholder-only) pero la calificacion 'critica' + 'bloquea' es una sobre-extension no soportada por lo observado en vivo.",
+            "artefactos": [
+              "snapshot de accesibilidad en vivo /auth/login, /auth/signup, /assistance"
+            ]
+          },
+          {
+            "lente": "alcance",
+            "refuta": true,
+            "argumento": "17 de 19 paginas tienen exactamente 1 nodo (firma de un unico componente de plantilla compartido, el toggle de navegacion), mientras 2 paginas (home=7, FAQ=18) concentran el 60% del volumen total. La narrativa de '42 arreglos dispersos por todo el sitio' esta inflada: la correccion probablemente se concentra en 1 componente compartido + 2 focos puntuales.",
+            "artefactos": [
+              "conocimiento/_bruto/axe-scan.json"
+            ]
+          }
+        ],
+        "motivo_de_retirada": "Las 4 lentes coinciden en que el hallazgo, tal como esta redactado, sobre-extiende una regla tecnica real: los nodos que dispara axe-core 'label' en las paginas citadas como evidencia (login/signup/assistance) son el toggle de navegacion oculto (#navigation-drawer) y un acordeon CSS-only en FAQ, NO los campos de datos del formulario -- que si tienen nombre accesible (via label real o fallback de placeholder verificado en el arbol de accesibilidad real). La afirmacion de que 'bloquea el uso de login/signup/assistance para lectores de pantalla' no se sostiene contra la verificacion en vivo. Se retira como hallazgo 'critica' de bloqueo; el defecto tecnico subyacente (placeholder-only en campos de texto, toggle sin nombre accesible) es real y queda documentado en el propio informe para que no se pierda, pero no computa en el score con esta severidad/alcance."
+      }
+    },
+    {
+      "id": "a11y-002",
+      "titulo": "Elementos <summary> sin texto accesible en todas las páginas muestreadas",
+      "eje": "accesibilidad",
+      "severidad": "alta",
+      "descripcion": "axe-core reporta la regla 'summary-name' (Summary elements must have discernible text, impact=serious) en las 19/19 páginas, 19 nodos en total (1 por página) — parece un componente compartido en la plantilla (posible acordeón/FAQ o 'ver más'). Sin nombre accesible, un lector de pantalla anuncia el control como vacío.",
+      "clase": "producto",
+      "evidencia": [
+        "conocimiento/_bruto/axe-scan.json (regla 'summary-name', 19 nodos, 19/19 páginas)"
+      ],
+      "refutacion": {
+        "estado": "inferido",
+        "refutadores": [
+          {
+            "lente": "reproduce",
+            "refuta": false,
+            "argumento": "Reproducido en vivo con axe-core 4.10.2 (la version real que usa QAuto, no la del CDN que carecia de la regla): es el selector de idioma sin nombre accesible, componente de plantilla compartido presente en home y blog identicamente. La hipotesis original del hallazgo (acordeon/FAQ) era incorrecta pero el defecto se reproduce de forma exacta y determinista.",
+            "artefactos": [
+              ".claude/skills/qauto/assets/axe/axe.min.js",
+              "verificacion en vivo home y /blog"
+            ]
+          },
+          {
+            "lente": "evidencia",
+            "refuta": false,
+            "argumento": "19/19 paginas verificadas programaticamente contra axe-scan.json: la regla 'summary-name' aparece con nodes=1 en las 19, sumando exactamente 19 -- cifra exacta, no inflada. Unica reserva: el artefacto no trae selector/HTML por nodo, solo limita profundizar mas, no contradice la cifra.",
+            "artefactos": [
+              "conocimiento/_bruto/axe-scan.json"
+            ]
+          },
+          {
+            "lente": "severidad",
+            "refuta": false,
+            "argumento": "No es un elemento decorativo: es el conmutador de idioma, un control de navegacion funcional presente via plantilla compartida en 19/19 paginas. Es un fallo WCAG 4.1.2 (Name/Role/Value) nivel A -- el mapeo estandar de axe-core 'serious'->'alta' no esta inflado para este caso.",
+            "artefactos": [
+              "verificacion en vivo /auth/login",
+              "scratchpad/a11y-002-summary-live.png"
+            ]
+          },
+          {
+            "lente": "alcance",
+            "refuta": true,
+            "argumento": "El patron es identico (1 nodo por pagina, sin variacion) en 19 paginas de tipos radicalmente distintos (login, legal, blog, ficha de clinica, landing) -- firma clasica de un UNICO componente de plantilla compartido (el selector de idioma del header/footer), no de 19 fallos de contenido independientes. El alcance de exposicion (19/19 paginas) es correcto tal cual esta escrito, pero el esfuerzo real de correccion es previsiblemente 1 componente, no 19 issues separados.",
+            "artefactos": [
+              "conocimiento/_bruto/axe-scan.json"
+            ]
+          }
+        ],
+        "motivo_de_retirada": null
+      }
+    },
+    {
+      "id": "a11y-003",
+      "titulo": "Contraste de color insuficiente, concentrado en /our-services",
+      "eje": "accesibilidad",
+      "severidad": "media",
+      "descripcion": "axe-core reporta 'color-contrast' (impact=serious) en 8 de las 19 páginas muestreadas (16 nodos en total), con la mayor concentración en https://clinicas-demo.example/our-services (9 nodos en una sola página). El resto del sitio lo sufre de forma puntual (1 nodo por página).",
+      "clase": "producto",
+      "evidencia": [
+        "conocimiento/_bruto/axe-scan.json (regla 'color-contrast', 8/19 páginas, pico en /our-services)"
+      ],
+      "refutacion": {
+        "estado": "sin_refutar",
+        "refutadores": [],
+        "motivo_de_retirada": null
+      }
+    },
+    {
+      "id": "a11y-004",
+      "titulo": "Estructura de landmarks y jerarquía de encabezados inconsistente en toda la plantilla",
+      "eje": "accesibilidad",
+      "severidad": "media",
+      "descripcion": "En las 19/19 páginas axe-core reporta 'heading-order' (niveles de encabezado que saltan, 23 nodos), 'region' (114 nodos de contenido fuera de cualquier landmark), 'landmark-unique' (22 nodos) y, en un subconjunto, 'landmark-main-is-top-level'/'landmark-no-duplicate-main'/'landmark-complementary-is-top-level' (3-4 páginas cada una). Es un patrón de plantilla, no de una página aislada: afecta a la navegación por regiones de cualquier usuario de lector de pantalla en todo el sitio.",
+      "clase": "producto",
+      "evidencia": [
+        "conocimiento/_bruto/axe-scan.json (reglas 'heading-order', 'region', 'landmark-unique', 'landmark-main-is-top-level', 'landmark-no-duplicate-main', 'landmark-complementary-is-top-level')"
+      ],
+      "refutacion": {
+        "estado": "sin_refutar",
+        "refutadores": [],
+        "motivo_de_retirada": null
+      }
+    },
+    {
+      "id": "seg-001",
+      "titulo": "Sin Content-Security-Policy, X-Frame-Options ni X-Content-Type-Options en ninguna página muestreada",
+      "eje": "seguridad",
+      "severidad": "alta",
+      "descripcion": "Las 8 páginas muestreadas (home, login, signup, assistance, ficha de clínica, artículo de blog, partner-with-clinicas-demo, our-services) devuelven cabeceras idénticas: sin Content-Security-Policy, sin X-Frame-Options y sin X-Content-Type-Options. Sí está presente Strict-Transport-Security (max-age=63072000) y la web fuerza HTTPS. La ausencia de X-Frame-Options/CSP con frame-ancestors deja la puerta abierta a clickjacking sobre páginas con formularios (login, assistance, signup); la ausencia de X-Content-Type-Options y CSP reduce la mitigación de XSS si algún día se cuela contenido no confiable.",
+      "clase": "producto",
+      "evidencia": [
+        "conocimiento/_bruto/medida-seguridad-multi.json",
+        "https://clinicas-demo.example/ (Content-Security-Policy: ausente, X-Frame-Options: ausente, X-Content-Type-Options: ausente)"
+      ],
+      "refutacion": {
+        "estado": "inferido",
+        "refutadores": [
+          {
+            "lente": "reproduce",
+            "refuta": false,
+            "argumento": "Repetida la comprobacion en vivo contra /, /auth/login y /assistance: mismo patron exacto que medida-seguridad-multi.json (HSTS presente, CSP/X-Frame-Options/X-Content-Type-Options ausentes en las 3), con X-Vercel-Cache:HIT confirmando que son respuestas reales de borde, no un error de medicion puntual.",
+            "artefactos": [
+              "conocimiento/_bruto/medida-seguridad-multi.json",
+              "comprobacion en vivo curl -I"
+            ]
+          },
+          {
+            "lente": "evidencia",
+            "refuta": false,
+            "argumento": "8/8 entradas de medida-seguridad-multi.json confirman fallo identico en las 3 cabeceras, corroborado con un dump crudo independiente (headers de la API de sesion de login) que muestra el mismo patron -- descarta un fallo sistematico del parser.",
+            "artefactos": [
+              "conocimiento/_bruto/medida-seguridad-multi.json",
+              "capturas/4.1-j-login-api-session-headers.txt"
+            ]
+          },
+          {
+            "lente": "severidad",
+            "refuta": true,
+            "argumento": "No hay PoC de framing real (es ausencia de cabecera inferida, no un exploit confirmado). El propio hallazgo admite que no hay panel de usuario con datos sensibles conocido en este run (nivel estandar, no exploro tras /auth/login). HSTS activo mitiga parcialmente el vector de MITM. Encaja mejor en severidad media que alta para este tipo de sitio (captacion de leads, sin dato sensible confirmado) en el estado actual del run.",
+            "artefactos": [
+              "conocimiento/_bruto/medida-seguridad-multi.json",
+              "mapa.json"
+            ]
+          },
+          {
+            "lente": "alcance",
+            "refuta": true,
+            "argumento": "Solo 8 de 20 estados mapeados (40%) fueron muestreados para seguridad. Las cabeceras identicas en las 8 sugieren config a nivel de plataforma (Vercel), lo que hace plausible extender el hallazgo al resto del sitio, pero eso es inferencia arquitectonica, no medicion directa de las 13 plantillas restantes. El hallazgo deberia acotarse a 'confirmado en 8/20 paginas muestreadas, extensible por patron pero no verificado en el resto'.",
+            "artefactos": [
+              "conocimiento/_bruto/medida-seguridad-multi.json",
+              "mapa.json",
+              "conocimiento/_bruto/sitemap-index.xml"
+            ]
+          }
+        ],
+        "motivo_de_retirada": null
+      }
+    },
+    {
+      "id": "seg-002",
+      "titulo": "Cabecera Server expone la plataforma de hosting (Vercel)",
+      "eje": "seguridad",
+      "severidad": "baja",
+      "descripcion": "Las 8 páginas muestreadas devuelven 'Server: Vercel'. Es información de bajo valor para un atacante (la plataforma ya es pública vía DNS/CDN), pero es una fuga de huella técnica evitable.",
+      "clase": "producto",
+      "evidencia": [
+        "conocimiento/_bruto/medida-seguridad-multi.json"
+      ],
+      "refutacion": {
+        "estado": "sin_refutar",
+        "refutadores": [],
+        "motivo_de_retirada": null
+      }
+    },
+    {
+      "id": "carga-001",
+      "titulo": "Rendimiento de carga pobre y consistente en las 3 páginas medidas",
+      "eje": "carga",
+      "severidad": "alta",
+      "descripcion": "Lighthouse (performance-only) da 41-45/100 en las 3 páginas medidas, con LCP entre 8.8s (blog) y 15.1s (home) y TBT entre 1.25s (home) y 2.32s (ficha de clínica). CLS es prácticamente 0 en las tres — no hay problema de estabilidad visual, el problema es tiempo hasta contenido útil y bloqueo del hilo principal. Para un sitio de captación de leads médicos donde el usuario decide en los primeros segundos si sigue o se va, un LCP de 9-15s es un candidato directo a pérdida de conversión. Advertencia metodológica: medido sobre un Chrome con perfil/extensiones reales vía CDP, no una instancia headless limpia (ver eje 'carga' → motivo) — la cifra exacta puede variar en un entorno aislado, pero la consistencia entre las 3 páginas (todas <50/100) hace improbable que sea ruido del entorno.",
+      "clase": "producto",
+      "evidencia": [
+        "conocimiento/_bruto/medida-carga-multi.json",
+        "conocimiento/_bruto/lighthouse-home.json (score 43, LCP 15056ms, TBT 1246ms)",
+        "conocimiento/_bruto/lighthouse-clinica-detalle.json (score 41, LCP 9123ms, TBT 2320ms)",
+        "conocimiento/_bruto/lighthouse-blog-articulo.json (score 45, LCP 8759ms, TBT 1698ms)"
+      ],
+      "refutacion": {
+        "estado": "inferido",
+        "refutadores": [
+          {
+            "lente": "reproduce",
+            "refuta": false,
+            "argumento": "Descartada la hipotesis de contaminacion por perfil/extensiones: la unica extension detectada aporta solo ~3.5ms de mainThreadTime frente a 1246-2320ms de TBT. Medida en vivo SIN throttling sobre el mismo Chrome da LCP=676ms (rapido) -- confirma que los 8.8-15.1s vienen del throttling movil intencional de Lighthouse (metodologia estandar simulate/mobile), no de un artefacto del entorno o del perfil contaminado.",
+            "artefactos": [
+              "conocimiento/_bruto/lighthouse-home.json",
+              "medicion en vivo performance_start_trace sin throttling"
+            ]
+          },
+          {
+            "lente": "evidencia",
+            "refuta": false,
+            "argumento": "Las cifras citadas (score 41-45, LCP 8.8-15.1s, TBT 1.25-2.32s) coinciden exactamente con los lighthouse-*.json crudos, sin redondeo sesgado -- son literalmente el minimo y maximo real de las 3 paginas, no una seleccion sesgada.",
+            "artefactos": [
+              "conocimiento/_bruto/lighthouse-home.json",
+              "conocimiento/_bruto/lighthouse-clinica-detalle.json",
+              "conocimiento/_bruto/lighthouse-blog-articulo.json"
+            ]
+          },
+          {
+            "lente": "severidad",
+            "refuta": true,
+            "argumento": "El LCP OBSERVADO real (no simulado) es de solo 611-747ms en las 3 paginas -- 12x a 24x mejor que el LCP simulado (8.8-15.1s) que el hallazgo usa para argumentar perdida de conversion. En 2 de las 3 paginas el LCP simulado incluso supera la duracion total del trace observado, una inconsistencia del modelo de simulacion Lantern que el hallazgo no reconcilia. El TBT y bootup-time si estan anclados en el trace real bajo CPU 4x (problema de JS pesado genuino), pero la cifra mas citada del hallazgo (LCP 9-15s = fuga de leads) es la mas fragil de toda la evidencia.",
+            "artefactos": [
+              "conocimiento/_bruto/lighthouse-home.json",
+              "conocimiento/_bruto/lighthouse-clinica-detalle.json",
+              "conocimiento/_bruto/lighthouse-blog-articulo.json"
+            ]
+          },
+          {
+            "lente": "alcance",
+            "refuta": false,
+            "argumento": "El hallazgo no extrapola a todo el sitio: tanto el titulo como la evidencia se cinen a las 3 paginas medidas, y justificacion_calibracion ya declara explicitamente la limitacion de cobertura sin que se le pidiera. Las 3 paginas elegidas (home + 2 plantillas que se repiten por cientos de URLs reales) no son una muestra conveniente, y su consistencia (todas <50/100) es evidencia a favor de una causa compartida de plantilla, no un problema de alcance mal declarado.",
+            "artefactos": [
+              "mapa.json",
+              "conocimiento/_bruto/medida-carga-multi.json",
+              "auditoria.json (justificacion_calibracion)"
+            ]
+          }
+        ],
+        "motivo_de_retirada": null
+      }
+    },
+    {
+      "id": "seo-001",
+      "titulo": "/sitemap.xml (ruta convencional) devuelve 404; el sitemap real vive en /sitemap-index.xml",
+      "eje": "seo",
+      "severidad": "baja",
+      "descripcion": "robots.txt declara correctamente 'Sitemap: https://clinicas-demo.example/sitemap-index.xml' (HTTP 200, sitemapindex válido apuntando a sitemap-0.xml) y Googlebot lo descubre por ahí sin problema. Pero la ruta convencional /sitemap.xml devuelve 404 (HTML de la SPA, no XML) — rompe la expectativa de cualquier herramienta o persona que la pruebe directamente sin pasar por robots.txt.",
+      "clase": "producto",
+      "evidencia": [
+        "conocimiento/_bruto/robots.txt",
+        "conocimiento/_bruto/sitemap-index.xml",
+        "https://clinicas-demo.example/sitemap.xml → HTTP 404"
+      ],
+      "refutacion": {
+        "estado": "sin_refutar",
+        "refutadores": [],
+        "motivo_de_retirada": null
+      }
+    },
+    {
+      "id": "seo-002",
+      "titulo": "Doble H1 en /about-us; sin Open Graph en login/signup",
+      "eje": "seo",
+      "severidad": "baja",
+      "descripcion": "https://clinicas-demo.example/about-us tiene 2 elementos H1 (medida.py lo marca 'aviso'). Las páginas /auth/login y /auth/signup no tienen ninguna etiqueta Open Graph (0 encontradas) — esperable en páginas de autenticación que no se comparten, así que el impacto real es bajo.",
+      "clase": "producto",
+      "evidencia": [
+        "conocimiento/_bruto/medida-seo-multi.json (about-us: 'Un único H1' = aviso, valor 2)",
+        "conocimiento/_bruto/medida-seo-multi.json (auth/login y auth/signup: 'Open Graph' = aviso, valor 0)"
+      ],
+      "refutacion": {
+        "estado": "sin_refutar",
+        "refutadores": [],
+        "motivo_de_retirada": null
+      }
+    },
+    {
+      "id": "cont-001",
+      "titulo": "Marca de agua en turco sin traducir en las fotos de casos antes/despues",
+      "eje": "funcional",
+      "severidad": "media",
+      "descripcion": "La foto de caso un médico de ejemplo (Istanbul) muestra un texto superpuesto en turco sin traducir: OPERASYON ONCESI 20.01.2025 (antes de la operacion) y 3800 GREFT SAFIR FUE OPERASYON SONRASI 9. AY (despues de la operacion, injerto 3800, mes 9). Verificado en vivo por el Director con captura de pantalla tras una senal del Evaluador (fase 6) que carecia de evidencia citable. Para un sitio que capta leads internacionales y vende confianza medica, una prueba social sin traducir reduce la profesionalidad percibida para el usuario que no lee turco.",
+      "clase": "producto",
+      "evidencia": [
+        "capturas/verificacion-marca-agua-turco.png",
+        "https://clinicas-demo.example/results-before-after-hair-transplant/caso-de-ejemplo-1"
+      ],
+      "refutacion": {
+        "estado": "verificado",
+        "refutadores": [
+          {
+            "lente": "evidencia",
+            "refuta": false,
+            "argumento": "Verificado en vivo por el Director (no por el autor original, el Evaluador) con captura de pantalla propia tras la fase de examen a ciegas senalar que la afirmacion original carecia de evidencia citable. El texto turco es legible y verificable en la captura adjunta.",
+            "artefactos": [
+              "capturas/verificacion-marca-agua-turco.png"
+            ]
+          }
+        ],
+        "motivo_de_retirada": null
+      }
+    }
+  ],
+  "no_me_los_creeria": [],
+  "justificacion_calibracion": "Clínicas Demo es un directorio/marketplace de clínicas de trasplante capilar: capta leads médicos mediante un formulario de presupuesto y un simulador, apoyándose en cifras de confianza (clínicas verificadas, casos, precios) para reducir la ansiedad de una decisión médica y económica. Añado 'confianza_medica' porque el negocio vive de que el usuario se crea esas cifras de verificación y de precio -si no se sostienen con datos reales, el modelo de negocio es humo- y 'friccion_conversion' porque el objetivo final de la web es que el usuario complete el wizard de asistencia o el simulador sin abandonarlo; cualquier fricción no detectada ahí cuesta leads reales, que es el ingreso del negocio. Mantengo los pesos por defecto de fábrica (credibilidad 0.30, impacto 0.30, claridad 0.15, confianza_medica 0.125, friccion_conversion 0.125): credibilidad e impacto siguen pesando el doble que claridad por la razón heredada de v1, y reparto el resto a partes iguales entre las dos métricas del preset para no sesgar la nota hacia una de las dos antes de ver los 12 tests reales.",
+  "coste_eur": null,
+  "degradaciones": [
+    "Cobertura de mapa (fase 2): el Cartógrafo declaró un universo de 21 estados/plantillas distintas (fuente 'declarado'), tras corregir un primer intento que había contado 1432 URLs literales del sitemap como si fueran estados. Clínicas Demo es un directorio con cientos de fichas de clínica/país/caso generadas por plantilla; los 21 estados cubren todos los TIPOS de pantalla detectados, pero no cada instancia individual — los hallazgos de este run son consistentes entre páginas del mismo tipo (indicio de defecto de plantilla), pero no se puede afirmar que las páginas no muestreadas de cada plantilla se comporten igual.",
+    "carga (Lighthouse): el chrome-launcher propio del runtime no encontró un Chrome lanzable en esta máquina (doctor.chrome=false); se sustituyó por --port=9222 contra el Chrome real ya vivo del perfil C:\\chrome-mcp-profile. Medida real, pero método distinto al canónico del runtime — ver eje 'carga'.",
+    "carga-concurrente (k6): no_evaluado — k6 no está en el entorno y no hay autorización expresa del Director para multiusuario en este run.",
+    "seguridad: no se comprobó mixed-content activo (recursos http:// cargados desde una página https://) porque medida.py solo inspecciona la respuesta HTML de origen, no el render completo con todos los subrecursos.",
+    "coste_eur no instrumentado (regla de la casa: null en vez de 0.0, ver CLAUDE.md del proyecto)."
+  ],
+  "accesibilidad_detalle": [
+    {
+      "id": "label",
+      "impact": "critical",
+      "nodos": 42,
+      "modulos": 19,
+      "help": "Form elements must have labels"
+    },
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "nodos": 4,
+      "modulos": 2,
+      "help": "Buttons must have discernible text"
+    },
+    {
+      "id": "select-name",
+      "impact": "critical",
+      "nodos": 1,
+      "modulos": 1,
+      "help": "Select element must have an accessible name"
+    },
+    {
+      "id": "summary-name",
+      "impact": "serious",
+      "nodos": 19,
+      "modulos": 19,
+      "help": "Summary elements must have discernible text"
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodos": 16,
+      "modulos": 8,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "nodos": 114,
+      "modulos": 19,
+      "help": "All page content should be contained by landmarks"
+    },
+    {
+      "id": "heading-order",
+      "impact": "moderate",
+      "nodos": 23,
+      "modulos": 19,
+      "help": "Heading levels should only increase by one"
+    },
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "nodos": 22,
+      "modulos": 19,
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination"
+    },
+    {
+      "id": "landmark-complementary-is-top-level",
+      "impact": "moderate",
+      "nodos": 4,
+      "modulos": 4,
+      "help": "Aside should not be contained in another landmark"
+    },
+    {
+      "id": "landmark-main-is-top-level",
+      "impact": "moderate",
+      "nodos": 3,
+      "modulos": 3,
+      "help": "Main landmark should not be contained in another landmark"
+    },
+    {
+      "id": "landmark-no-duplicate-main",
+      "impact": "moderate",
+      "nodos": 3,
+      "modulos": 3,
+      "help": "Document should not have more than one main landmark"
+    },
+    {
+      "id": "image-redundant-alt",
+      "impact": "minor",
+      "nodos": 30,
+      "modulos": 2,
+      "help": "Alternative text of images should not be repeated as text"
+    },
+    {
+      "id": "empty-heading",
+      "impact": "minor",
+      "nodos": 2,
+      "modulos": 1,
+      "help": "Headings should not be empty"
+    }
+  ]
+}

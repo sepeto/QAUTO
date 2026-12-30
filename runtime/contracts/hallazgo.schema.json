@@ -1,0 +1,35 @@
+{
+  "titulo": "hallazgo.schema.json — hallazgo canónico con refutación",
+  "type": "object",
+  "required": ["id", "titulo", "eje", "severidad", "descripcion", "evidencia", "refutacion"],
+  "properties": {
+    "id": {"type": "string"},
+    "titulo": {"type": "string"},
+    "eje": {"type": "string", "enum": ["funcional", "carga", "seguridad", "seo", "accesibilidad"]},
+    "severidad": {"type": "string", "enum": ["critica", "alta", "media", "baja"]},
+    "descripcion": {"type": "string"},
+    "clase": {"type": ["string", "null"], "enum": ["producto", "arnes", "entorno", null]},
+    "evidencia": {"type": "array", "items": {"type": "string"}},
+    "refutacion": {
+      "type": "object",
+      "required": ["estado", "refutadores", "motivo_de_retirada"],
+      "properties": {
+        "estado": {"type": "string", "enum": ["sin_refutar", "verificado", "inferido", "retirado"]},
+        "refutadores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["lente", "refuta", "argumento"],
+            "properties": {
+              "lente": {"type": "string", "enum": ["reproduce", "evidencia", "severidad", "alcance"]},
+              "refuta": {"type": "boolean"},
+              "argumento": {"type": "string"},
+              "artefactos": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "motivo_de_retirada": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

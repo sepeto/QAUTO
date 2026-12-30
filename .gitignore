@@ -1,0 +1,17 @@
+# Runs: capturas, vídeos y datos de las webs auditadas. Nunca se versionan.
+qauto-pruebas/
+.env
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.venv/
+# Node
+node_modules/
+# Ajustes personales de cada agente
+.claude/settings.local.json
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

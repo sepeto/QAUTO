@@ -1,0 +1,147 @@
+{
+  "esquema": 4,
+  "run": "2026-08-12_175244_estandar_web",
+  "objetivo": "https://clinicas-demo.example/",
+  "preset": null,
+  "idioma": "es",
+  "tipo_run": "linea_base",
+  "profundidad": "estandar",
+  "presupuesto_eur": 5.0,
+  "degradaciones_vivas": [],
+  "fases": {
+    "1": {
+      "estado": "completada",
+      "artefactos": [],
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "cache_r": 0,
+        "cache_w": 0
+      },
+      "coste_eur": null,
+      "medido": true,
+      "motivo": null,
+      "degradaciones": []
+    },
+    "2": {
+      "estado": "completada",
+      "artefactos": [
+        "mapa.json"
+      ],
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "cache_r": 0,
+        "cache_w": 0
+      },
+      "coste_eur": null,
+      "medido": true,
+      "motivo": "puerta no superada: cobertura de mapa 19/1432 < 60% del nivel estandar",
+      "degradaciones": []
+    },
+    "3": {
+      "estado": "completada",
+      "artefactos": [
+        "journeys.json"
+      ],
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "cache_r": 0,
+        "cache_w": 0
+      },
+      "coste_eur": null,
+      "medido": true,
+      "motivo": null,
+      "degradaciones": []
+    },
+    "4.1": {
+      "estado": "completada",
+      "artefactos": [
+        "resultados.json"
+      ],
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "cache_r": 0,
+        "cache_w": 0
+      },
+      "coste_eur": null,
+      "medido": true,
+      "motivo": null,
+      "degradaciones": []
+    },
+    "4.2": {
+      "estado": "completada",
+      "artefactos": [],
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "cache_r": 0,
+        "cache_w": 0
+      },
+      "coste_eur": null,
+      "medido": true,
+      "motivo": null,
+      "degradaciones": []
+    },
+    "5": {
+      "estado": "completada",
+      "artefactos": [],
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "cache_r": 0,
+        "cache_w": 0
+      },
+      "coste_eur": null,
+      "medido": true,
+      "motivo": null,
+      "degradaciones": []
+    },
+    "6": {
+      "estado": "completada",
+      "artefactos": [
+        "auditoria.json"
+      ],
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "cache_r": 0,
+        "cache_w": 0
+      },
+      "coste_eur": null,
+      "medido": true,
+      "motivo": null,
+      "degradaciones": []
+    },
+    "7": {
+      "estado": "completada",
+      "artefactos": [],
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "cache_r": 0,
+        "cache_w": 0
+      },
+      "coste_eur": null,
+      "medido": true,
+      "motivo": null,
+      "degradaciones": []
+    },
+    "8": {
+      "estado": "completada",
+      "artefactos": [],
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "cache_r": 0,
+        "cache_w": 0
+      },
+      "coste_eur": null,
+      "medido": true,
+      "motivo": null,
+      "degradaciones": []
+    }
+  }
+}

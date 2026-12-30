@@ -1,0 +1,94 @@
+{
+  "esquema": 1,
+  "proposito": "Ejemplos resueltos para que el Juez se calibre antes de puntuar tests reales. No sustituye al criterio del Juez sobre el caso concreto: es la vara de medir, con los anclajes literales de rubrica.json ya citados correctamente para que se vea cómo se hace bien y cómo se hace mal.",
+  "como_se_construyo": "Primera versión escrita a partir de lo aprendido en el run de estreno real de v5 (the-internet.herokuapp.com, 2026-08-12): patrones reales de evidencia buena, floja y a medias, generalizados sin mencionar la web concreta. Es un documento vivo — cuando un run real destape un patrón de calibración nuevo (un caso donde el Juez dudó, o donde una nota se sintió injusta), añade un ejemplo aquí. No hace falta reescribirlo entero cada vez, solo sumar el caso.",
+  "metricas_fijas": {
+    "credibilidad": {
+      "que_mide": "¿Con qué se demuestra el veredicto del test, no si el test parece razonable?",
+      "ejemplos": [
+        {
+          "nivel": "malo", "banda": 0,
+          "anclaje_citado": "El veredicto depende por completo de una interpretación que la evidencia no muestra.",
+          "escenario": "Un test marca 'pasa' porque la página no lanzó ningún error visible tras una acción, sin comprobar que la acción realmente produjo el efecto esperado (ni captura del resultado, ni lectura del DOM, ni llamada a la API).",
+          "por_que": "Ausencia de error no es evidencia de éxito. Es la trampa más común: confundir 'no vi nada malo' con 'vi que pasó lo bueno'."
+        },
+        {
+          "nivel": "regular", "banda": 50,
+          "anclaje_citado": "El veredicto tiene evidencia parcial: una captura o una aserción, no ambas.",
+          "escenario": "Un test de formulario captura una pantalla con un mensaje de éxito, pero no se leyó el DOM ni se comprobó el valor real del campo tras el envío — solo se confía en que el mensaje visual es fiel a lo que pasó.",
+          "por_que": "Una captura sin aserción del dato real es un indicio, no una prueba — el mensaje de éxito podría estar mal cableado al backend."
+        },
+        {
+          "nivel": "bueno", "banda": 75,
+          "anclaje_citado": "El veredicto está respaldado por evidencia directa y reproducible.",
+          "escenario": "Un test de login lee directamente del DOM el mensaje final ('acceso concedido') y la URL de destino tras el envío, y el mismo resultado se reproduce al repetir el test.",
+          "por_que": "Esto es lo más alto que se puede llegar sin instrumentación de backend: dato leído en directo del estado real de la página, no inferido, y reproducible — no una casualidad de una sola ejecución."
+        },
+        {
+          "nivel": "excelente", "banda": 100,
+          "anclaje_citado": "El veredicto se demuestra con evidencia directa y una comprobación de backend.",
+          "escenario": "Un test de 'crear pedido' no solo ve el mensaje de éxito en pantalla: además consulta la API o la base de datos y confirma que el pedido existe realmente en el sistema.",
+          "por_que": "Es la única banda que cruza dos fuentes independientes (UI + backend) — cierra la posibilidad de que la UI mienta sobre lo que pasó de verdad. Súbelo aquí solo cuando de verdad hay esa segunda comprobación; no lo redondees hacia arriba desde un 75 solo porque el test 'se ve sólido'."
+        }
+      ]
+    },
+    "impacto": {
+      "que_mide": "Si esto sale mal, ¿cuánto le duele al negocio del sitio auditado — no cuánto le duele a quien prueba?",
+      "ejemplos": [
+        {
+          "nivel": "malo", "banda": 0,
+          "anclaje_citado": "Si esto está mal, no afecta a ningún objetivo de negocio.",
+          "escenario": "Una página de demostración/ejemplo dentro del propio catálogo de pruebas del sitio (no un recorrido real de usuario), o un componente puramente decorativo.",
+          "por_que": "El test puede seguir siendo correcto y útil, pero puntuar su impacto como si fuera crítico infla la nota global sin motivo de negocio real."
+        },
+        {
+          "nivel": "regular", "banda": 50,
+          "anclaje_citado": "Afecta a un recorrido secundario con alternativa.",
+          "escenario": "Un filtro de búsqueda que no funciona, pero el usuario puede seguir encontrando lo que busca navegando o desplazándose manualmente.",
+          "por_que": "Molesta, degrada la experiencia, pero no bloquea el objetivo final del usuario — hay un camino B."
+        },
+        {
+          "nivel": "bueno", "banda": 75,
+          "anclaje_citado": "Afecta a un recorrido principal del negocio.",
+          "escenario": "El buscador principal del catálogo no devuelve resultados para búsquedas comunes.",
+          "por_que": "Es un recorrido que la mayoría de usuarios recorre, aunque no sea el único paso entre entrar y convertir."
+        },
+        {
+          "nivel": "excelente", "banda": 100,
+          "anclaje_citado": "Rompe el recorrido crítico del que depende el negocio (conversión, alta, pago).",
+          "escenario": "El botón de pagar/confirmar pedido no completa la transacción, o el registro de una cuenta nueva falla silenciosamente.",
+          "por_que": "Sin este paso, el negocio no obtiene el resultado por el que existe la web. Reserva el 100 para esto — no para 'me parece grave'."
+        }
+      ]
+    },
+    "claridad": {
+      "que_mide": "¿Alguien que no escribió el test puede leer el resultado y saber qué hacer con él?",
+      "ejemplos": [
+        {
+          "nivel": "malo", "banda": 0,
+          "anclaje_citado": "Solo lo entiende quien escribió el test.",
+          "escenario": "El estado_breve dice solo 'falla' o 'error en paso 3', sin decir qué se esperaba ni qué pasó realmente.",
+          "por_que": "Obliga a cualquier lector a abrir el código o los logs del test para entender algo tan básico como qué se rompió."
+        },
+        {
+          "nivel": "regular", "banda": 50,
+          "anclaje_citado": "Un perfil técnico lo entiende; un stakeholder no.",
+          "escenario": "El resultado usa jerga técnica correcta ('selector no encontró el nodo tras el re-render') pero no traduce qué significa eso para quien usa la web.",
+          "por_que": "Es preciso pero excluyente — un director de producto no puede actuar sobre esto sin ayuda."
+        },
+        {
+          "nivel": "bueno", "banda": 75,
+          "anclaje_citado": "Se entiende con una lectura, incluye qué hacer.",
+          "escenario": "'El botón Guardar no persiste el cambio: se pulsa, la pantalla dice OK, pero al recargar el dato vuelve al valor anterior.'",
+          "por_que": "Cualquiera entiende qué pasó y por qué importa, sin necesitar una segunda explicación."
+        },
+        {
+          "nivel": "excelente", "banda": 100,
+          "anclaje_citado": "Cualquiera lo entiende y sabe exactamente qué accionar y por qué.",
+          "escenario": "Lo anterior, más una recomendación concreta de a quién avisar o qué revisar primero (p. ej. 'revisar el endpoint de guardado, la UI ya confirma antes de que el backend responda').",
+          "por_que": "No solo informa, dirige la siguiente acción — el lector no tiene que pensar 'vale, ¿y ahora qué hago con esto?'."
+        }
+      ]
+    }
+  }
+}

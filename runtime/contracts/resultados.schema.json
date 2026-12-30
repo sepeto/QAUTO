@@ -1,0 +1,136 @@
+{
+  "titulo": "resultados.json — el artefacto de ejecución (v3 no lo tenía)",
+  "type": "object",
+  "required": [
+    "esquema",
+    "resultados"
+  ],
+  "properties": {
+    "esquema": {
+      "const": 4
+    },
+    "resultados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "test",
+          "veredicto",
+          "tipo"
+        ],
+        "properties": {
+          "test": {
+            "type": "string"
+          },
+          "veredicto": {
+            "type": "string",
+            "enum": [
+              "pasa",
+              "falla",
+              "no_evaluado"
+            ]
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "e2e",
+              "api",
+              "mixto"
+            ]
+          },
+          "criterio_aceptacion": {
+            "type": "string"
+          },
+          "pasos_bdd": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidencia": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "paso",
+                "captura"
+              ],
+              "properties": {
+                "paso": {
+                  "type": "string"
+                },
+                "captura": {
+                  "type": "string"
+                },
+                "t_video": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "clasificacion_fallo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "producto",
+              "arnes",
+              "entorno",
+              null
+            ]
+          },
+          "juicio": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "titulo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Titulo legible de la prueba. Lo usa Evidencia."
+          },
+          "hero": {
+            "type": "boolean",
+            "description": "La prueba cubre un recorrido critico para el negocio."
+          },
+          "seccion": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Id del estado del mapa que se probo."
+          },
+          "tipo_seccion": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Clase de pantalla, igual que en journeys."
+          },
+          "estado_breve": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Una linea con lo que paso. Lo usa Evidencia como resumen plegado."
+          },
+          "video": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Ruta relativa al video del recorrido. Es lo que permite que t_video salte al segundo exacto."
+          }
+        }
+      }
+    }
+  },
+  "_valvula": "Valvula declarada: un campo que empieza por '_' es de trabajo del especialista, no forma parte del contrato, y NINGUNA vista puede depender de el. Si algo merece verse en pantalla, se promueve a propiedad con nombre propio."
+}

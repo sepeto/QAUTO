@@ -1,0 +1,767 @@
+{
+  "esquema": 4,
+  "resultados": [
+    {
+      "test": "j-inicio-carga",
+      "titulo": "La home carga con sus bloques de confianza y contenido destacado",
+      "hero": false,
+      "veredicto": "pasa",
+      "tipo": "e2e",
+      "tipo_seccion": "otro",
+      "seccion": "home",
+      "estado_breve": "✓ La home carga con el titular, las cifras de confianza (30K+ usuarios, 250+ clínicas), los bloques destacados y el acordeón de FAQ funcionando",
+      "criterio_aceptacion": "La página de inicio carga con el titular de propuesta de valor, las cifras de confianza (clínicas verificadas, casos, usuarios ayudados), los bloques de clínicas/países/resultados destacados y el acordeón de preguntas frecuentes, sin errores visibles.",
+      "pasos_bdd": [
+        "Dado que visito la home de Clínicas Demo",
+        "Cuando la página termina de cargar",
+        "Entonces veo el titular 'Your smart finder of hair transplant clinics', las cifras de confianza (clínicas verificadas, casos, usuarios ayudados) y los bloques de clínicas, países y resultados destacados",
+        "Y veo el acordeón de preguntas frecuentes con al menos una pregunta visible"
+      ],
+      "evidencia": [
+        {
+          "paso": "Home cargada: titular, cifras de confianza (30K+ Users helped, 250+ VERIFIED CLINICS) y bloques de clínicas/países/resultados",
+          "captura": "capturas/4.1-j-inicio-carga-01.png",
+          "t_video": null
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "El veredicto tiene evidencia parcial: una captura o una aserción, no ambas."
+          },
+          "impacto": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Afecta a un recorrido principal del negocio."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "Comprueba que la cifra de confianza o el precio aparece de forma consistente en la interfaz, sin contrastarla con una fuente independiente."
+          },
+          "friccion_conversion": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No dice nada sobre el embudo de captación de leads (wizard, formulario o CTA)."
+          }
+        },
+        "metodo": "Evidencia: 1 captura de home (titular, cifras de confianza, bloques, FAQ). Sin vídeo ni comprobación de backend -> credibilidad 50 (una captura, no ambas). La home es el punto de entrada a todo el sitio pero no es en sí el paso de conversión -> impacto 75. Las cifras de confianza (30K+ usuarios, 250+ clínicas) se ven consistentes en la UI pero no se contrastan con una fuente independiente -> confianza_medica 50. No toca el embudo de formulario/wizard -> friccion_conversion 0.",
+        "nota": 55.0,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-listado-clinicas",
+      "titulo": "Buscar y abrir una clínica desde el listado",
+      "hero": true,
+      "video": "videos/j-listado-clinicas.webm",
+      "veredicto": "pasa",
+      "tipo": "e2e",
+      "tipo_seccion": "listado",
+      "seccion": "clinicas-listado",
+      "estado_breve": "✓ El listado muestra 'Showing 12 of 174 clinics', filtros reales (país/idioma/presupuesto/servicios) y paginación '1 / 15'; abrir una clínica lleva a su ficha completa",
+      "criterio_aceptacion": "El listado de clínicas muestra el número de clínicas mostradas frente al total, ofrece filtros reales (país, idioma, presupuesto, servicios) y paginación, y cada clínica del listado abre correctamente su ficha de detalle con nombre, país, ciudad y rango de precio.",
+      "pasos_bdd": [
+        "Dado que estoy en el listado de clínicas",
+        "Cuando la página carga",
+        "Entonces veo un contador del tipo 'Showing X of Y clinics' y una paginación con varias páginas",
+        "Y veo un panel de filtros con país, idioma, categoría de presupuesto y servicios de clínica",
+        "Cuando pulso 'Ver detalles' de una clínica del listado",
+        "Entonces accedo a su ficha con el nombre de la clínica, su país, ciudad y rango de precio"
+      ],
+      "evidencia": [
+        {
+          "paso": "Listado con 'Showing 12 of 174 clinics', paginación '1 / 15' y panel de filtros (Country, Spoken languages, Budget category, Clinic services)",
+          "captura": "capturas/4.1-j-listado-clinicas-01-listado.png",
+          "t_video": null
+        },
+        {
+          "paso": "Ficha de detalle de 'Clínica de Ejemplo': nombre, breadcrumb con país (Greece), ubicación 'Athens, Greece' y rango de precio",
+          "captura": "capturas/4.1-j-listado-clinicas-02-detalle.png",
+          "t_video": null
+        },
+        {
+          "paso": "Vídeo del recorrido completo: listado → clic en 'View ... clinic details' → ficha de detalle",
+          "captura": "videos/j-listado-clinicas.webm",
+          "t_video": 0.0
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "El veredicto está respaldado por evidencia directa y reproducible."
+          },
+          "impacto": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Afecta a un recorrido principal del negocio."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Comprueba que el dato médico o de precio se sostiene con datos reales filtrables del backend (país, presupuesto, casos con injertos y edad), no solo un titular de marketing."
+          },
+          "friccion_conversion": {
+            "valor": 25,
+            "banda": 25,
+            "anclaje_citado": "Roza un paso del embudo de captación sin comprobar si guía o bloquea al usuario."
+          }
+        },
+        "metodo": "Evidencia: 2 capturas + vídeo del recorrido completo listado->detalle -> credibilidad 75 (directa y reproducible, sin comprobación de backend explícita). El listado/ficha de clínica es el recorrido principal de descubrimiento del marketplace -> impacto 75. El conteo 'Showing 12 of 174 clinics' y los filtros reales (país/idioma/presupuesto/servicios) muestran que el precio y los datos de la clínica vienen de un backend filtrable, no de un titular estático -> confianza_medica 75. Es navegación/descubrimiento, no el wizard de leads; solo roza un paso sin validar guía/bloqueo -> friccion_conversion 25.",
+        "nota": 68.8,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-listado-resultados",
+      "titulo": "Consultar un caso antes/después desde el listado de resultados",
+      "hero": false,
+      "veredicto": "pasa",
+      "tipo": "e2e",
+      "tipo_seccion": "listado",
+      "seccion": "resultados-listado",
+      "estado_breve": "✓ 12 fichas de caso con foto, edad, injertos y precio estimado; 'See this case' abre la ficha de detalle del caso sin error",
+      "criterio_aceptacion": "El listado de resultados antes/después muestra casos reales con edad del paciente, número de injertos y precio estimado, y cada caso abre correctamente su ficha de detalle.",
+      "pasos_bdd": [
+        "Dado que estoy en el listado de resultados antes/después",
+        "Cuando la página carga",
+        "Entonces veo varias fichas de caso con foto, edad del paciente, número de injertos y precio estimado",
+        "Cuando pulso 'See this case' en un caso",
+        "Entonces accedo a la ficha de ese caso con su detalle completo"
+      ],
+      "evidencia": [
+        {
+          "paso": "Listado de resultados: 12 enlaces 'See this case', cada ficha con 'Grafts', 'Est. price' y edad ('N years old')",
+          "captura": "capturas/4.1-j-listado-resultados-01.png",
+          "t_video": null
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "El veredicto tiene evidencia parcial: una captura o una aserción, no ambas."
+          },
+          "impacto": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "Afecta a un recorrido secundario con alternativa."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "Comprueba que la cifra de confianza o el precio aparece de forma consistente en la interfaz, sin contrastarla con una fuente independiente."
+          },
+          "friccion_conversion": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No dice nada sobre el embudo de captación de leads (wizard, formulario o CTA)."
+          }
+        },
+        "metodo": "Evidencia: 1 captura del listado de casos -> credibilidad 50. Ver casos antes/después es un recorrido secundario con alternativa (se puede ir directo al listado de clínicas o al formulario) -> impacto 50. Los datos de caso (edad, injertos, precio estimado) se ven consistentes en la UI en una sola captura, sin contraste independiente -> confianza_medica 50. No toca el embudo de captación -> friccion_conversion 0.",
+        "nota": 47.5,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-listado-paises",
+      "titulo": "Explorar clínicas por país desde el listado de países",
+      "hero": false,
+      "veredicto": "pasa",
+      "tipo": "e2e",
+      "tipo_seccion": "listado",
+      "seccion": "paises-listado",
+      "estado_breve": "✓ Tarjetas de país con conteo de clínicas (p.ej. 'Spain — 35 clinics'); abrir Spain muestra sus clínicas disponibles",
+      "criterio_aceptacion": "El listado de países muestra los destinos disponibles con su número de clínicas, y cada país abre una ficha con las clínicas disponibles en ese destino.",
+      "pasos_bdd": [
+        "Dado que estoy en el listado de países",
+        "Cuando la página carga",
+        "Entonces veo tarjetas de países con su nombre y el número de clínicas en cada uno",
+        "Cuando pulso un país",
+        "Entonces accedo a su ficha con las clínicas disponibles en ese país"
+      ],
+      "evidencia": [
+        {
+          "paso": "Listado de países con conteos ('35 clinics', '25 clinics', '20 clinics'...)",
+          "captura": "capturas/4.1-j-listado-paises-01.png",
+          "t_video": null
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "El veredicto tiene evidencia parcial: una captura o una aserción, no ambas."
+          },
+          "impacto": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "Afecta a un recorrido secundario con alternativa."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "Comprueba que la cifra de confianza o el precio aparece de forma consistente en la interfaz, sin contrastarla con una fuente independiente."
+          },
+          "friccion_conversion": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No dice nada sobre el embudo de captación de leads (wizard, formulario o CTA)."
+          }
+        },
+        "metodo": "Evidencia: 1 captura -> credibilidad 50. Explorar por país es un recorrido secundario con alternativa (filtro de país ya existe en el listado de clínicas) -> impacto 50. Los conteos por país ('35 clinics') se ven consistentes en la UI pero no se contrasta que ese número coincida con las clínicas realmente listadas al abrir el país -> confianza_medica 50. No toca el embudo de captación -> friccion_conversion 0.",
+        "nota": 47.5,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-glosario",
+      "titulo": "Consultar un término en el glosario",
+      "hero": false,
+      "veredicto": "pasa",
+      "tipo": "e2e",
+      "tipo_seccion": "listado",
+      "seccion": "glosario",
+      "estado_breve": "✓ Navegación alfabética 'Jump to a letter' con letras A/D/F/G/H/M/P/R/S/T y términos con definición bajo cada letra",
+      "criterio_aceptacion": "El glosario carga con la navegación alfabética funcional (salto por letra) y cada término mapeado tiene una definición legible en lenguaje claro.",
+      "pasos_bdd": [
+        "Dado que estoy en el glosario",
+        "Cuando la página carga",
+        "Entonces veo la navegación 'Jump to a letter' con las letras disponibles",
+        "Y veo al menos un término con su definición bajo cada letra listada"
+      ],
+      "evidencia": [
+        {
+          "paso": "Glosario cargado con 'JUMP TO A LETTER' y términos con definición (22 encabezados de término detectados)",
+          "captura": "capturas/4.1-j-glosario-01.png",
+          "t_video": null
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "El veredicto tiene evidencia parcial: una captura o una aserción, no ambas."
+          },
+          "impacto": {
+            "valor": 25,
+            "banda": 25,
+            "anclaje_citado": "Afecta a un caso marginal que casi nadie recorre."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No hay ninguna evidencia de verificación médica ni de precio; el test no toca ese terreno."
+          },
+          "friccion_conversion": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No dice nada sobre el embudo de captación de leads (wizard, formulario o CTA)."
+          }
+        },
+        "metodo": "Evidencia: 1 captura -> credibilidad 50. El glosario es contenido de apoyo marginal, casi nadie lo recorre antes de convertir -> impacto 25. El test comprueba navegación y presencia de definiciones, no ninguna cifra de confianza ni de precio -> confianza_medica 0. No toca el embudo de captación -> friccion_conversion 0.",
+        "nota": 33.8,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-blog",
+      "titulo": "Leer un artículo desde el listado del blog",
+      "hero": false,
+      "veredicto": "pasa",
+      "tipo": "e2e",
+      "tipo_seccion": "listado",
+      "seccion": "blog-listado",
+      "estado_breve": "✓ 12 artículos listados; abrir uno muestra título y cuerpo completo (~17.000 caracteres de contenido)",
+      "criterio_aceptacion": "El listado del blog muestra artículos disponibles y cada uno abre su contenido completo con título y cuerpo del artículo.",
+      "pasos_bdd": [
+        "Dado que estoy en el listado del blog",
+        "Cuando la página carga",
+        "Entonces veo una lista de artículos disponibles",
+        "Cuando abro uno de los artículos",
+        "Entonces veo su título y el contenido completo del artículo"
+      ],
+      "evidencia": [
+        {
+          "paso": "Listado del blog con 12 artículos enlazados",
+          "captura": "capturas/4.1-j-blog-01-listado.png",
+          "t_video": null
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "El veredicto tiene evidencia parcial: una captura o una aserción, no ambas."
+          },
+          "impacto": {
+            "valor": 25,
+            "banda": 25,
+            "anclaje_citado": "Afecta a un caso marginal que casi nadie recorre."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No hay ninguna evidencia de verificación médica ni de precio; el test no toca ese terreno."
+          },
+          "friccion_conversion": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No dice nada sobre el embudo de captación de leads (wizard, formulario o CTA)."
+          }
+        },
+        "metodo": "Evidencia: 1 captura del listado; la apertura del artículo y sus ~17.000 caracteres son una aserción del estado_breve sin captura propia del artículo abierto -> credibilidad 50 (una captura o una aserción, no ambas). El blog es contenido de apoyo marginal -> impacto 25. No menciona ni comprueba cifras de confianza ni de precio -> confianza_medica 0. No toca el embudo de captación -> friccion_conversion 0.",
+        "nota": 33.8,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-faq",
+      "titulo": "Consultar una respuesta en las preguntas frecuentes",
+      "hero": false,
+      "veredicto": "pasa",
+      "tipo": "e2e",
+      "tipo_seccion": "otro",
+      "seccion": "faq",
+      "estado_breve": "✓ 17 preguntas listadas; al pulsar una se revela su respuesta correspondiente (acordeón funcional)",
+      "criterio_aceptacion": "La página de preguntas frecuentes carga con las preguntas visibles y cada una revela su respuesta al desplegarla.",
+      "pasos_bdd": [
+        "Dado que estoy en la página de preguntas frecuentes",
+        "Cuando la página carga",
+        "Entonces veo un listado de preguntas",
+        "Cuando despliego una pregunta",
+        "Entonces veo su respuesta correspondiente"
+      ],
+      "evidencia": [
+        {
+          "paso": "Tras pulsar '¿Cuánto cuesta un trasplante capilar?' se revela su respuesta con rangos de precio por país",
+          "captura": "capturas/4.1-j-faq-02-respuesta-desplegada.png",
+          "t_video": null
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "El veredicto tiene evidencia parcial: una captura o una aserción, no ambas."
+          },
+          "impacto": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "Afecta a un recorrido secundario con alternativa."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "Comprueba que la cifra de confianza o el precio aparece de forma consistente en la interfaz, sin contrastarla con una fuente independiente."
+          },
+          "friccion_conversion": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No dice nada sobre el embudo de captación de leads (wizard, formulario o CTA)."
+          }
+        },
+        "metodo": "Evidencia: 1 captura de la respuesta desplegada -> credibilidad 50. Las FAQ son un recorrido secundario con alternativa (la info también está en el listado/detalle) -> impacto 50. La respuesta revela 'rangos de precio por país', una cifra de precio que se ve consistente en la UI en una sola captura, sin contraste independiente -> confianza_medica 50. No toca el embudo de captación -> friccion_conversion 0.",
+        "nota": 47.5,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-formulario-asistencia",
+      "titulo": "Iniciar la solicitud de presupuesto (wizard de asistencia)",
+      "hero": true,
+      "video": "videos/j-formulario-asistencia.webm",
+      "veredicto": "pasa",
+      "tipo": "e2e",
+      "tipo_seccion": "formulario",
+      "seccion": "asistencia",
+      "estado_breve": "✓ Botón 'Continue to Contact Details' deshabilitado con aviso hasta marcar un tratamiento; se habilita correctamente al marcarlo. NO se envió el formulario (no destructivo)",
+      "criterio_aceptacion": "El wizard de solicitud de presupuesto exige seleccionar al menos un tratamiento antes de permitir avanzar al siguiente paso, y el progreso del wizard (Project, Contact, Profile, Photos, Message & Review) es visible al usuario en todo momento.",
+      "pasos_bdd": [
+        "Dado que estoy en la página de asistencia / solicitar presupuesto",
+        "Cuando no selecciono ningún tratamiento",
+        "Entonces el botón para continuar está deshabilitado y se muestra el aviso 'Please select at least one treatment'",
+        "Cuando selecciono al menos un tratamiento",
+        "Entonces el botón para continuar se habilita y puedo avanzar al paso de datos de contacto"
+      ],
+      "evidencia": [
+        {
+          "paso": "Estado inicial: 0 tratamientos marcados, aviso 'Please select at least one treatment' y botón 'Continue to Contact Details' deshabilitado",
+          "captura": "capturas/4.1-j-formulario-asistencia-01-deshabilitado.png",
+          "t_video": null
+        },
+        {
+          "paso": "Tras marcar 'Hair transplant': el aviso desaparece y el botón se habilita",
+          "captura": "capturas/4.1-j-formulario-asistencia-02-habilitado.png",
+          "t_video": null
+        },
+        {
+          "paso": "Vídeo del recorrido: carga → estado deshabilitado → marcar tratamiento → estado habilitado",
+          "captura": "videos/j-formulario-asistencia.webm",
+          "t_video": 0.0
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "El veredicto está respaldado por evidencia directa y reproducible."
+          },
+          "impacto": {
+            "valor": 100,
+            "banda": 100,
+            "anclaje_citado": "Rompe el recorrido crítico del que depende el negocio (conversión, alta, pago)."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No hay ninguna evidencia de verificación médica ni de precio; el test no toca ese terreno."
+          },
+          "friccion_conversion": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Comprueba que el embudo de captación guía al usuario con validación clara (bloqueo más aviso) y progreso visible en al menos un paso."
+          }
+        },
+        "metodo": "Evidencia: 2 capturas (deshabilitado/habilitado) + vídeo del recorrido completo -> credibilidad 75 (directa y reproducible, sin comprobación de backend). Es el wizard de solicitud de presupuesto, el recorrido crítico del que depende el negocio (genera el lead) -> impacto 100. No comprueba ninguna cifra médica ni de precio, es validación de formulario -> confianza_medica 0. Comprueba bloqueo+aviso ('Please select at least one treatment') y habilitación tras marcar tratamiento, con el progreso del wizard visible por criterio de aceptación -> friccion_conversion 75 (guía con validación clara y progreso visible en al menos un paso; no se completó el wizard entero, por eso no llega a 100).",
+        "nota": 73.1,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-simulador",
+      "titulo": "Responder las primeras preguntas del simulador de clínicas",
+      "hero": true,
+      "video": "videos/j-simulador.webm",
+      "veredicto": "pasa",
+      "tipo": "e2e",
+      "tipo_seccion": "formulario",
+      "seccion": "simulador",
+      "estado_breve": "✓ El modal 'Clínicas Demo Simulator' abre con la 1ª pregunta cerrada (género); al responder avanza a la 2ª pregunta con barra de progreso al 22%",
+      "criterio_aceptacion": "El simulador se abre en una ventana modal desde cualquier página, presenta preguntas de opción cerrada una a una con una barra de progreso visible, y avanzar en una pregunta hace progresar la barra y muestra la siguiente pregunta.",
+      "pasos_bdd": [
+        "Dado que estoy en la home de Clínicas Demo",
+        "Cuando pulso el botón del simulador",
+        "Entonces se abre un modal con la primera pregunta de opción cerrada",
+        "Cuando respondo la primera pregunta",
+        "Entonces el modal muestra la siguiente pregunta y una barra de progreso indicando el avance"
+      ],
+      "evidencia": [
+        {
+          "paso": "Modal abierto: 'First, what's your gender?' con botones Male / Female",
+          "captura": "capturas/4.1-j-simulador-01-pregunta1.png",
+          "t_video": null
+        },
+        {
+          "paso": "Tras responder 'Male': siguiente pregunta ('What type of treatment...') y Progress 22%",
+          "captura": "capturas/4.1-j-simulador-02-progreso22.png",
+          "t_video": null
+        },
+        {
+          "paso": "Vídeo del recorrido: home → abrir simulador → responder 1ª pregunta → progreso 22%",
+          "captura": "videos/j-simulador.webm",
+          "t_video": 0.0
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "El veredicto está respaldado por evidencia directa y reproducible."
+          },
+          "impacto": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "Afecta a un recorrido secundario con alternativa."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No hay ninguna evidencia de verificación médica ni de precio; el test no toca ese terreno."
+          },
+          "friccion_conversion": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Comprueba que el embudo de captación guía al usuario con validación clara (bloqueo más aviso) y progreso visible en al menos un paso."
+          }
+        },
+        "metodo": "Evidencia: 2 capturas + vídeo del recorrido -> credibilidad 75. El simulador es una vía secundaria hacia el match con clínica, con alternativa (listado+filtros) -> impacto 50. No comprueba ninguna cifra médica ni de precio -> confianza_medica 0. Comprueba progreso visible (barra al 22%) al avanzar tras responder una pregunta -> friccion_conversion 75 (progreso visible en al menos un paso; no se completó el simulador entero, por eso no llega a 100).",
+        "nota": 58.1,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-registro",
+      "titulo": "Ver los requisitos del formulario de registro",
+      "hero": false,
+      "veredicto": "pasa",
+      "tipo": "e2e",
+      "tipo_seccion": "formulario",
+      "seccion": "signup",
+      "estado_breve": "✓ El formulario de registro presenta los 4 campos obligatorios: nombre, email, contraseña y confirmar contraseña. No se envió (no se creó ninguna cuenta real)",
+      "criterio_aceptacion": "El formulario de registro presenta los campos obligatorios (nombre, email, contraseña, confirmar contraseña) necesarios para crear una cuenta.",
+      "pasos_bdd": [
+        "Dado que estoy en la página de registro",
+        "Cuando la página carga",
+        "Entonces veo los campos de nombre, email, contraseña y confirmar contraseña necesarios para crear la cuenta"
+      ],
+      "evidencia": [
+        {
+          "paso": "Formulario de registro con inputs #name (text), #email (email), #password (password), #confirmPassword (password)",
+          "captura": "capturas/4.1-j-registro-01.png",
+          "t_video": null
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "El veredicto tiene evidencia parcial: una captura o una aserción, no ambas."
+          },
+          "impacto": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "Afecta a un recorrido secundario con alternativa."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No hay ninguna evidencia de verificación médica ni de precio; el test no toca ese terreno."
+          },
+          "friccion_conversion": {
+            "valor": 25,
+            "banda": 25,
+            "anclaje_citado": "Roza un paso del embudo de captación sin comprobar si guía o bloquea al usuario."
+          }
+        },
+        "metodo": "Evidencia: 1 captura de los 4 campos -> credibilidad 50. Crear cuenta es un recorrido secundario con alternativa (no hace falta registro para el formulario de asistencia) -> impacto 50. No comprueba ninguna cifra médica ni de precio -> confianza_medica 0. Solo comprueba que existen los campos, no valida ni bloquea ni prueba habilitación -> friccion_conversion 25 (roza el paso sin comprobar si guía o bloquea).",
+        "nota": 44.4,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-login",
+      "titulo": "El formulario de login está conectado a un backend de sesión real",
+      "hero": false,
+      "veredicto": "pasa",
+      "tipo": "mixto",
+      "tipo_seccion": "formulario",
+      "seccion": "login",
+      "estado_breve": "✓ Campos de email/contraseña presentes en UI; GET /api/session responde 200 (application/json), confirmando backend de sesión real. No se probó login con credenciales (no hay cuenta de pruebas)",
+      "criterio_aceptacion": "El formulario de login presenta los campos de email y contraseña, y el sitio expone un endpoint de sesión real que responde correctamente, confirmando que el login está conectado a un backend de autenticación y no es solo maquetación estática.",
+      "pasos_bdd": [
+        "Dado que estoy en la página de login",
+        "Cuando la página carga",
+        "Entonces veo los campos de email y contraseña",
+        "Y la petición GET a /api/session del sitio responde con estado 200, confirmando que existe un backend de sesión real"
+      ],
+      "evidencia": [
+        {
+          "paso": "Formulario de login con inputs #email (email) y #password (password)",
+          "captura": "capturas/4.1-j-login-01.png",
+          "t_video": null
+        },
+        {
+          "paso": "curl -D- https://clinicas-demo.example/api/session → HTTP/1.1 200 OK, Content-Type: application/json (headers completos en el fichero)",
+          "captura": "capturas/4.1-j-login-api-session-headers.txt",
+          "t_video": null
+        },
+        {
+          "paso": "Cuerpo de la respuesta de GET /api/session (sesión anónima → null, formato JSON válido)",
+          "captura": "capturas/4.1-j-login-api-session-body.json",
+          "t_video": null
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 100,
+            "banda": 100,
+            "anclaje_citado": "El veredicto se demuestra con evidencia directa y una comprobación de backend."
+          },
+          "impacto": {
+            "valor": 50,
+            "banda": 50,
+            "anclaje_citado": "Afecta a un recorrido secundario con alternativa."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No hay ninguna evidencia de verificación médica ni de precio; el test no toca ese terreno."
+          },
+          "friccion_conversion": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No dice nada sobre el embudo de captación de leads (wizard, formulario o CTA)."
+          }
+        },
+        "metodo": "Evidencia: captura de UI + comprobación real de backend (GET /api/session -> 200, JSON) -> credibilidad 100 (evidencia directa y comprobación de backend). El login es un recorrido secundario con alternativa (el formulario de asistencia no exige login) -> impacto 50. Verifica backend de sesión, no cifras médicas ni de precio -> confianza_medica 0. No se probó el envío de credenciales ni toca el embudo de captación de leads -> friccion_conversion 0.",
+        "nota": 56.2,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    },
+    {
+      "test": "j-paginas-informativas",
+      "titulo": "Las páginas institucionales e informativas cargan sin errores",
+      "hero": false,
+      "veredicto": "pasa",
+      "tipo": "mixto",
+      "tipo_seccion": "otro",
+      "seccion": "about-us,procedimientos,metodologia,legal-terminos,our-services,partner-with-clinicas-demo",
+      "estado_breve": "✓ Las 6 páginas informativas devuelven HTTP 200 con su h1 principal presente en el HTML servido (comprobado por curl + captura visual de una de ellas)",
+      "criterio_aceptacion": "Todas las páginas informativas e institucionales (Sobre nosotros, Procedimientos, Metodología, Términos de uso, Nuestros servicios, Únete a Clínicas Demo) cargan con su encabezado principal y contenido correspondiente, sin errores de carga.",
+      "pasos_bdd": [
+        "Dado que navego a cada página informativa del sitio (Sobre nosotros, Procedimientos, Metodología, Términos de uso, Nuestros servicios, Únete a Clínicas Demo)",
+        "Cuando cada página carga",
+        "Entonces se muestra su encabezado principal (h1) y el contenido correspondiente, sin errores de carga"
+      ],
+      "evidencia": [
+        {
+          "paso": "curl a las 6 URLs: HTTP 200 y <h1> presente en las 6 (about-us, procedures, methodology, legal/terms-of-use, our-services, partner-with-clinicas-demo)",
+          "captura": "capturas/4.1-j-paginas-informativas-resumen-curl.txt",
+          "t_video": null
+        },
+        {
+          "paso": "Captura visual representativa: página 'About Clínicas Demo' renderizada",
+          "captura": "capturas/4.1-j-paginas-informativas-01-about-us.png",
+          "t_video": null
+        }
+      ],
+      "clasificacion_fallo": null,
+      "juicio": {
+        "metricas": {
+          "credibilidad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "El veredicto está respaldado por evidencia directa y reproducible."
+          },
+          "impacto": {
+            "valor": 25,
+            "banda": 25,
+            "anclaje_citado": "Afecta a un caso marginal que casi nadie recorre."
+          },
+          "claridad": {
+            "valor": 75,
+            "banda": 75,
+            "anclaje_citado": "Se entiende con una lectura, incluye qué hacer."
+          },
+          "confianza_medica": {
+            "valor": 25,
+            "banda": 25,
+            "anclaje_citado": "Menciona cifras de confianza o de precio sin comprobar su origen ni su consistencia."
+          },
+          "friccion_conversion": {
+            "valor": 0,
+            "banda": 0,
+            "anclaje_citado": "No dice nada sobre el embudo de captación de leads (wizard, formulario o CTA)."
+          }
+        },
+        "metodo": "Evidencia: curl a las 6 URLs con HTTP 200 y h1 presente + 1 captura visual -> credibilidad 75 (directa y reproducible vía curl, no llega a comprobación de backend de negocio). Son páginas institucionales/informativas, un caso marginal frente al recorrido de conversión -> impacto 25. Incluye 'Methodology' y 'Procedures', que son las páginas que sustentan las cifras de confianza médica, pero el test solo comprueba que cargan (HTTP 200 + h1), no el contenido ni el origen de esas cifras -> confianza_medica 25 (menciona/roza el terreno de confianza sin comprobar su origen). No toca el embudo de captación -> friccion_conversion 0.",
+        "nota": 44.4,
+        "pesos_de": "conocimiento/calibracion.json",
+        "avisos": [],
+        "procedencia": "qauto-juez"
+      }
+    }
+  ]
+}
