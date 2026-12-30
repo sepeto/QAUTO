@@ -2,6 +2,9 @@
 
 [▶ Tutorial de un minuto](https://cdn.jsdelivr.net/gh/sepeto/QAUTO@v11.1/docs/tutorial.mp4) · [Volver al inicio](../README.md)
 
+**En breve:** descarga, abre `iniciar`, rellena, pulsa **Revisar** y **Arrancar**, y lee el informe.
+Los pasos justos están en [Empieza aquí](../README.md#empieza-aquí). Esta guía explica cada uno.
+
 - [Instalar](#instalar)
 - [Tu primera auditoría](#tu-primera-auditoría)
 - [Qué recibes](#qué-recibes)
@@ -22,12 +25,12 @@
 | Python 3.10 o superior | Mueve el panel y las pruebas |
 | Google Chrome y Node.js | Miden la velocidad. Sin ellos, sale «Sin medir» |
 
-Los pasos están en el [README](../README.md#instalar). Para comprobar el entorno en cualquier
+Abre `iniciar`: instala lo que falta y abre el panel. Si prefieres hacerlo a mano, los pasos están en el [README](../README.md#instalación-manual). Para comprobar el entorno en cualquier
 momento, desde `runtime/`: `python -m qauto doctor`.
 
 ## Tu primera auditoría
 
-Abre el panel (`python -m qauto panel`, desde `runtime/`) y rellena las cuatro partes:
+Abre el panel con `iniciar` (o `python -m qauto panel`, desde `runtime/`) y rellena las cuatro partes:
 
 1. **La web.** La dirección y el tipo: captación, panel de gestión, tienda o empresa. Si pide
    contraseña, hay un apartado para ella.
@@ -159,6 +162,7 @@ runtime/contracts/   el formato de cada fichero
 runtime/tests/       los tests de QAuto
 ejemplo/             un análisis con datos inventados
 docs/                esta guía y el tutorial
+iniciar.bat          abre el panel en Windows; iniciar.command, en Mac y Linux
 verificar.py         comprueba que todo encaja
 ```
 

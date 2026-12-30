@@ -8,6 +8,29 @@
 Le das una web y te devuelve un informe con **qué funciona, qué falla y cuánto te lo puedes
 creer**. El trabajo lo hace Claude Code en tu ordenador.
 
+## Empieza aquí
+
+📦 **Necesitas** [Claude Code](https://code.claude.com/docs) con la sesión iniciada y Python 3.10 o superior.
+Google Chrome y Node.js, solo para medir la velocidad.
+
+⬇️ **Descarga.** Botón verde **Code → Download ZIP** y descomprime. O con git:
+`git clone https://github.com/sepeto/QAUTO.git qauto`
+
+▶️ **Abre `iniciar`** con doble clic: `iniciar.bat` en Windows, `iniciar.command` en Mac. En Linux,
+`./iniciar.command`. La primera vez instala lo que falta y tarda unos minutos.
+
+🖥️ **Se abre el panel** en tu navegador. Solo funciona en ese ordenador.
+
+✍️ **Rellena** la web, qué probar, hasta dónde y el límite de gasto. Para estrenarlo: Estándar, Solo mirar y 5 $.
+
+🚀 **Lanza.** Marca que tienes permiso, pulsa **Revisar** y luego **Arrancar**.
+
+⏳ **Espera** desde unos 6 minutos, en una web sencilla. No apagues el ordenador.
+
+📊 **Lee el informe** en la Biblioteca del panel: notas, fallos y vídeos.
+
+## Qué hace
+
 - Prueba los recorridos que importan, paso a paso, con un pantallazo de cada uno.
 - Graba en **vídeo** los esenciales.
 - Mide velocidad, accesibilidad, seguridad básica y buscadores.
@@ -17,18 +40,15 @@ creer**. El trabajo lo hace Claude Code en tu ordenador.
 
 ![Un informe de ejemplo](docs/informe.webp)
 
-## Instalar
+## Si `iniciar` no se abre
 
-Necesitas [Claude Code](https://code.claude.com/docs) con la sesión iniciada, Python 3.10 o
-superior, y Node.js con Google Chrome para medir la velocidad.
+- **Windows dice que protegió el equipo.** Pulsa **Más información** y **Ejecutar de todas formas**.
+- **El Mac lo bloquea.** Pasa con el ZIP. Abre el Terminal en la carpeta y escribe `sh iniciar.command`.
+- **Prefieres que lo haga Claude Code.** Abre `claude` y pega: «Clona
+  https://github.com/sepeto/QAUTO.git en la carpeta `qauto` y ejecuta su fichero `iniciar` en segundo
+  plano. Dime si algo falla».
 
-Abre `claude` donde quieras tener la carpeta y pega esto:
-
-> Clona https://github.com/sepeto/QAUTO.git en la carpeta `qauto`, sigue la instalación
-> manual de su README y ejecuta `verificar.py`. Dime si algo falla.
-
-<details>
-<summary><b>Instalación manual</b></summary>
+## Instalación manual
 
 macOS y Linux:
 
@@ -47,11 +67,10 @@ En Windows (PowerShell) cambian dos líneas: `python -m venv .venv` y
 `Set-ExecutionPolicy -Scope Process RemoteSigned`.
 
 `verificar.py` tiene que terminar en `OK`.
-</details>
 
-## Usar
+## Abrir el panel otro día
 
-Con el entorno de Python activado:
+Vuelve a abrir `iniciar`. O, con el entorno de Python activado:
 
 ```bash
 cd runtime

@@ -2,3 +2,4 @@
 *.png binary
 *.woff2 binary
 *.min.js -diff
+*.bat text eol=crlf

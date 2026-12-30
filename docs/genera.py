@@ -13,8 +13,16 @@ WEB = informe.WEB
 lee = lambda n: (WEB / n).read_text(encoding="utf-8")  # noqa: E731
 LOGO = re.search(r"let nl = 0\nconst logo = .+?\n(?=const LOGO)", lee("comun.js"), re.S)[0]
 REPO = "https://github.com/sepeto/QAUTO"
-FRASE = (f"Clona {REPO}.git en la carpeta «qauto», sigue la instalación manual de su README "
-         "y ejecuta verificar.py. Dime si algo falla.")
+FRASE = (f"Clona {REPO}.git en la carpeta «qauto» y ejecuta su fichero iniciar en segundo plano. "
+         "Dime si algo falla.")
+PASOS_YA = [("📦", "Necesitas", "Claude Code con la sesión iniciada y Python 3.10 o superior. Chrome y Node.js, solo para medir la velocidad."),
+            ("⬇️", "Descarga", f'El <a href="{REPO}/archive/refs/heads/main.zip">ZIP de GitHub</a>, y descomprímelo.'),
+            ("▶️", "Abre «iniciar»", "Doble clic en <code>iniciar.bat</code> (Windows) o <code>iniciar.command</code> (Mac). En Linux, <code>./iniciar.command</code>. La primera vez instala lo que falta y tarda unos minutos."),
+            ("🖥️", "Se abre el panel", "En tu navegador. Solo funciona en ese ordenador."),
+            ("✍️", "Rellena", "La web, qué probar, hasta dónde y el límite de gasto. Para estrenarlo: Estándar, Solo mirar y 5 $."),
+            ("🚀", "Lanza", "Marca que tienes permiso, pulsa Revisar y luego Arrancar."),
+            ("⏳", "Espera", "Desde unos 6 minutos, en una web sencilla. No apagues el ordenador."),
+            ("📊", "Lee el informe", "Aparece en la Biblioteca del panel, con notas, fallos y vídeos.")]
 FASES = [("1", "Preparativos", "Comprueba el entorno y fija el nivel."),
          ("2", "Mapa", "Recorre la web y hace una captura de cada pantalla."),
          ("3", "Recorridos", "Elige lo que importa y escribe, antes de probar, qué significa que funcione."),
@@ -31,7 +39,8 @@ PASOS = [("La web", "La dirección y el tipo: captación, panel de gestión, tie
 PARTES = [("Resumen", "La nota, el veredicto y las ideas clave."), ("Flujos", "Los esenciales en vídeo y todos los recorridos, paso a paso."),
           ("Hallazgos", "Cada fallo: qué pasa, cómo repetirlo y cómo arreglarlo."), ("Jueces", "Las notas y por qué."),
           ("Fases", "Qué se hizo y cuánto duró cada parte."), ("Tripas", "Todos los ficheros y el consumo de tokens, tarea a tarea.")]
-DUDAS = [("«No encuentro Claude Code»", "Comprueba que <code>claude</code> funciona en ese mismo terminal y vuelve a abrir el panel."),
+DUDAS = [("«iniciar» no se abre", "Si Windows dice que protegió el equipo, pulsa Más información y Ejecutar de todas formas. Si el Mac lo bloquea, abre el Terminal en la carpeta y escribe <code>sh iniciar.command</code>."),
+         ("«No encuentro Claude Code»", "Comprueba que <code>claude</code> funciona en ese mismo terminal y vuelve a abrir el panel."),
          ("«No module named playwright»", "Activa el entorno de Python y vuelve a abrir el panel."),
          ("«Se interrumpió»", "Pulsa Continuar: sigue por donde iba."),
          ("Algo sale «Sin medir»", "El informe dice por qué. Suele faltar Chrome o Node.js."),
@@ -67,20 +76,19 @@ HTML = f"""<!DOCTYPE html>
 <meta name="claude:search" content="Guía y tutorial en vídeo de QAuto, una herramienta gratuita que audita webs con Claude Code. Explica cómo instalarla, hacer la primera auditoría, leer el informe, cuánto cuesta y qué cuidar. Se puede cambiar el aspecto entre diez estilos. Documentación, manual, QA, auditoría web.">
 <style>{informe.fuentes_css()}{lee('qauto.css')}{CSS}</style></head><body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="caja">
-<header class="sup"><a class="marca" href="#inicio" aria-label="QAuto"></a><nav aria-label="Secciones"><a href="#instalar">Instalar</a><a href="#usar">Usar</a><a href="#informe">Informe</a><a href="#coste">Coste</a><a href="#seguridad">Seguridad</a><a href="{REPO}">GitHub</a></nav></header>
-<main><section class="abre" id="inicio"><div><h1>Qué funciona en tu web, qué falla y cuánto te lo puedes creer</h1><p class="m">Le das una dirección. Claude Code la prueba en tu ordenador y te deja un informe con vídeos y pantallazos.</p><div class="bot"><a class="b g" href="#instalar">Instalar gratis</a><a class="b" href="{REPO}">Ver en GitHub</a></div></div>
+<header class="sup"><a class="marca" href="#inicio" aria-label="QAuto"></a><nav aria-label="Secciones"><a href="#empieza">Empezar</a><a href="#instalar">Instalar</a><a href="#usar">Usar</a><a href="#informe">Informe</a><a href="#coste">Coste</a><a href="#seguridad">Seguridad</a><a href="{REPO}">GitHub</a></nav></header>
+<main><section class="abre" id="inicio"><div><h1>Qué funciona en tu web, qué falla y cuánto te lo puedes creer</h1><p class="m">Le das una dirección. Claude Code la prueba en tu ordenador y te deja un informe con vídeos y pantallazos.</p><div class="bot"><a class="b g" href="#empieza">Empezar</a><a class="b" href="{REPO}">Ver en GitHub</a></div></div>
 <video controls playsinline preload="metadata" poster="portada.webp" src="tutorial.mp4" aria-label="Tutorial de un minuto, con voz y subtítulos"></video></section>
+<section class="sec" id="empieza"><h2>Empieza aquí</h2><ol class="lista">{li(PASOS_YA)}</ol><div class="copia" style="margin-top:26px"><p>¿Prefieres que lo haga Claude Code? Abre <code>claude</code> y pega esto:</p><pre>{FRASE}</pre><button class="b" data-copia>Copiar</button></div></section>
 <section class="sec" id="estilos"><h2>Pruébalo con tu estilo</h2><p class="m">Pulsa uno: cambia esta página igual que cambia el panel y los informes.</p><div class="muestras" id="muestras"></div></section>
-<section class="sec" id="instalar"><h2>Instalar</h2><p class="m">Necesitas <a href="https://code.claude.com/docs">Claude Code</a> con la sesión iniciada y Python 3.10 o superior. Para medir la velocidad, también Google Chrome y Node.js.</p>
-<div class="dos"><div class="copia"><h3>Que lo haga Claude Code</h3><p>Abre <code>claude</code> donde quieras tener la carpeta y pega esto.</p><pre>{FRASE}</pre><button class="b" data-copia>Copiar</button></div>
-<div class="copia"><h3>A mano</h3><p>macOS y Linux. En Windows cambian dos líneas: <code>python -m venv .venv</code> y <code>.venv\\Scripts\\Activate.ps1</code>.</p><pre>git clone {REPO}.git qauto
+<section class="sec" id="instalar"><h2>Instalar a mano</h2><p class="m">Solo si no quieres usar «iniciar».</p><div class="copia" style="margin-top:24px"><p>En macOS y Linux. En Windows cambian dos líneas: <code>python -m venv .venv</code> y <code>.venv\\Scripts\\Activate.ps1</code>.</p><pre>git clone {REPO}.git qauto
 cd qauto
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m playwright install chromium
-python verificar.py</pre><button class="b" data-copia>Copiar</button></div></div></section>
-<section class="sec" id="usar"><h2>Tu primera auditoría</h2><p class="m">Con el entorno de Python activado, abre el panel. Nada viene elegido y nada empieza solo.</p><div class="copia" style="margin-top:22px;max-width:620px"><pre>cd runtime
+python verificar.py</pre><button class="b" data-copia>Copiar</button></div></section>
+<section class="sec" id="usar"><h2>El formulario, paso a paso</h2><p class="m">Abre «iniciar» o, con el entorno de Python activado, usa estos comandos. Nada viene elegido y nada empieza solo.</p><div class="copia" style="margin-top:22px;max-width:620px"><pre>cd runtime
 python -m qauto panel</pre><button class="b" data-copia>Copiar</button></div>
 <ol class="lista">{li([(n, a, b) for n, (a, b) in enumerate(PASOS, 1)])}</ol><p class="consejo w">Pulsa Revisar, comprueba el resumen y pulsa Arrancar. Puedes cerrar la página, pero deja el ordenador encendido.</p>
 <div class="dos"><div><h3>Niveles</h3><ul><li><b>Estándar.</b> Vistazo general y recorridos principales.</li><li><b>Profundo.</b> Prueba todas las secciones.</li><li><b>Exhaustivo.</b> Casi todas las pantallas. Puede llevar horas.</li></ul></div><div><h3>Qué puede hacer</h3><ul><li><b>Solo mirar.</b> Navega y lee. Las pruebas cortan los envíos de formularios.</li><li><b>Probar de verdad.</b> Rellena, guarda y crea datos de prueba. Mejor en un entorno de pruebas.</li></ul></div></div>

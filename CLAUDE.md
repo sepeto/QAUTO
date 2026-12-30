@@ -6,7 +6,7 @@ aportan el criterio que el código no puede. La carpeta es autocontenida.
 
 ## Cómo arrancar una auditoría
 
-- **Con botón**: `/qauto-panel`, o `python -m qauto panel` desde `runtime/`.
+- **Con botón**: el fichero `iniciar`, `/qauto-panel`, o `python -m qauto panel` desde `runtime/`.
 - **En el terminal**: `/qauto-run <url>`. Antes de empezar, pregunta lo que falte.
 
 **Nunca arranques una auditoría por tu cuenta.** Si alguien abre la carpeta o pide «usar
