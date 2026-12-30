@@ -46,6 +46,10 @@ function fichaPrueba(r) {
   ${j ? `<details class="d" style="margin-top:16px"><summary><h4>Cuánto fiarse de esta prueba</h4>${j.nota != null ? `<span class="chip ${color(cred(r))}">Credibilidad ${cred(r) ?? '–'}</span>` : ''}</summary><div class="dn"><p class="w" style="margin-bottom:18px">${e(j.metodo || 'El juez no dejó escrito el motivo.')}</p><div class="met" style="max-width:760px">${Object.entries(j.metricas || {}).map(([k, m]) => `<b>${e(METRICA(k))}</b><div class="barra ${color(m.valor)}" style="--n:${Number(m.valor)}"><i></i></div><span>${e(m.valor)}</span><p class="m">${e(m.anclaje_citado)}</p>`).join('')}</div></div></details>` : ''}`
 }
 /* Los hero: el vídeo manda y los pasos lo siguen */
+async function salta(v, t) {
+  if (!v.readyState) await new Promise(k => { v.addEventListener('loadedmetadata', k, { once: true }); v.load(); setTimeout(k, 4000) })
+  v.currentTime = t; v.play().catch(() => { })
+}
 const HERO = new Set(JO.filter(j => j.hero).map(j => j.id)), esHero = r => r.hero || HERO.has(r.test), conVideo = r => r.video && F[r.video]?.tipo === 'video'
 const lugar = r => { const i = JO.findIndex(j => j.id === r.test); return i < 0 ? 999 : i }, heroes = () => RES.filter(r => esHero(r) && conVideo(r)).sort((a, b) => lugar(a) - lugar(b)), min = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
 const nombreT = r => flujoRelato[r.test]?.nombre || r.titulo || r.test
@@ -242,10 +246,10 @@ document.addEventListener('click', async v => {
   if (b.dataset.tab) location.hash = b.dataset.tab
   else if (b.dataset.filtro) filtro = b.dataset.filtro, pinta('flujos')
   else if (b.dataset.hero) { elegido = b.dataset.hero; $('#cine').outerHTML = cine(); $(`[data-hero="${CSS.escape(elegido)}"]`)?.focus({ preventScroll: true }) }
-  else if (b.dataset.cap) { const x = $('video', b.closest('.cine')); x.currentTime = +b.dataset.cap + .1; x.play(); if (innerWidth < 941) x.scrollIntoView({ block: 'center' }) }
+  else if (b.dataset.cap) { const x = $('video', b.closest('.cine')); salta(x, +b.dataset.cap + .1); if (innerWidth < 941) x.scrollIntoView({ block: 'center' }) }
   else if (b.dataset.foto) { dl.innerHTML = `<img src="${ruta(b.dataset.foto)}" alt="${e(b.dataset.pie || 'Captura ampliada')}"><div class="pie"><span>${e(b.dataset.pie)}</span><button class="b" data-cierra>Cerrar</button></div>`; dl.showModal() }
   else if ('cierra' in b.dataset) dl.close()
-  else if (b.dataset.seg) { const x = $('video', b.closest('.flujo')); x.currentTime = +b.dataset.seg; x.play(); x.scrollIntoView({ block: 'nearest' }) }
+  else if (b.dataset.seg) { const x = $('video', b.closest('.flujo')); salta(x, +b.dataset.seg); x.scrollIntoView({ block: 'nearest' }) }
   else if (b.dataset.abre) location.hash = 'tripas/' + encodeURIComponent(b.dataset.abre), innerWidth < 941 && setTimeout(() => $('#visor')?.scrollIntoView(), 60)
   else if ('original' in b.dataset) original = !original, visor()
   else if ('copia' in b.dataset) try { await navigator.clipboard.writeText(F[abierto].texto); avisa('Copiado') } catch { avisa('El navegador no ha dejado copiar') }

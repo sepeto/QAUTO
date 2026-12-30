@@ -12,6 +12,7 @@ from qauto import consumo, contratos
 from qauto.prueba import Prueba, guarda_lote, problemas_de_evidencia
 
 PAGINA = b"""<!doctype html><meta charset=utf-8><title>x</title><body><p id=t>Llama al 612 345 678 o a ana@ejemplo.invalid</p>
+<input id=v value='612345678'><input id=a placeholder='612345678'><input id=n placeholder='Nombre'>
 <button onclick="this.textContent='Hecho'">Pulsa</button><script>fetch('/vetado').catch(()=>{})</script>"""
 
 
@@ -47,14 +48,22 @@ class TestGrabador(unittest.TestCase):
                 PAUSA_PORTADA = PAUSA_PASO = 300
 
             with P("T-1", titulo="Pulsar", hero=True, pasos_bdd=["Dado que abro", "Cuando pulso"]) as p:
-                p.paso("Dado que abro", "Se ve", "Se ve", True)
+                p.paso("Dado que abro", "Llama al 612345678", "Se ve", True)
+                p._guia = {"n": 1, "total": 2, "paso": "Enlace al 34612345678 y a x@y.es", "estado": "pasa", "texto": "30/12/2026"}
+                p._pinta()
+                rotulo = p._guia["paso"] + p._guia["texto"]
                 p.pg.click("button")
                 hecho = p.pg.inner_text("button")
                 p.paso("Cuando pulso", "Dice Hecho", hecho, hecho == "Hecho")
+                self.assertTrue(p._pg0.is_closed())         # el vídeo acaba en el último paso…
+                self.assertIn("Pulsa", p.pg.inner_text("body"))  # …y la prueba sigue en otra pestaña
                 cuerpo = p.pg.inner_text("body")
+                tapado = p.pg.evaluate("['v','a','n'].map(i=>!!document.getElementById(i).style.filter)")
             f = p.ficha
             self.assertEqual((f["veredicto"], len(f["evidencia"])), ("pasa", 2))
             self.assertIn("612 345 678", cuerpo)            # se tapa a la vista, no en el texto
+            self.assertEqual(rotulo, "Enlace al ••• y a •••30/12/2026")
+            self.assertEqual(tapado, [True, True, False])   # también el número que va de ejemplo en un campo
             self.assertNotIn("Cuando pulso", cuerpo)        # la guía vive fuera de la página
             self.assertNotIn("/vetado", Manejador.vistas)
             self.assertLess(f["evidencia"][0]["t_video"], f["evidencia"][1]["t_video"])

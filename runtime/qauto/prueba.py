@@ -39,9 +39,11 @@ const s=new CSSStyleSheet(); s.replaceSync('::highlight(qauto-dato){color:transp
 const mira=()=>{ pend=0; if(!document.body) return; if(!document.adoptedStyleSheets.includes(s)) document.adoptedStyleSheets=[...document.adoptedStyleSheets,s]
  h.clear(); const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n
  while(n=w.nextNode()){ if(n.data.length<6) continue; for(const m of n.data.matchAll(RE)){ const r=document.createRange(); r.setStart(n,m.index); r.setEnd(n,m.index+m[0].length); h.add(r) } }
- for(const i of document.querySelectorAll('input,textarea')){ const si=(i.value||'').search(RE)>=0; if(si!==!!i.__tapa){ i.__tapa=si; i.style.filter=si?'blur(6px)':'' } } }
+ for(const i of document.querySelectorAll('input,textarea')){ const si=(i.value||i.placeholder||'').search(RE)>=0; if(si!==!!i.__tapa){ i.__tapa=si; i.style.filter=si?'blur(6px)':'' } } }
 window.__qautoTapa=mira; const pide=()=>{ pend||=requestAnimationFrame(mira) }
 new MutationObserver(pide).observe(document,{childList:true,subtree:true,characterData:true}); document.addEventListener('input',pide,true); document.addEventListener('DOMContentLoaded',mira) })()"""
+
+DATO = re.compile(r"(?<![\d.])(?:\+?34[\s.-]?)?[6789]\d(?:[\s.-]?\d){7}(?!\d)|[\w.+-]+@[\w-]+\.[\w.-]+\w")
 
 GUIA = r"""(()=>{ if(window.top!==window) return
 const CSSG=`:host{all:initial}*{box-sizing:border-box;margin:0}
@@ -134,6 +136,8 @@ class Prueba:
 
     # ── la guía de los vídeos hero ──
     def _pinta(self):
+        if self.TAPAR and self._guia:       # el rótulo tampoco enseña el dato que se tapa en la página
+            self._guia = {k: DATO.sub("•••", v) if isinstance(v, str) else v for k, v in self._guia.items()}
         self.pg.evaluate("g=>window.__qautoGuia&&window.__qautoGuia(g)", self._guia)
 
     def _anuncia(self):
@@ -159,6 +163,12 @@ class Prueba:
             self.pg.wait_for_timeout(self.PAUSA_PASO)
             self._t = time.time()
             self._anuncia()
+            if n == len(self.ficha.get("pasos_bdd") or []) and self.pg is self._pg0:
+                # el vídeo acaba en su último paso; lo que siga (limpiar, medir) va en otra pestaña
+                self.pg = self.ctx.new_page()
+                self.pg.set_default_timeout(10000)
+                self._pg0.close()
+                self.abrir()
         else:
             self._t = time.time()
 
