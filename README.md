@@ -1,7 +1,7 @@
 <p align="center">
-  <a href="docs/tutorial.mp4"><img src="docs/tutorial.webp" width="860" alt="Vídeo de un minuto: cómo se usa QAuto"></a>
+  <a href="https://cdn.jsdelivr.net/gh/sepeto/QAUTO@v11.1/docs/tutorial.mp4"><img src="docs/tutorial.webp" width="860" alt="Vídeo de un minuto: cómo se usa QAuto"></a>
 </p>
-<p align="center"><b><a href="docs/tutorial.mp4">▶ Ver el tutorial con voz (1 minuto)</a></b> · <a href="docs/guia.md">Guía completa</a> · <a href="LICENSE">Licencia MIT</a></p>
+<p align="center"><b><a href="https://cdn.jsdelivr.net/gh/sepeto/QAUTO@v11.1/docs/tutorial.mp4">▶ Ver el tutorial con voz (1 minuto)</a></b> · <a href="docs/guia.md">Guía completa</a> · <a href="LICENSE">Licencia MIT</a></p>
 
 # QAuto
 

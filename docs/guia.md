@@ -1,6 +1,6 @@
 # Guía de QAuto
 
-[▶ Tutorial de un minuto](tutorial.mp4) · [Volver al inicio](../README.md)
+[▶ Tutorial de un minuto](https://cdn.jsdelivr.net/gh/sepeto/QAUTO@v11.1/docs/tutorial.mp4) · [Volver al inicio](../README.md)
 
 - [Instalar](#instalar)
 - [Tu primera auditoría](#tu-primera-auditoría)
