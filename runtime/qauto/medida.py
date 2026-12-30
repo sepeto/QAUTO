@@ -13,6 +13,7 @@ import re
 import shutil
 import ssl
 import subprocess
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -39,12 +40,13 @@ def medir_seguridad(url) -> dict:
     except Exception as e:  # noqa: BLE001
         return {"eje": "seguridad", "motor": "urllib", "estado": "no_evaluado",
                 "motivo": f"no se pudo cargar: {e}", "bruto": None, "checks": []}
+    local = (urllib.parse.urlparse(final).hostname or "") in ("127.0.0.1", "localhost", "::1")
     def presente(k):
         return "ok" if k in h else "fallo"
     checks = [
-        _check("HTTPS", "ok" if final.startswith("https") else "fallo", final.split(":")[0], "url"),
+        _check("HTTPS", "no_aplica" if local else "ok" if final.startswith("https") else "fallo", final.split(":")[0], "url"),
         _check("Content-Security-Policy", presente("content-security-policy"), h.get("content-security-policy", "ausente"), "cabecera"),
-        _check("Strict-Transport-Security", presente("strict-transport-security"), h.get("strict-transport-security", "ausente"), "cabecera"),
+        _check("Strict-Transport-Security", "no_aplica" if local else presente("strict-transport-security"), h.get("strict-transport-security", "ausente"), "cabecera"),
         _check("X-Frame-Options", presente("x-frame-options"), h.get("x-frame-options", "ausente"), "cabecera"),
         _check("X-Content-Type-Options", presente("x-content-type-options"), h.get("x-content-type-options", "ausente"), "cabecera"),
         _check("Cookie flags (Secure/HttpOnly)", "ok" if ("secure" in h.get("set-cookie", "").lower() or "set-cookie" not in h) else "aviso", h.get("set-cookie", "sin cookies en esta respuesta")[:80], "cabecera"),
@@ -118,11 +120,19 @@ def medir_carga(url, run_dir) -> dict:
         audits = data.get("audits", {})
         def m(k):
             return audits.get(k, {}).get("displayValue") or audits.get(k, {}).get("numericValue")
+        def nivel(k, bien, mal):
+            """Umbrales públicos de Web Vitals / Lighthouse; sin dato no hay «ok»."""
+            v = audits.get(k, {}).get("numericValue")
+            return "no_evaluado" if v is None else "ok" if v <= bien else "aviso" if v <= mal else "fallo"
+        crudo = data.get("categories", {}).get("performance", {}).get("score")
+        nota = None if crudo is None else round(crudo * 100)
+        fuente = f"_bruto/{salida.name}"
         checks = [
-            _check("Performance score", "ok", round((data.get("categories", {}).get("performance", {}).get("score") or 0) * 100), f"_bruto/{salida.name}"),
-            _check("LCP", "ok", m("largest-contentful-paint"), f"_bruto/{salida.name}"),
-            _check("CLS", "ok", m("cumulative-layout-shift"), f"_bruto/{salida.name}"),
-            _check("TBT", "ok", m("total-blocking-time"), f"_bruto/{salida.name}"),
+            _check("Performance score", "no_evaluado" if nota is None else "ok" if nota >= 90
+                   else "aviso" if nota >= 50 else "fallo", nota, fuente),
+            _check("LCP", nivel("largest-contentful-paint", 2500, 4000), m("largest-contentful-paint"), fuente),
+            _check("CLS", nivel("cumulative-layout-shift", .1, .25), m("cumulative-layout-shift"), fuente),
+            _check("TBT", nivel("total-blocking-time", 200, 600), m("total-blocking-time"), fuente),
         ]
         return {"eje": "carga", "motor": "lighthouse", "estado": "medido",
                 "motivo": None, "bruto": f"_bruto/{salida.name}", "checks": checks}

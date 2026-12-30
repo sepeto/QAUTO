@@ -1,6 +1,7 @@
 # Runs: capturas, vídeos y datos de las webs auditadas. Nunca se versionan.
 qauto-pruebas/
 .env
+*state.json
 # Python
 __pycache__/
 *.pyc

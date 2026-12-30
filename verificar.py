@@ -57,8 +57,8 @@ def comprobacion_1_tests(fallos):
 
 def comprobacion_2_comandos(fallos):
     print("2 · comandos documentados ↔ CLI")
-    from qauto.cli import MODULOS
-    subcomandos = set(MODULOS) | {"ejecutar", "plan", "cerrar-run", "estado", "secretos"}
+    from qauto.cli import construir_parser
+    subcomandos = {c for a in construir_parser()._subparsers._group_actions for c in (a.choices or ())}  # noqa: SLF001
     docs = list((RAIZ / ".claude").rglob("*.md")) + sorted(RAIZ.glob("*.md"))
     documentados = set()
     for d in docs:
@@ -88,19 +88,19 @@ def comprobacion_3_enlaces(fallos):
 
 def comprobacion_4_reproducible(fallos):
     print("4 · informe reproducible")
-    from qauto import ensayo, dashboard
+    from qauto import ensayo, informe
     with tempfile.TemporaryDirectory() as tmp:
         cod, _ = ensayo.correr(con_fallo=True, base_dir=tmp)
         run_dir = Path(tmp) / "ensayo-run"
         if cod != 0:
             _fail("el run de referencia (ensayo) no cerró en verde", fallos)
             return
-        h1 = dashboard.generar(run_dir).read_text(encoding="utf-8")
-        h2 = dashboard.generar(run_dir).read_text(encoding="utf-8")
-        if h1 == h2 and "<title>QAuto" in h1:
-            _ok("el dashboard se regenera idéntico desde sus artefactos")
+        h1 = informe.escribir(run_dir).read_text(encoding="utf-8")
+        h2 = informe.escribir(run_dir).read_text(encoding="utf-8")
+        if h1 == h2 and "<title>" in h1:
+            _ok("el informe se regenera idéntico desde sus artefactos")
         else:
-            _fail("el dashboard no es reproducible", fallos)
+            _fail("el informe no es reproducible", fallos)
 
 
 def comprobacion_5_claude(fallos):

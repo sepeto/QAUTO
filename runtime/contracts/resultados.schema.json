@@ -67,6 +67,32 @@
                     "number",
                     "null"
                   ]
+                },
+                "esperado": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Qué debía pasar en este paso, en lenguaje llano. Lo exige la puerta de la 4.1."
+                },
+                "ocurrido": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Qué pasó de verdad."
+                },
+                "estado": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "pasa",
+                    "falla",
+                    "no_evaluado",
+                    null
+                  ]
                 }
               }
             }

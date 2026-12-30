@@ -44,13 +44,16 @@ def _resultados(con_fallo: bool):
     res = [{"test": "j1-entrar", "veredicto": "pasa", "tipo": "e2e",
             "estado_breve": "✓ Entra al panel", "seccion": "inicio", "tipo_seccion": "panel",
             "criterio_aceptacion": "ve el panel", "pasos_bdd": ["Cuando entro", "Entonces veo el panel"],
-            "evidencia": [{"paso": "entro", "captura": "capturas/s1.png", "t_video": 1.0}],
+            "evidencia": [{"paso": "1. Cuando entro", "captura": "capturas/s1.png", "t_video": 1.0,
+                           "esperado": "Entra en su panel", "ocurrido": "Ve su panel", "estado": "pasa"}],
             "clasificacion_fallo": None, "juicio": _juicio_min(80, "ok")}]
     if con_fallo:
         res.append({"test": "j1-fallo-sembrado", "veredicto": "falla", "tipo": "e2e",
                     "estado_breve": "✗ El botón guardar no persiste", "seccion": "form", "tipo_seccion": "formulario",
                     "criterio_aceptacion": "el botón guarda", "pasos_bdd": ["Cuando pulso guardar"],
-                    "evidencia": [{"paso": "guardar", "captura": "capturas/x.png", "t_video": 2.0}],
+                    "evidencia": [{"paso": "1. Cuando pulso guardar", "captura": "capturas/x.png", "t_video": 2.0,
+                                   "esperado": "El cambio sigue al recargar", "ocurrido": "El cambio desaparece",
+                                   "estado": "falla"}],
                     "clasificacion_fallo": "producto", "juicio": _juicio_min(40, "falla")})
     return {"esquema": 4, "resultados": res}
 

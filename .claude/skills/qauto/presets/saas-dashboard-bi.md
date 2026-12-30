@@ -20,14 +20,9 @@ Para aplicaciones de panel tras login (analítica, BI, back-office). El valor vi
 - **aislamiento_entre_cuentas** — ¿toca la garantía de que una cuenta no ve datos
   de otra?
 
-Sus anclajes por banda ya existen en
-`calibracion/preset-saas-dashboard-bi.anclajes.json`. Ese fichero
-trae también sus propios `pesos` — cópialos junto a `metricas_libres` al
-componer `conocimiento/calibracion.json`, **no** los `libre_1`/`libre_2` de
-`rubrica.json` (son solo el placeholder genérico del núcleo; si se copian
-tal cual, `juicio.py` no reconoce `cobertura_tras_la_sesion` ni
-`aislamiento_entre_cuentas` y las pondera a peso cero en silencio). El propio
-fichero de anclajes explica cómo componer el JSON final, paso a paso.
+`estado crear --preset saas-dashboard-bi` ya compone la escala del juez con ellas.
+Si una no aplica (por ejemplo, una herramienta de un solo usuario), el juez la omite
+y lo dice en `metodo`; no la puntúa con un cero.
 
 ## Multiusuario
 Opcional y ⚪ por defecto: la carga sobre un SaaS en producción exige autorización

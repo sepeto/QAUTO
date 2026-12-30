@@ -14,7 +14,7 @@ estrella del producto— y, para cada uno, escribes:
   cualquiera.
 - `hero`: marca de 1 a 4 recorridos como Hero Journeys (siempre llevarán vídeo).
 
-Explora de verdad con el driver (MCP Chrome DevTools) para confirmar que el
+Explora de verdad con Playwright para confirmar que el
 recorrido existe y anota lo que descubras. Tanto de UI como de API: si un
 recorrido se verifica de verdad contra el backend, decláralo (`tipo mixto`).
 
@@ -25,6 +25,9 @@ que responde texto), `panel` (KPIs y gráficas de lectura) u `otro`. Registra
 `tipo_seccion` por journey/sección; el Probador usará ese tipo para elegir la
 plantilla de prueba. En nivel `profundo`+, propón **al menos una prueba funcional
 por sección** acorde a su tipo (una conversacional pide un banco de preguntas).
+
+Si hay una auditoría anterior (`python -m qauto anterior --run-dir <RUN>`), **conserva los
+ids** de sus recorridos y añade los que falten.
 
 Salida: objeto `journeys` (esquema `journeys.schema.json`) escrito con
 `python -m qauto artefacto --nombre journeys --desde - --run-dir <RUN>`. No abras

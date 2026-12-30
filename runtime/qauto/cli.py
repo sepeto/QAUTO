@@ -13,14 +13,14 @@ from . import configurar_salida
 
 MODULOS = (
     "estado", "director", "artefacto", "validar", "doctor",
-    "ensayo", "juicio", "medida", "dashboard", "seguridad", "contexto",
-    "journal", "evaluar", "ui", "cola", "indice", "coste", "relato",
+    "ensayo", "juicio", "medida", "seguridad", "contexto",
+    "journal", "evaluar", "indice", "relato", "motor", "panel",
     "fusionar",
 )
 
 
 def construir_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="qauto", description="QAuto v9 — runtime")
+    parser = argparse.ArgumentParser(prog="qauto", description="QAuto v10 — runtime")
     sub = parser.add_subparsers(dest="comando")
     for nombre in MODULOS:
         modulo = importlib.import_module(f".{nombre}", package="qauto")

@@ -1,35 +1,148 @@
 {
   "titulo": "hallazgo.schema.json — hallazgo canónico con refutación",
   "type": "object",
-  "required": ["id", "titulo", "eje", "severidad", "descripcion", "evidencia", "refutacion"],
+  "required": [
+    "id",
+    "titulo",
+    "eje",
+    "severidad",
+    "descripcion",
+    "evidencia",
+    "refutacion"
+  ],
   "properties": {
-    "id": {"type": "string"},
-    "titulo": {"type": "string"},
-    "eje": {"type": "string", "enum": ["funcional", "carga", "seguridad", "seo", "accesibilidad"]},
-    "severidad": {"type": "string", "enum": ["critica", "alta", "media", "baja"]},
-    "descripcion": {"type": "string"},
-    "clase": {"type": ["string", "null"], "enum": ["producto", "arnes", "entorno", null]},
-    "evidencia": {"type": "array", "items": {"type": "string"}},
+    "id": {
+      "type": "string"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "eje": {
+      "type": "string",
+      "enum": [
+        "funcional",
+        "carga",
+        "seguridad",
+        "seo",
+        "accesibilidad"
+      ]
+    },
+    "severidad": {
+      "type": "string",
+      "enum": [
+        "critica",
+        "alta",
+        "media",
+        "baja"
+      ]
+    },
+    "descripcion": {
+      "type": "string"
+    },
+    "clase": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "producto",
+        "arnes",
+        "entorno",
+        null
+      ]
+    },
+    "evidencia": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "refutacion": {
       "type": "object",
-      "required": ["estado", "refutadores", "motivo_de_retirada"],
+      "required": [
+        "estado",
+        "refutadores",
+        "motivo_de_retirada"
+      ],
       "properties": {
-        "estado": {"type": "string", "enum": ["sin_refutar", "verificado", "inferido", "retirado"]},
+        "estado": {
+          "type": "string",
+          "enum": [
+            "sin_refutar",
+            "verificado",
+            "inferido",
+            "retirado"
+          ]
+        },
         "refutadores": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["lente", "refuta", "argumento"],
+            "required": [
+              "lente",
+              "refuta",
+              "argumento"
+            ],
             "properties": {
-              "lente": {"type": "string", "enum": ["reproduce", "evidencia", "severidad", "alcance"]},
-              "refuta": {"type": "boolean"},
-              "argumento": {"type": "string"},
-              "artefactos": {"type": "array", "items": {"type": "string"}}
+              "lente": {
+                "type": "string",
+                "enum": [
+                  "reproduce",
+                  "evidencia",
+                  "severidad",
+                  "alcance"
+                ]
+              },
+              "refuta": {
+                "type": "boolean"
+              },
+              "argumento": {
+                "type": "string"
+              },
+              "artefactos": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
             }
           }
         },
-        "motivo_de_retirada": {"type": ["string", "null"]}
+        "motivo_de_retirada": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
+    },
+    "arreglo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Qué cambiar para resolverlo, en una o dos frases."
+    },
+    "como_repetir": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Pasos para verlo con tus propios ojos."
+    },
+    "test": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Id de la prueba que lo demuestra. Permite decir «arreglado» en la siguiente auditoría."
+    },
+    "anterior": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Id del mismo hallazgo en la auditoría anterior de esta web."
     }
   }
 }

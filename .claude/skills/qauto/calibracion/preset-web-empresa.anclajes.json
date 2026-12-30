@@ -1,0 +1,31 @@
+{
+  "esquema": 1,
+  "preset": "web-empresa",
+  "nombre": "Web de empresa",
+  "pesos": {
+    "se_entiende_la_oferta": 0.125,
+    "contenido_localizable": 0.125
+  },
+  "metricas_libres": {
+    "se_entiende_la_oferta": {
+      "que_mide": "¿La prueba dice algo sobre si se entiende qué ofrece la empresa?",
+      "bandas": {
+        "0": "No aporta nada sobre la oferta.",
+        "25": "Comprueba que hay texto, no si se entiende.",
+        "50": "Comprueba un mensaje principal en una página.",
+        "75": "Comprueba el mensaje y cómo se llega a su detalle.",
+        "100": "Comprueba mensaje, detalle y llamada a la acción de principio a fin."
+      }
+    },
+    "contenido_localizable": {
+      "que_mide": "¿Se comprobó que se llega a la información?",
+      "bandas": {
+        "0": "No comprueba navegación.",
+        "25": "Comprueba que un enlace existe, sin abrirlo.",
+        "50": "Abre un enlace o hace una búsqueda.",
+        "75": "Recorre un camino completo hasta la información.",
+        "100": "Recorre varios caminos (menú, buscador, enlaces) y todos llegan."
+      }
+    }
+  }
+}

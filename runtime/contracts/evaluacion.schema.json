@@ -1,28 +1,180 @@
 {
   "titulo": "evaluacion.json — opinión holística de la web (evaluador)",
   "type": "object",
-  "required": ["esquema", "scores", "opinion", "procedencia"],
+  "required": [
+    "esquema",
+    "scores",
+    "opinion",
+    "procedencia"
+  ],
   "properties": {
-    "esquema": {"const": 4},
+    "esquema": {
+      "const": 4
+    },
     "scores": {
       "type": "object",
-      "required": ["ux", "confianza", "claridad", "adecuacion_negocio"],
+      "required": [
+        "ux",
+        "confianza",
+        "claridad",
+        "adecuacion_negocio"
+      ],
       "properties": {
-        "ux": {"type": "integer"},
-        "confianza": {"type": "integer"},
-        "claridad": {"type": "integer"},
-        "adecuacion_negocio": {"type": "integer"}
+        "ux": {
+          "type": "integer"
+        },
+        "confianza": {
+          "type": "integer"
+        },
+        "claridad": {
+          "type": "integer"
+        },
+        "adecuacion_negocio": {
+          "type": "integer"
+        }
       }
     },
     "por_que": {
       "type": "object",
       "properties": {
-        "ux": {"type": "string"}, "confianza": {"type": "string"},
-        "claridad": {"type": "string"}, "adecuacion_negocio": {"type": "string"}
+        "ux": {
+          "type": "string"
+        },
+        "confianza": {
+          "type": "string"
+        },
+        "claridad": {
+          "type": "string"
+        },
+        "adecuacion_negocio": {
+          "type": "string"
+        }
       }
     },
-    "opinion": {"type": "string", "minLength": 1},
-    "nota_global": {"type": ["number", "null"]},
-    "procedencia": {"type": "string", "minLength": 1}
+    "opinion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nota_global": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "procedencia": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidencias": {
+      "type": "object",
+      "description": "Por área: en qué se basa la nota.",
+      "properties": {
+        "ux": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "texto"
+            ],
+            "properties": {
+              "texto": {
+                "type": "string"
+              },
+              "captura": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "confianza": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "texto"
+            ],
+            "properties": {
+              "texto": {
+                "type": "string"
+              },
+              "captura": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "claridad": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "texto"
+            ],
+            "properties": {
+              "texto": {
+                "type": "string"
+              },
+              "captura": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "adecuacion_negocio": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "texto"
+            ],
+            "properties": {
+              "texto": {
+                "type": "string"
+              },
+              "captura": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "mejoras": {
+      "type": "object",
+      "description": "Por área: qué haría subir la nota.",
+      "properties": {
+        "ux": {
+          "type": "string"
+        },
+        "confianza": {
+          "type": "string"
+        },
+        "claridad": {
+          "type": "string"
+        },
+        "adecuacion_negocio": {
+          "type": "string"
+        }
+      }
+    },
+    "fiabilidad": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cuánto fiarse de estas notas y por qué."
+    }
   }
 }

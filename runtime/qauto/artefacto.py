@@ -14,7 +14,7 @@ from pathlib import Path
 from . import contratos
 
 NOMBRES_VALIDOS = ("mapa", "journeys", "resultados", "auditoria",
-                   "plan", "coste", "evaluacion", "relato")
+                   "evaluacion", "relato")
 
 
 def escribir(run_dir, nombre: str, texto: str) -> tuple[int, str]:

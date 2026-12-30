@@ -1,0 +1,31 @@
+{
+  "esquema": 1,
+  "preset": "tienda",
+  "nombre": "Tienda online",
+  "pesos": {
+    "camino_a_la_compra": 0.125,
+    "coherencia_de_precios": 0.125
+  },
+  "metricas_libres": {
+    "camino_a_la_compra": {
+      "que_mide": "¿La prueba cubre un tramo que lleva a comprar?",
+      "bandas": {
+        "0": "No toca ningún paso de la compra.",
+        "25": "Toca una página informativa previa a la compra.",
+        "50": "Cubre un paso suelto, como una ficha o un filtro.",
+        "75": "Cubre varios pasos seguidos de la compra.",
+        "100": "Cubre el recorrido de compra completo, hasta donde está permitido llegar."
+      }
+    },
+    "coherencia_de_precios": {
+      "que_mide": "¿Se comprobó que el precio que se ve es el que se cobra?",
+      "bandas": {
+        "0": "No mira ningún precio.",
+        "25": "Ve un precio, sin compararlo con nada.",
+        "50": "Compara el precio entre dos pantallas.",
+        "75": "Compara precio, cantidades y total en todo el recorrido.",
+        "100": "Compara precio, cantidades, gastos y total, también contra los datos del servidor."
+      }
+    }
+  }
+}

@@ -14,12 +14,6 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parent.parent.parent / ".claude" / "skills" / "qauto" / "assets"
 
 
-def _hay_miniaturas() -> bool:
-    """Pillow es un motor opcional, como Lighthouse o k6."""
-    from . import miniaturas
-    return miniaturas.HAY_MOTOR
-
-
 def _hay(cmd: str) -> bool:
     return shutil.which(cmd) is not None
 
@@ -55,28 +49,25 @@ def diagnostico() -> dict:
         "k6": _hay("k6"),
         "playwright": _hay_playwright(),
         "axe_vendorizado": axe,
-        "miniaturas": _hay_miniaturas(),
+        "claude": _hay("claude"),
         "chrome": _hay_chrome(),
     }
     degradaciones = []
     if not checks["node"]:
-        degradaciones.append("Sin Node: Lighthouse y axe no se ejecutan; ejes de carga/a11y ⚪")
+        degradaciones.append("Sin Node: Lighthouse no se ejecuta; carga ⚪")
     if not checks["chrome"]:
-        degradaciones.append("Sin Chrome: no se puede mapear ni explorar la web. Instálalo antes de lanzar un run")
+        degradaciones.append("Sin Google Chrome: Lighthouse no se ejecuta; carga ⚪")
     if not checks["playwright"]:
         degradaciones.append(
             "Sin Playwright: no hay pruebas E2E ni vídeo. Se instala con: "
             "pip install -r requirements.txt && python -m playwright install chromium")
-    if not checks["miniaturas"]:
-        degradaciones.append(
-            "Sin Pillow: la consola sirve las capturas a tamaño completo. "
-            "Funciona igual, pero pesa más y tarda más en pintar. No afecta al "
-            "informe, que siempre las lleva a tamaño completo.")
+    if not checks["claude"]:
+        degradaciones.append("Sin Claude Code en el PATH: el botón «Arrancar» no funciona; queda copiar la orden")
     if not checks["axe_vendorizado"]:
         degradaciones.append("Falta axe.min.js vendorizado: accesibilidad por axe ⚪")
     if not checks["k6"]:
         degradaciones.append("Sin k6: multiusuario ⚪ (además opcional, D-08)")
-    semaforo = ("verde" if all(checks[c] for c in ("node", "chrome", "playwright"))
+    semaforo = ("verde" if all(checks[c] for c in ("node", "playwright"))
                 else "ambar")
     return {"semaforo": semaforo, "checks": checks, "degradaciones": degradaciones}
 

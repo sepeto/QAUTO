@@ -20,17 +20,17 @@ Trabaja con lo que hay en el run (mapa, capturas, resultados, hallazgos) y con l
 observes de la web; **agnóstico**: no asumas el sector, dedúcelo del objetivo/preset y
 del contenido real. No inventes: si algo no lo puedes valorar, dilo.
 
-Devuelve un JSON con `scores` (los 4 enteros), `por_que` (una frase por eje),
-`opinion` (prosa) y `procedencia` (tu rol). El runtime lo valida y persiste con
+Devuelve un JSON con:
+
+- `scores`: los cuatro enteros. Usa toda la escala: 90 o más es excepcional, 50 es
+  «cumple con problemas claros».
+- `por_que`: una o dos frases por eje, con hechos que hayas visto.
+- `evidencias`: por eje, de 2 a 4 `{texto, captura}`. La captura es una ruta que
+  existe en el run. Incluye lo bueno y lo malo.
+- `mejoras`: por eje, el cambio que más subiría la nota.
+- `opinion`: el párrafo en prosa, en lenguaje llano.
+- `fiabilidad`: una frase sobre cuánto fiarse de estas notas y qué no pudiste valorar.
+- `procedencia`: tu rol.
+
+El runtime lo valida y calcula la nota global con
 `python -m qauto evaluar --run-dir <RUN> --desde -`.
-
-## Tu opinión alimenta el informe legible
-
-El veredicto y las ideas clave de `relato.json` salen en buena parte de tu
-opinión. Si el Director o el Cronista te lo piden en la fase 6, entrega además
-un **borrador** de `veredicto` (`estado`, `frase`, `parrafos`) e `ideas_clave`
-siguiendo la skill `qauto-informe` (`.claude/skills/qauto-informe/SKILL.md`):
-1 frase + como mucho 2 párrafos cortos, máx. 6 ideas con título de menos de 8
-palabras y 1-2 frases cada una, sin jerga (los tecnicismos van en `detalle`),
-tono para público mixto. El relato lo escribe y valida el Cronista con
-`python -m qauto artefacto --nombre relato`; tú no lo escribes en disco.

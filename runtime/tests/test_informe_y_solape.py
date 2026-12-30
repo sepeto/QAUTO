@@ -1,24 +1,17 @@
-"""Tests de: contrato del relato, informe legible en el pipeline,
-sección «Informe legible», enlace en el dashboard, `fusionar` y el solape.
-
-Son unittest puros (verificar.py los corre con `unittest discover`).
-"""
+"""Tests del relato, `fusionar`, el solape y las puertas del Director."""
 from __future__ import annotations
 
-import copy
 import io
 import json
 import os
-import re
 import tempfile
 import time
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from qauto import artefacto, contratos, dashboard, director, fusionar, relato, vista
+from qauto import artefacto, contratos, director, fusionar, relato
 from qauto.estado import Estado
-from qauto.vista import relato as v_relato
 
 def relato_min(**cambios) -> dict:
     r = {"esquema": 1, "titulo": "Web de prueba · auditoría", "titulo_corto": "QAuto prueba",
@@ -42,7 +35,8 @@ def relato_min(**cambios) -> dict:
 
 def ficha(test, veredicto="pasa", **extra):
     f = {"test": test, "veredicto": veredicto, "tipo": "e2e", "estado_breve": f"{test}",
-         "evidencia": [{"paso": "1. entra", "captura": "capturas/a.png", "t_video": 1.0}]}
+         "evidencia": [{"paso": "1. entra", "captura": "capturas/a.png", "t_video": 1.0,
+                         "esperado": "Entra", "ocurrido": "Entra"}]}
     f.update(extra)
     return f
 
@@ -115,37 +109,24 @@ class TestRelato(unittest.TestCase):
         html = relato.generar(self.run).read_text(encoding="utf-8")
         self.assertIn("<title>Web de prueba · auditoría</title>", html)
 
-    def test_tiene_las_cuatro_pestanas(self):
-        self._escribir(relato_min())
-        html = relato.generar(self.run).read_text(encoding="utf-8")
-        for t in ("resumen", "flujos", "hallazgos", "cobertura"):
-            self.assertIn(f'data-tab="{t}"', html)
-        self.assertTrue((self.run / "informe" / "artifact.html").exists())
-
     def test_sin_relato_falla_salvo_provisional(self):
         with self.assertRaises(relato.SinRelato):
             relato.generar(self.run)
         html = relato.generar(self.run, provisional=True).read_text(encoding="utf-8")
-        self.assertIn("Provisional", html)
+        self.assertIn('"provisional": true', html)
         self.assertIn("Todavía no hay relato", html)
 
     def test_provisional_anula_lo_que_diga_el_relato(self):
         self._escribir(relato_min(provisional=False))
         html = relato.generar(self.run, provisional=True).read_text(encoding="utf-8")
-        self.assertIn('class="prov"', html)
+        self.assertIn('"provisional": true', html)
 
     def test_marcar_definitivo_reescribe_validado(self):
         self._escribir(relato_min(provisional=True))
         html = relato.marcar_definitivo(self.run).read_text(encoding="utf-8")
-        self.assertNotIn('class="prov"', html)
+        self.assertIn('"provisional": false', html)
         d = json.loads((self.run / "relato.json").read_text(encoding="utf-8"))
         self.assertIs(d["provisional"], False)
-
-    def test_cobertura_lee_degradaciones_vivas(self):
-        Estado.cargar(self.run).registrar_degradacion("sin Lighthouse en esta máquina")
-        self._escribir(relato_min())
-        html = relato.generar(self.run).read_text(encoding="utf-8")
-        self.assertIn("sin Lighthouse en esta máquina", html)
 
     def test_revisar_redaccion_senala_titulos_largos_y_jerga(self):
         r = relato_min()
@@ -164,56 +145,6 @@ class TestRelato(unittest.TestCase):
         cod, out = silencio(main, ["relato", "--run-dir", str(self.run)])
         self.assertEqual(cod, 1)
         self.assertIn("inválido", out)
-
-
-# ───────────────────────────────────────────────────────── consola y dashboard
-
-class TestVistaRelato(unittest.TestCase):
-    def test_menu_pone_informe_legible_tras_resumen(self):
-        claves = [s[0] for s in vista.SECCIONES]
-        self.assertEqual(claves[:2], ["resumen", "relato"])
-
-    def test_sin_datos_es_hueco_declarado(self):
-        out = v_relato.seccion(None, vista.Contexto(slug="w", run="r"))
-        self.assertIn('class="hueco"', out)
-        self.assertIn("relato.json", out)
-        self.assertNotIn("<style", out)
-
-    def test_con_datos_ensena_veredicto_ideas_y_enlace(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            run = Path(tmp) / "web" / "run"
-            run.mkdir(parents=True)
-            ctx = vista.Contexto(run_dir=run, slug="web", run="run")
-            out = v_relato.seccion(relato_min(), ctx)
-            self.assertIn("Funciona, con dos reservas.", out)
-            self.assertIn("El alta funciona", out)
-            self.assertIn("sin generar", out)          # aún no hay informe
-            (run / "informe").mkdir()
-            (run / "informe" / "index.html").write_text("<html></html>", encoding="utf-8")
-            out = v_relato.seccion(relato_min(), ctx)
-            self.assertIn("/assets/web/run/informe/index.html", out)
-            self.assertNotIn("<style", out)
-            emb = vista.Contexto(run_dir=run, slug="web", run="run", modo_assets="embebido")
-            self.assertIn('href="informe/index.html"', v_relato.seccion(relato_min(), emb))
-
-    def test_css_de_la_seccion_sale_de_tema(self):
-        from qauto import tema
-        self.assertIn(".rl-veredicto", tema.css_consola())
-        self.assertIn(".enlace-legible", tema.css())
-
-    def test_dashboard_enlaza_arriba_al_informe_legible(self):
-        from qauto import ensayo
-        with tempfile.TemporaryDirectory() as tmp:
-            cod, msg = silencio(ensayo.correr, True, tmp)[0]
-            self.assertEqual(cod, 0, msg)
-            run = Path(tmp) / "ensayo-run"
-            html = (run / "index.html").read_text(encoding="utf-8")
-            self.assertIn("href='informe/index.html'", html)
-            # arriba: antes de las pestañas del dashboard
-            self.assertLess(html.index("enlace-legible'>"), html.index("class='tabs'"))
-            (run / "informe" / "index.html").unlink()
-            html = dashboard.generar(run).read_text(encoding="utf-8")
-            self.assertIn("Informe legible sin generar", html)
 
 
 # ───────────────────────────────────────────────────────── fusionar
@@ -390,8 +321,6 @@ class TestSolape(unittest.TestCase):
         self.assertIn("relato.json", texto)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TestPuertaDocumentos(unittest.TestCase):
@@ -414,3 +343,36 @@ class TestPuertaDocumentos(unittest.TestCase):
             self.assertFalse(director.gate(d, "8", "estandar")[0])
             (Path(d) / "retrospectiva.md").write_text("# Retro", encoding="utf-8")
             self.assertTrue(director.gate(d, "8", "estandar")[0])
+
+    def test_fase_41_exige_esperado_y_ocurrido(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = ficha("t1")
+            f["evidencia"][0].pop("ocurrido")
+            (Path(d) / "resultados.json").write_text(json.dumps({"resultados": [f]}), encoding="utf-8")
+            ok, motivo = director.gate(d, "4.1", "estandar")
+            self.assertFalse(ok)
+            self.assertIn("ocurrido", motivo)
+            (Path(d) / "resultados.json").write_text(json.dumps({"resultados": [ficha("t1")]}), encoding="utf-8")
+            self.assertTrue(director.gate(d, "4.1", "estandar")[0])
+
+    def test_fase_6_no_cierra_con_un_grave_sin_refutar(self):
+        with tempfile.TemporaryDirectory() as d:
+            h = {"id": "H1", "severidad": "alta", "refutacion": {"estado": "sin_refutar"}}
+            (Path(d) / "auditoria.json").write_text(json.dumps({"hallazgos": [h]}), encoding="utf-8")
+            ok, motivo = director.gate(d, "6", "estandar")
+            self.assertFalse(ok)
+            self.assertIn("H1", motivo)
+
+    def test_una_fase_fallida_bloquea_las_siguientes(self):
+        with tempfile.TemporaryDirectory() as d:
+            run = Path(d) / "run"
+            Estado.crear(run, objetivo="x")
+            silencio(director.ejecutar, run, "1")
+            self.assertEqual(silencio(director.ejecutar, run, "2")[0], 1)      # sin mapa: falla
+            cod, out = silencio(director.ejecutar, run, "3")
+            self.assertEqual(cod, 1)
+            self.assertIn("anteriores sin cerrar", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -12,7 +12,8 @@ from pathlib import Path
 
 from . import contratos
 
-ARTEFACTOS = ("estado", "mapa", "journeys", "resultados", "auditoria")
+ARTEFACTOS = ("estado", "mapa", "journeys", "resultados", "auditoria",
+              "evaluacion", "relato")
 
 
 def _reglas_credibilidad(auditoria: dict) -> list[str]:

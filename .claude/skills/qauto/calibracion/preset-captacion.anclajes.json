@@ -1,0 +1,31 @@
+{
+  "esquema": 1,
+  "preset": "captacion",
+  "nombre": "Captación de contactos",
+  "pesos": {
+    "camino_al_contacto": 0.125,
+    "confianza_al_dar_datos": 0.125
+  },
+  "metricas_libres": {
+    "camino_al_contacto": {
+      "que_mide": "¿La prueba cubre el camino hasta dejar los datos?",
+      "bandas": {
+        "0": "No toca el camino al contacto.",
+        "25": "Toca una página que lleva al formulario.",
+        "50": "Abre el formulario, sin completarlo.",
+        "75": "Completa el formulario y comprueba sus avisos.",
+        "100": "Completa el envío permitido y comprueba que el dato llega."
+      }
+    },
+    "confianza_al_dar_datos": {
+      "que_mide": "¿Se comprobó lo que da confianza para dejar los datos?",
+      "bandas": {
+        "0": "No mira nada relacionado.",
+        "25": "Comprueba que hay un texto legal, sin leerlo.",
+        "50": "Comprueba el consentimiento o los avisos de error.",
+        "75": "Comprueba consentimiento, avisos y confirmación.",
+        "100": "Comprueba consentimiento, avisos, confirmación y que no se envía nada sin aceptar."
+      }
+    }
+  }
+}

@@ -12,15 +12,14 @@ Explorador en un **test determinista y repetible**:
   confirmar que el pedido existe en el backend, no solo en pantalla); **mixto** si
   se verifica UI contra API.
 - Ficha por test: `test`, `veredicto` (`pasa`/`falla`/`no_evaluado`), `tipo`,
-  `criterio_aceptacion` (heredado), `pasos_bdd`, `evidencia` (captura por paso con
-  `t_video`).
+  `criterio_aceptacion` (heredado), `pasos_bdd`, `evidencia` (una entrada por paso, abajo).
 - **Antes de gritar «bug»**, reejecuta el test aislado y clasifica el fallo:
   `producto` (la web), `arnes` (la propia prueba) o `entorno` (algo externo).
 - **Un click que el tool reporta "hecho" pero que no cambia nada visible en el
-  DOM no es un veredicto todavía** (pasó de verdad en el run de
-  estreno: un botón con `onclick` no reaccionó al click del driver). Antes de
+  DOM no es un veredicto todavía** (a veces el click del
+  navegador automático no llega). Antes de
   declarar `falla`, reintenta el mismo paso con un click nativo del DOM
-  (`evaluate_script` disparando `.click()` sobre el elemento) — si ese sí
+  (`locator.evaluate("e => e.click()")`) — si ese sí
   produce el cambio esperado, el veredicto es `pasa` con `clasificacion_fallo:
   "arnes"`, no un hallazgo sobre el producto.
 - **Vídeo** cuando el test falla o se desvía; y siempre en los Hero Journeys.
@@ -37,8 +36,15 @@ Explorador en un **test determinista y repetible**:
 **Cada prueba de UI DEBE traer** (o la puerta la rechaza):
 - `estado_breve`: una frase autoexplicativa con su icono (✓/✗/⚠/⚪) — para saber el
   resultado sin abrir el detalle.
-- `evidencia`: al menos una captura del momento clave; **vídeo** si el test falló o
-  es Hero Journey. La evidencia va con su test, no en una galería suelta.
+- `titulo`: el recorrido en palabras de quien usa la web.
+- `evidencia`: **una entrada por cada paso de `pasos_bdd`, en el mismo orden**:
+  `{"paso": "3. Cuando guardo", "captura": "capturas/x-3.png", "t_video": 6.2,
+  "esperado": "Aparece «Guardado» y sigue ahí al recargar",
+  "ocurrido": "Aparece «Guardado», pero al recargar no está", "estado": "falla"}`.
+  `esperado` y `ocurrido` son hechos concretos y visibles, sin jerga; `ocurrido` sale de
+  lo que el script leyó en la página, no de lo que debía pasar. Solo así se puede decir
+  dónde se rompió.
+- **Vídeo** si el test falló o es Hero Journey, con `t_video` en segundos reales.
 - `tipo_seccion` y `seccion`.
 
 Salida: objeto `resultados` (esquema `resultados.schema.json`) escrito con

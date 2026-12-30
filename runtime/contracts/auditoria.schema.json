@@ -187,6 +187,34 @@
                 ]
               }
             }
+          },
+          "arreglo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Qué cambiar para resolverlo, en una o dos frases."
+          },
+          "como_repetir": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Pasos para verlo con tus propios ojos."
+          },
+          "test": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Id de la prueba que lo demuestra. Permite decir «arreglado» en la siguiente auditoría."
+          },
+          "anterior": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Id del mismo hallazgo en la auditoría anterior de esta web."
           }
         }
       }

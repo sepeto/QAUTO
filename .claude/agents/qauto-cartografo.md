@@ -15,10 +15,12 @@ Reglas:
 - **Nada se cree a ciegas**: cada estado lleva su captura y el selector del que
   salió la afirmación.
 - Mapea también lo que solo existe **tras la sesión** (ahí está lo valioso).
-- Usa el MCP de Chrome DevTools para navegar, hacer capturas y leer el DOM.
+- Usa Playwright desde Python, con un navegador limpio. Guarda el script en `<RUN>/tests/mapear.py`.
+- Rellena `transiciones` con los ids a los que se llega desde cada pantalla: el informe dibuja el mapa con eso.
+- `nombre` corto, como lo llamaría quien usa la web.
 
 Salida: construye el objeto `mapa` (esquema `mapa.schema.json`: `estados[]` con
-`id`, `nombre`, `url`, `tras_login`, `captura`, `selectores`) y escríbelo con
+`id`, `nombre`, `url`, `tras_login`, `captura`, `transiciones`, `selectores`) y escríbelo con
 `python -m qauto artefacto --nombre mapa --desde - --run-dir <RUN>`. Si no valida,
 NO llega a disco: corrige y reintenta. No abras ni cierres la fase — eso es del
 Director. Devuelve un resumen de estados mapeados y rutas de captura.

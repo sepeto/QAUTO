@@ -97,9 +97,18 @@ def gate(run_dir, fase: str, profundidad: str) -> tuple[bool, str]:
                   and not (r.get("evidencia") and r["evidencia"][0].get("captura"))]
         if sin_ev:
             return False, f"pruebas de UI sin evidencia: {sin_ev[:3]}"
+        flojas = [r["test"] for r in res if r.get("tipo") in ("e2e", "mixto") and r["veredicto"] != "no_evaluado"
+                  and any(not (e.get("esperado") and e.get("ocurrido")) for e in r["evidencia"])]
+        if flojas:
+            return False, f"pasos sin «esperado» y «ocurrido»: {flojas[:3]}"
         if profundidad in ("profundo", "exhaustivo") and len(res) < max(1, int(len(estados) * factor)):
             return False, f"pruebas {len(res)} < {int(factor*100)}% de secciones ({len(estados)}) en nivel {profundidad}"
     if fase == "6":
+        graves = [h.get("id") for h in _leer(run_dir, "auditoria.json").get("hallazgos", [])
+                  if h.get("severidad") in ("critica", "alta")
+                  and (h.get("refutacion") or {}).get("estado") == "sin_refutar"]
+        if graves:
+            return False, f"hallazgos graves sin refutar: {graves[:3]}"
         res = _leer(run_dir, "resultados.json").get("resultados", [])
         sin_juicio = [r["test"] for r in res if not r.get("juicio")]
         if sin_juicio:
@@ -161,7 +170,7 @@ def solapar(run_dir, fase: str) -> int:
         print(f"Fase {fase}: todavía no hay hallazgos graves que refutar; no se abre.")
         return 1
     pendientes = [a for a in FASES[:FASES.index(fase)]
-                  if est.datos["fases"][a]["estado"] not in ("completada", "fallida", "omitida")]
+                  if est.datos["fases"][a]["estado"] not in ("completada", "omitida")]
     try:
         est.abrir(fase, no_espera=regla["abre_sin"])
     except RuntimeError as e:
@@ -188,9 +197,6 @@ def _post_cierre(run_dir, fase: str) -> tuple[bool, str]:
     try:
         if fase == "6":
             relato.generar(run_dir)
-            if (Path(run_dir) / "auditoria.json").exists():
-                from . import dashboard
-                dashboard.generar(run_dir)      # para que lleve el enlace al legible
         elif fase == "8":
             relato.marcar_definitivo(run_dir)
     except Exception as e:  # noqa: BLE001 — se declara, no se esconde
@@ -276,6 +282,9 @@ def ejecutar(run_dir, fase: str, forzar=False, solapar_fase=False) -> int:
     est.cerrar(fase, artefactos=artefactos or None)
     est.registrar_paso({"fase": fase, "agente": AGENTE_POR_FASE.get(fase),
                         "salida": f"fase {fase} cerrada, puerta {prof} superada"})
+    if fase in ("6", "8"):
+        from . import informe
+        informe.escribir(run_dir)       # otra vez, para que el informe cuente ya esta fase
     print(f"Fase {fase} · {NOMBRES[fase]} completada (puerta {prof} superada)")
     return 0
 

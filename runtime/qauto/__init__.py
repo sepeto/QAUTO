@@ -1,22 +1,9 @@
-"""QAuto v9 — runtime determinista.
-
-El paquete expone los submódulos con CLI. `_SUBMODULOS` y `MODULOS` (en cli.py)
-deben coincidir: todo módulo con `construir_parser` está registrado (RF-01,
-comprobación 2). Coherencia entre lo importable y lo alcanzable.
-"""
+"""QAuto v10 — runtime determinista. Los comandos están registrados en cli.MODULOS."""
 from __future__ import annotations
 
 import sys
 
-__version__ = "4.0.0"
-
-# Submódulos que forman parte del paquete y exponen CLI.
-_SUBMODULOS = [
-    "estado", "director", "artefacto", "validar", "doctor",
-    "ensayo", "juicio", "medida", "dashboard", "seguridad", "contexto",
-    "journal", "evaluar", "ui", "cola",
-]
-
+__version__ = "10.0.0"
 
 def configurar_salida():
     """UTF-8 de primera clase en Windows (RNF-02).

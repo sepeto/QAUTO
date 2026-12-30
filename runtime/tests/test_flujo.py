@@ -1,9 +1,10 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
 
-from qauto import artefacto, ensayo, dashboard
+from qauto import artefacto, ensayo, informe
 
 
 class TestArtefacto(unittest.TestCase):
@@ -35,15 +36,15 @@ class TestEnsayo(unittest.TestCase):
             cod, _ = ensayo.correr(con_fallo=False, base_dir=tmp)
             self.assertEqual(cod, 1)
 
-    def test_dashboard_autocontenido(self):
-        """RF-21: sin http(s):// ni fetch( fuera de datos."""
+    def test_informe_autocontenido(self):
+        """Se abre con doble clic: ni recursos externos ni peticiones."""
         with tempfile.TemporaryDirectory() as tmp:
             ensayo.correr(con_fallo=True, base_dir=tmp)
             run_dir = Path(tmp) / "ensayo-run"
-            html = dashboard.generar(run_dir).read_text(encoding="utf-8")
-            self.assertIn("Pasan, pero no me los creería", html)
-            self.assertNotIn("http://", html)
-            self.assertNotIn("fetch(", html)
+            html = informe.escribir(run_dir).read_text(encoding="utf-8")
+            codigo = re.sub(r'<script type="application/json".*?</script>', "", html, flags=re.S)
+            self.assertNotRegex(codigo, r"""(?:src|href)=["']https?://|url\(["']?https?:|@import""")
+            self.assertNotIn("fetch(", codigo)
 
 
 if __name__ == "__main__":

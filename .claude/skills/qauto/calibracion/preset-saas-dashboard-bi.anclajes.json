@@ -2,8 +2,10 @@
   "esquema": 1,
   "preset": "saas-dashboard-bi",
   "nota": "Anclajes de las 2 métricas libres de este preset. Documento vivo: si un run real con este preset destapa un matiz que estas bandas no cubren bien, actualízalas — no hace falta esperar a una revisión formal.",
-  "como_se_usa": "Al arrancar un run con este preset, compón conocimiento/calibracion.json así: metricas_fijas, umbrales y justificacion vienen literales de rubrica.json; metricas_libres viene literal de aquí abajo; y pesos se construye tomando credibilidad/impacto/claridad de rubrica.json.pesos_por_defecto MÁS las dos claves de 'pesos' de aquí abajo — NO copies libre_1/libre_2 de rubrica.json, son solo el placeholder genérico del núcleo: este preset los sustituye por sus nombres reales para que ponderar() (juicio.py) los reconozca.",
-  "pesos": {"cobertura_tras_la_sesion": 0.125, "aislamiento_entre_cuentas": 0.125},
+  "pesos": {
+    "cobertura_tras_la_sesion": 0.125,
+    "aislamiento_entre_cuentas": 0.125
+  },
   "metricas_libres": {
     "cobertura_tras_la_sesion": {
       "que_mide": "¿El hallazgo/test cubre de verdad lo que solo existe tras iniciar sesión, que es donde vive el valor real de un SaaS de panel?",
@@ -25,5 +27,6 @@
         "100": "Se comprobó con una segunda cuenta de prueba en varias vistas y vías (UI y API), confirmando que ningún parámetro manipulable expone datos de otra cuenta."
       }
     }
-  }
+  },
+  "nombre": "Panel de gestión"
 }

@@ -32,7 +32,8 @@ NOMBRES = {
     "4.1": "Probador", "4.2": "Auditoría", "5": "Abogado del Diablo",
     "6": "Notas e Informe", "7": "Examen a Ciegas", "8": "Cronista",
 }
-TERMINALES = {"completada", "fallida", "omitida"}
+# Una fase fallida NO es terminal: bloquea a las siguientes y el cierre del run.
+TERMINALES = {"completada", "omitida"}
 
 
 def _tokens_cero() -> dict:
@@ -64,6 +65,9 @@ class Estado:
         }
         est = cls(run_dir, datos)
         est.guardar()
+        if preset:
+            from . import juicio        # la escala del juez, compuesta por código
+            juicio.calibrar(run_dir, preset)
         return est
 
     # ---- diario compartido (RF-102, anti-amnesia) ------------------------
@@ -126,6 +130,7 @@ class Estado:
                 f"abierta con --forzar, pendientes: {pendientes}")
         f = self._fase(n)
         f["estado"] = "en_curso"
+        f["motivo"] = None
         # Solo la primera apertura fija el inicio: reabrir con --forzar no
         # debe mover la ventana y regalarle a esta fase el coste de la anterior.
         f.setdefault("abierta_en", None)
@@ -168,9 +173,9 @@ class Estado:
 
     def cerrar_run(self):
         abiertas = [n for n, f in self.datos["fases"].items()
-                    if f["estado"] in ("pendiente", "en_curso")]
+                    if f["estado"] not in TERMINALES]
         if abiertas:
-            raise RuntimeError(f"No se puede cerrar el run: fases sin cerrar: {abiertas}")
+            raise RuntimeError(f"No se puede cerrar el run: fases sin completar: {abiertas}")
         return True
 
     def registrar_degradacion(self, texto: str):
@@ -211,6 +216,7 @@ def construir_parser(sub):
     p.add_argument("--motivo")
     p.add_argument("--profundidad", choices=["estandar", "profundo", "exhaustivo"],
                    default="estandar")
+    p.add_argument("--presupuesto", type=float, help="límite de gasto, solo informativo aquí")
     p.add_argument("--forzar", action="store_true")
     p.set_defaults(func=main)
     return p
@@ -219,7 +225,8 @@ def construir_parser(sub):
 def main(args) -> int:
     if args.accion == "crear":
         Estado.crear(args.run_dir, args.objetivo or "sin-objetivo", preset=args.preset,
-                     profundidad=getattr(args, "profundidad", "estandar"))
+                     profundidad=getattr(args, "profundidad", "estandar"),
+                     presupuesto_eur=args.presupuesto or 5.0)
         print(f"Run creado en {args.run_dir} (profundidad: {getattr(args,'profundidad','estandar')})")
         return 0
     est = Estado.cargar(args.run_dir)

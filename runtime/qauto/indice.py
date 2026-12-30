@@ -93,14 +93,24 @@ def resumir_run(run_dir: Path) -> dict:
     # pueden no ser comparables si los condujo alguien distinto: sin este dato
     # a la vista, la comparación entre runs engaña.
     conducido = (est or {}).get("conducido_por") or {}
-    coste_run = _leer(run_dir, "coste.json") or {}
+    motor = _leer(run_dir, "motor.json") or {}
+    relato = _leer(run_dir, "relato.json") or {}
+    pruebas = None
+    res = (_leer(run_dir, "resultados.json") or {}).get("resultados")
+    if res is not None:
+        pruebas = {v: sum(1 for r in res if r.get("veredicto") == v)
+                   for v in ("pasa", "falla", "no_evaluado")}
 
     return {
         "run": run_dir.name,
         "fecha": _fecha_del_run(run_dir.name),
         "profundidad": (est or {}).get("profundidad"),
         "conducido_por": conducido.get("modelo"),
-        "tokens": (coste_run.get("tokens") or {}).get("total_medido"),
+        "pruebas": pruebas,
+        "scores": (ev or {}).get("scores"),
+        "titulo": relato.get("titulo"),
+        "frase": (relato.get("veredicto") or {}).get("frase"),
+        "coste_usd": motor.get("coste_usd"),
         "estado": _estado_del_run(est),
         # nota_global puede no estar: null, nunca 0.0 (regla 6)
         "nota": (ev or {}).get("nota_global"),
@@ -108,7 +118,7 @@ def resumir_run(run_dir: Path) -> dict:
         "sin_refutar": sin_refutar,
         "degradaciones": degradaciones,
         "artefactos": artefactos,
-        "informe": (run_dir / "index.html").exists(),
+        "informe": (run_dir / "informe" / "index.html").exists(),
     }
 
 
@@ -168,12 +178,99 @@ def cargar(base_dir) -> dict:
         return construir(base_dir)
 
 
+def anterior_de(run_dir) -> Path | None:
+    """La última auditoría CERRADA de la misma web, anterior a esta."""
+    run_dir = Path(run_dir)
+    previas = [d for d in run_dir.parent.glob("*/") if d.name < run_dir.name
+               and _estado_del_run(_leer(d, "estado.json")) == "cerrado"]
+    return max(previas, key=lambda d: d.name, default=None)
+
+
+def comparar(antes, despues) -> dict:
+    """Qué cambió entre dos auditorías de la misma web. Solo dice lo que consta.
+
+    Las pruebas se emparejan por su id. Un hallazgo es «arreglado» solo si la
+    prueba que lo demostraba se repitió y ahora pasa; si no, «sin comprobar».
+    """
+    antes, despues = Path(antes), Path(despues)
+    def pruebas(d):
+        return {r["test"]: r for r in (_leer(d, "resultados.json") or {}).get("resultados", [])}
+    def hallazgos(d):
+        return [h for h in (_leer(d, "auditoria.json") or {}).get("hallazgos", [])
+                if (h.get("refutacion") or {}).get("estado") != "retirado"]
+    a, b = pruebas(antes), pruebas(despues)
+    p = {k: [] for k in ("arregladas", "rotas", "siguen_fallando", "siguen_bien",
+                         "nuevas", "no_repetidas", "sin_veredicto")}
+    for t, r in b.items():
+        f = {"test": t, "titulo": r.get("titulo") or t, "ahora": r["veredicto"],
+             "antes": a[t]["veredicto"] if t in a else None}
+        par = (f["antes"], f["ahora"])
+        p["nuevas" if t not in a else "arregladas" if par == ("falla", "pasa")
+          else "rotas" if par == ("pasa", "falla") else "siguen_fallando" if par == ("falla", "falla")
+          else "siguen_bien" if par == ("pasa", "pasa") else "sin_veredicto"].append(f)
+    p["no_repetidas"] = [{"test": t, "titulo": r.get("titulo") or t, "antes": r["veredicto"], "ahora": None}
+                         for t, r in a.items() if t not in b]
+    ha, hb = hallazgos(antes), hallazgos(despues)
+    vistos = {h.get("anterior") for h in hb if h.get("anterior")}
+    ficha = lambda h: {"id": h["id"], "titulo": h["titulo"], "severidad": h["severidad"]}  # noqa: E731
+    h = {"nuevos": [], "siguen": [], "arreglados": [], "sin_comprobar": []}
+    previos = {x["id"] for x in ha}
+    for x in hb:
+        h["siguen" if x.get("anterior") in previos else "nuevos"].append(ficha(x))
+    for x in ha:
+        if x["id"] not in vistos:
+            ok = x.get("test") in b and b[x["test"]]["veredicto"] == "pasa"
+            h["arreglados" if ok else "sin_comprobar"].append(ficha(x))
+    ea, eb = (_leer(d, "evaluacion.json") or {} for d in (antes, despues))
+    notas = {k: {"antes": (ea.get("scores") or {}).get(k), "ahora": v}
+             for k, v in (eb.get("scores") or {}).items()}
+    niveles = [(_leer(d, "estado.json") or {}).get("profundidad") for d in (antes, despues)]
+    return {"antes": antes.name, "despues": despues.name, "pruebas": p, "hallazgos": h, "notas": notas,
+            "nota": {"antes": ea.get("nota_global"), "ahora": eb.get("nota_global")},
+            "niveles": niveles}
+
+
+def para_repetir(run_dir) -> dict:
+    """Lo que la nueva auditoría hereda de la anterior: mismas pruebas, mismos ids."""
+    previa = anterior_de(run_dir)
+    if not previa:
+        return {"anterior": None}
+    return {"anterior": str(previa),
+            "nota": "Repite estas pruebas con el MISMO id y añade las que falten. Si un hallazgo sigue, "
+                    "pon su id en el campo `anterior` del nuevo.",
+            "journeys": (_leer(previa, "journeys.json") or {}).get("journeys", []),
+            "scripts": sorted(p.relative_to(previa).as_posix() for p in (previa / "tests").glob("*.py")),
+            "hallazgos": [{k: x.get(k) for k in ("id", "titulo", "test", "severidad")}
+                          for x in (_leer(previa, "auditoria.json") or {}).get("hallazgos", [])]}
+
+
 def construir_parser(sub):
     p = sub.add_parser("indice", help="agrega los análisis de disco en indice.json")
     p.add_argument("--base-dir", default="qauto-pruebas")
     p.add_argument("--json", action="store_true", help="imprime el índice en vez de escribirlo")
     p.set_defaults(func=main)
+    c = sub.add_parser("comparar", help="qué cambió frente a otra auditoría de la misma web")
+    c.add_argument("--run-dir", required=True)
+    c.add_argument("--con", help="run anterior; por defecto, el último cerrado de esa web")
+    c.set_defaults(func=main_comparar)
+    a = sub.add_parser("anterior", help="pruebas y hallazgos de la auditoría anterior, para repetirlos")
+    a.add_argument("--run-dir", required=True)
+    a.set_defaults(func=main_anterior)
     return p
+
+
+def main_comparar(args) -> int:
+    con = args.con or anterior_de(args.run_dir)
+    if not con:
+        print("comparar: no hay una auditoría anterior cerrada de esta web")
+        return 1
+    print(json.dumps(comparar(con, args.run_dir), ensure_ascii=False, indent=2))
+    return 0
+
+
+def main_anterior(args) -> int:
+    print(json.dumps(para_repetir(args.run_dir), ensure_ascii=False, indent=2))
+    return 0
 
 
 def main(args) -> int:

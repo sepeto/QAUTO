@@ -23,6 +23,33 @@ def cargar_calibracion(run_dir) -> dict:
     return json.loads(RUBRICA.read_text(encoding="utf-8"))
 
 
+def presets() -> list[str]:
+    return sorted(p.name[len("preset-"):-len(".anclajes.json")]
+                  for p in RUBRICA.parent.glob("preset-*.anclajes.json"))
+
+
+def calibrar(run_dir, preset: str) -> Path | None:
+    """Compone conocimiento/calibracion.json: rúbrica base + las dos métricas del preset.
+
+    No pisa una calibración ya escrita, y sin anclajes para ese preset no escribe
+    nada: el juez usa entonces la rúbrica base.
+    """
+    destino = Path(run_dir) / "conocimiento" / "calibracion.json"
+    anclajes = RUBRICA.parent / f"preset-{preset}.anclajes.json"
+    if destino.exists() or preset not in presets():
+        return destino if destino.exists() else None
+    base = json.loads(RUBRICA.read_text(encoding="utf-8"))
+    extra = json.loads(anclajes.read_text(encoding="utf-8"))
+    pesos = {k: base["pesos_por_defecto"][k] for k in base["metricas_fijas"]} | extra["pesos"]
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps({
+        "preset": preset, "escala": base.get("escala"), "metricas_fijas": base["metricas_fijas"],
+        "metricas_libres": extra["metricas_libres"], "pesos": pesos,
+        "umbrales": base["umbrales"], "justificacion": base.get("justificacion")},
+        ensure_ascii=False, indent=2), encoding="utf-8")
+    return destino
+
+
 def _anclajes(calib: dict) -> dict:
     fijas = calib.get("metricas_fijas", calib.get("metricas", {}))
     libres = calib.get("metricas_libres", {})

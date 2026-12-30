@@ -1,102 +1,56 @@
 ---
 name: qauto-informe
-description: Escribe relato.json, la narrativa del informe legible de QAuto (veredicto, ideas clave, flujos paso a paso y hallazgos por tema) para público mixto, y regenera informe/index.html. La usan el Cronista y el Director en las fases 6 y 8, y el Director para el informe provisional durante el run.
+description: Cómo se redacta relato.json, el texto del informe de QAuto (veredicto, ideas clave, recorridos, hallazgos por tema y qué se hizo en cada fase), para que lo entienda cualquiera. La usan el Cronista y el Director en las fases 6 y 8.
 ---
 
-# qauto-informe — el informe que se entiende
+# El texto del informe
 
-El dashboard (`index.html`) enseña **todo** lo que midió el run. El informe
-legible (`informe/index.html`) enseña **lo que hay que entender**: qué funciona,
-qué no, por qué y dónde verlo. Tiene cuatro pestañas: **Resumen** · **Flujos
-completos** (vídeo con capítulos por paso) · **Hallazgos** (agrupados por tema)
-· **Cobertura y método**.
+`informe/index.html` se construye solo con los ficheros del run: pruebas, capturas,
+vídeos, notas, debate y fases. Tú escribes lo que el código no puede: **qué significa**.
 
-El código no redacta. Tú escribes `relato.json`; `python -m qauto relato` pinta
-la página con eso más las fichas, los vídeos y las refutaciones del run.
+## Reglas de redacción
 
-## Quién la usa y cuándo
+1. **Veredicto**: una `frase` que se entienda sola y, como mucho, 2 `parrafos` cortos.
+2. **Ideas clave**: entre 3 y 6. `titulo` de menos de 8 palabras y `texto` de 1 o 2
+   frases. Ordenadas por lo que más importa para decidir.
+3. **Recorridos** (`flujos`): uno por prueba. `nombre` como lo diría quien usa la web y
+   `resumen` de una línea.
+4. **Hallazgos por tema** (`grupos_hallazgos`): una frase por tema y una por hallazgo.
+   El `id` es el de `auditoria.json`.
+5. **Fases** (`fases`): qué se hizo en **esta** auditoría, de 1 a 3 frases por fase,
+   con hechos y cifras de este run. La página ya explica en qué consiste cada una.
+6. **Correcciones** (`correcciones_jueces`): qué cambió en el informe gracias al
+   abogado, al juez o al examen. Si no cambió nada, lista vacía.
+7. **Palabras normales.** Los tecnicismos (códigos, selectores, rutas internas) solo en
+   `detalle`. Frases cortas, sin adornos.
+8. **Nada inventado.** Lo que no se comprobó se dice (`no_evaluado`).
 
-| Momento | Quién | Qué hace |
-|---|---|---|
-| Durante el run (tras cada resultado) | Director | `python -m qauto relato --run-dir <RUN> --provisional` — sin relato, la página declara los huecos ⚪ |
-| Fase 6 · Notas e Informe | Cronista (o el Director) | Escribe `relato.json` con `provisional: true` y lo valida al escribir. `ejecutar --fase 6` lo **exige** y genera el informe |
-| Fase 8 · Cronista | Cronista | Revisa el relato con lo que dejó el Examen a Ciegas; `ejecutar --fase 8` lo reescribe con `provisional: false` y regenera |
+Estados: `pasa`, `aviso`, `falla`, `pend`, `no_evaluado`.
+Severidades: `critica`, `alta`, `media`, `baja`.
 
-## Reglas de redacción (no se negocian)
-
-1. **Veredicto**: 1 frase (`frase`) + como mucho 2 párrafos cortos
-   (`parrafos`). La frase se entiende sola: qué funciona y qué no.
-2. **Ideas clave**: como mucho **6**. Cada una con `titulo` de **menos de 8
-   palabras** y `texto` de **1-2 frases**. Ordenadas por importancia para
-   decidir, no por fase.
-3. **Un paso de flujo = 1 idea de una línea** (`idea`) + un `detalle`
-   opcional, que va al desplegable. La idea dice qué vio el usuario, no cómo se
-   comprobó.
-4. **Hallazgos agrupados por tema** (`grupos_hallazgos`): 1 frase-idea por
-   grupo (`idea`) y 1 frase-idea por hallazgo (`items[].idea`). El `id` del
-   hallazgo es el de `auditoria.json`: así la página le pone su estado de
-   refutación (Verificado / Inferido / Retirado / Pendiente).
-5. **Tecnicismos solo en `detalle`**: endpoints, códigos de error, cabeceras,
-   selectores, nombres de funciones, URLs internas. **Nada de jerga en `idea`,
-   `texto`, `frase` ni `resumen`**.
-6. **Tono para público mixto**: lo lee negocio y lo lee QA. Frases cortas,
-   verbos concretos, cifras solo si ayudan a decidir («0 de 4 URLs»).
-7. **Nada inventado** (regla 6): si algo no se pudo comprobar, se dice
-   (`estado: "no_evaluado"` o `"pend"`), no se rellena.
-8. Estados: `pasa` · `aviso` (con reservas) · `falla` · `pend` · `no_evaluado`.
-   Severidades: `critica` · `alta` · `media` · `baja`.
-
-`python -m qauto relato` avisa (sin bloquear) de títulos de 8+ palabras, ideas
-de más de 2 frases y jerga en los campos `idea`. Corrige los avisos antes de
-cerrar la fase 8.
-
-## El esquema (`runtime/contracts/relato.schema.json`)
+## El fichero
 
 ```json
 {
   "esquema": 1,
-  "titulo": "Nombre de la web · qué se auditó",
-  "titulo_corto": "Para la pestaña del navegador (<title>)",
-  "subtitulo": "Auditoría QAuto · nivel exhaustivo · fecha",
-  "objetivo": "https://la-url-auditada/",
+  "titulo": "Nombre de la web · qué es",
   "provisional": true,
-  "veredicto": {"estado": "falla", "frase": "Una frase.", "parrafos": ["Corto.", "Corto."]},
+  "veredicto": {"estado": "aviso", "frase": "Una frase.", "parrafos": ["Corto."]},
   "ideas_clave": [{"estado": "falla", "titulo": "Menos de ocho palabras", "texto": "Una o dos frases."}],
-  "pasos_hero": {"1": "Nombre del paso 1", "2": "Nombre del paso 2"},
-  "flujos": [{
-    "test": "id del test hero en resultados.json",
-    "nombre": "Nombre humano del flujo", "url": "https://…", "resumen": "Una frase.",
-    "pasos": {"1": {"estado": "pasa", "idea": "Una línea.", "detalle": "Lo técnico, opcional."}}
-  }],
-  "grupos_hallazgos": [{
-    "tema": "Tema", "idea": "Una frase.",
-    "items": [{"id": "fun-002", "severidad": "alta", "titulo": "Corto",
-               "idea": "Una frase sin jerga.", "detalle": "Lo técnico.",
-               "evidencia": ["capturas/…png"]}]
-  }]
+  "flujos": [{"test": "id de la prueba", "nombre": "Comprar un producto", "resumen": "Una frase.", "pasos": {}}],
+  "grupos_hallazgos": [{"tema": "Tema", "idea": "Una frase.", "items": [
+    {"id": "H1", "severidad": "alta", "titulo": "Corto", "idea": "Una frase sin jerga.", "detalle": "Lo técnico."}]}],
+  "fases": {"2": "Se encontraron 9 pantallas; ninguna pedía permisos especiales."},
+  "correcciones_jueces": ["El examen vio que el contador era de 7 y no de 6. Se corrigió."]
 }
 ```
 
-- Obligatorios: `esquema`, `titulo`, `veredicto` (`estado`, `frase`),
-  `ideas_clave`, `flujos`, `grupos_hallazgos`. No se admiten campos extra.
-- Las claves de `pasos_hero` y de `flujos[].pasos` son el número de paso. El
-  vídeo salta al capítulo con el `t_video` de la evidencia del test cuyo `paso`
-  empieza por ese número (`"3. …"`).
-- `flujos[].test` debe existir en `resultados.json` (o en `_parcial/*.json`)
-  para que la página encuentre su vídeo y sus capturas.
-
-## Cómo escribirlo y regenerarlo
+El contrato completo es `runtime/contracts/relato.schema.json`. No admite campos extra.
 
 ```bash
 cd runtime
-# 1 · escribir validando (no llega a disco si no cumple el contrato)
-python -m qauto artefacto --nombre relato --run-dir <RUN> --desde relato.json
-# 2 · regenerar la página (index.html + artifact.html + img/ + video/)
-python -m qauto relato --run-dir <RUN>               # respeta "provisional"
-python -m qauto relato --run-dir <RUN> --provisional # durante el run
-python -m qauto relato --run-dir <RUN> --definitivo  # lo que hace la fase 8
+python -m qauto artefacto --nombre relato --run-dir <RUN> --desde relato.json  # valida y escribe
+python -m qauto relato --run-dir <RUN>                                          # genera la página y avisa de la jerga
 ```
 
-Con ffmpeg instalado, los vídeos se recomprimen a mp4 (1280 px, 12 fps); sin
-él se copian tal cual. `informe/artifact.html` es la misma página sin
-envoltorio, lista para publicarse como Artifact.
+Corrige los avisos antes de cerrar la fase 8.
