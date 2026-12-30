@@ -60,7 +60,10 @@ Di al **Explorador** (fase 3) su puerta antes de empezar: en `profundo` y
 3. Cada uno escribe su `_parcial/<lote>.json`. Únelos con
    `python -m qauto fusionar --run-dir <RUN>`.
 4. `python -m qauto ejecutar --fase 4.1 --run-dir <RUN>`. La puerta exige, en cada
-   paso probado, captura, **`esperado`** y **`ocurrido`**.
+   paso probado, su **captura en disco**, **`esperado`** y **`ocurrido`**; y **vídeo** en cada
+   hero y en cada fallo.
+5. Mira los vídeos hero de principio a fin: quien no conozca la web tiene que entender para
+   qué sirve solo con verlos. Si no, se repiten.
 
 ## 5 · Refutar (fase 5)
 

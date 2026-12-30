@@ -29,7 +29,7 @@ def _mapa():
 
 def _journeys():
     return {"esquema": 4, "journeys": [
-        {"id": "j1", "titulo": "Entrar y ver el panel", "hero": True,
+        {"id": "j1-entrar", "titulo": "Entrar y ver el panel", "hero": True,
          "criterio_aceptacion": "El usuario ve su panel tras entrar",
          "pasos_bdd": ["Dado que tengo credenciales", "Cuando entro", "Entonces veo el panel"],
          "estados_implicados": ["s1"]}]}
@@ -45,7 +45,10 @@ def _resultados(con_fallo: bool):
             "estado_breve": "✓ Entra al panel", "seccion": "inicio", "tipo_seccion": "panel",
             "criterio_aceptacion": "ve el panel", "pasos_bdd": ["Cuando entro", "Entonces veo el panel"],
             "evidencia": [{"paso": "1. Cuando entro", "captura": "capturas/s1.png", "t_video": 1.0,
-                           "esperado": "Entra en su panel", "ocurrido": "Ve su panel", "estado": "pasa"}],
+                           "esperado": "Entra en su panel", "ocurrido": "Ve su panel", "estado": "pasa"},
+                          {"paso": "2. Entonces veo el panel", "captura": "capturas/s1.png", "t_video": 3.0,
+                           "esperado": "Sale su nombre", "ocurrido": "Sale su nombre", "estado": "pasa"}],
+            "video": "videos/j1.webm", "hero": True,
             "clasificacion_fallo": None, "juicio": _juicio_min(80, "ok")}]
     if con_fallo:
         res.append({"test": "j1-fallo-sembrado", "veredicto": "falla", "tipo": "e2e",
@@ -54,6 +57,7 @@ def _resultados(con_fallo: bool):
                     "evidencia": [{"paso": "1. Cuando pulso guardar", "captura": "capturas/x.png", "t_video": 2.0,
                                    "esperado": "El cambio sigue al recargar", "ocurrido": "El cambio desaparece",
                                    "estado": "falla"}],
+                    "video": "videos/fallo.webm",
                     "clasificacion_fallo": "producto", "juicio": _juicio_min(40, "falla")})
     return {"esquema": 4, "resultados": res}
 
@@ -130,6 +134,10 @@ def correr(con_fallo=True, base_dir=None) -> tuple[int, str]:
     # la 4.2 solapada cierra antes que la 4.1, que sigue en marcha
     if director.ejecutar(run_dir, "4.2") != 0:
         return 1, "ensayo: la 4.2 solapada no cerró antes que la 4.1"
+    # capturas y vídeos de juguete: la puerta comprueba que existen en disco
+    for f in ("capturas/s1.png", "capturas/x.png", "videos/j1.webm", "videos/fallo.webm"):
+        (run_dir / f).parent.mkdir(exist_ok=True)
+        (run_dir / f).write_bytes(b"ensayo")
     # fase 4.1: dos probadores por lotes → _parcial/ → fusionar
     res = _resultados(con_fallo)["resultados"]
     (run_dir / "_parcial").mkdir(exist_ok=True)

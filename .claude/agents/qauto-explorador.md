@@ -12,7 +12,10 @@ estrella del producto— y, para cada uno, escribes:
   negocio**. Sin criterio, un recorrido NO entra.
 - `pasos_bdd`: los pasos en Gherkin (Dado / Cuando / Entonces), legibles por
   cualquiera.
-- `hero`: marca de 1 a 4 recorridos como Hero Journeys (siempre llevarán vídeo).
+- `hero`: marca de 1 a 4 recorridos como Hero Journeys. Son los que, vistos seguidos en vídeo,
+  **explican para qué sirve la web** a quien no la conoce: su uso principal, no un caso raro ni el
+  fallo más llamativo. Ordénalos como los viviría una persona. Escribe sus `titulo`, criterio y
+  `pasos_bdd` cortos y claros: salen como portada y rótulos del vídeo. La puerta exige de 1 a 4.
 
 Explora de verdad con Playwright para confirmar que el
 recorrido existe y anota lo que descubras. Tanto de UI como de API: si un

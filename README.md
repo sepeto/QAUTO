@@ -4,7 +4,8 @@ Auditoría de webs dirigida por un agente de IA. Le das una dirección y te devu
 informe con **qué funciona, qué falla y cuánto te puedes fiar de cada resultado**.
 
 - Descubre las pantallas y elige los recorridos que importan.
-- Los prueba paso a paso: qué se esperaba, qué ocurrió, la captura y el vídeo.
+- Los prueba paso a paso: qué se esperaba, qué ocurrió y el pantallazo de cada paso.
+- Graba en **vídeo guiado** de 1 a 4 recorridos esenciales, los que explican para qué sirve la web.
 - Mide velocidad, accesibilidad, seguridad básica y buscadores.
 - Intenta **tumbar los fallos** antes de publicarlos.
 - Unos jueces independientes puntúan la web y las propias pruebas, y explican por qué.
@@ -78,15 +79,16 @@ Escríbela en el panel, en «La web pide contraseña». No se guarda: solo la re
 Code mientras trabaja. En el terminal, ponla en la variable `QAUTO_SECRETO` antes de abrir
 `claude`; nunca en el chat.
 
-Mejor con un usuario de pruebas. Las capturas y los vídeos pueden enseñar datos: míralos
-antes de compartirlos.
+Mejor con un usuario de pruebas. Las capturas y los vídeos tapan teléfonos y correos, pero no
+nombres ni otros datos: míralos antes de compartirlos.
 
 ### El informe
 
 Cada auditoría queda en `qauto-pruebas/<web>/<fecha>/`. El informe es
 `informe/index.html` y se abre con doble clic, sin el panel. Tiene seis partes:
-**Resumen**, **Flujos**, **Hallazgos**, **Jueces**, **Fases** y **Tripas** (cada fichero,
-dibujado, con su original).
+**Resumen**, **Flujos** (con los vídeos esenciales), **Hallazgos**, **Jueces**, **Fases** y
+**Tripas** (cada fichero, dibujado, con su original). En Tripas está el **consumo**: tokens y
+coste de cada tarea a precio de API, y la configuración elegida. Solo si lo lanzó el panel.
 
 Para compartirlo, envía **la carpeta entera** de esa auditoría: el informe enlaza las
 capturas y los vídeos. Si la web pedía contraseña, borra antes `tests/state.json`: es una

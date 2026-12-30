@@ -68,6 +68,8 @@ def _leer(run: Path, nombre: str):
 def _grupo(rel: str) -> str:
     """En qué cajón del explorador va cada fichero."""
     raiz, nombre = rel.split("/")[0], rel.split("/")[-1]
+    if nombre == "consumo.json":
+        return "gasto"
     if raiz == "capturas" or nombre in ("mapa.json", "journeys.json", "mapeo.json"):
         return "encontrado"
     if raiz in ("tests", "videos", "_parcial", "_brief") or nombre == "resultados.json":

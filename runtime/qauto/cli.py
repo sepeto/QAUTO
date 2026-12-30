@@ -15,7 +15,7 @@ MODULOS = (
     "estado", "director", "artefacto", "validar", "doctor",
     "ensayo", "juicio", "medida", "seguridad", "contexto",
     "journal", "evaluar", "indice", "relato", "motor", "panel",
-    "fusionar",
+    "fusionar", "consumo",
 )
 
 

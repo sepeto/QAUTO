@@ -353,6 +353,9 @@ class TestPuertaDocumentos(unittest.TestCase):
             self.assertFalse(ok)
             self.assertIn("ocurrido", motivo)
             (Path(d) / "resultados.json").write_text(json.dumps({"resultados": [ficha("t1")]}), encoding="utf-8")
+            self.assertIn("sin captura", director.gate(d, "4.1", "estandar")[1])     # la ruta no basta
+            (Path(d) / "capturas").mkdir()
+            (Path(d) / "capturas" / "a.png").write_bytes(b"x")
             self.assertTrue(director.gate(d, "4.1", "estandar")[0])
 
     def test_fase_6_no_cierra_con_un_grave_sin_refutar(self):

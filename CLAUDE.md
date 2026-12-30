@@ -36,6 +36,8 @@ las webs auditadas.
 | `runtime/qauto/informe.py` | Compone `informe/index.html`. No redacta ni puntúa |
 | `runtime/qauto/indice.py` | Biblioteca y comparación entre auditorías |
 | `runtime/qauto/motor.py` | Arranca y para a quien conduce. Hoy, Claude Code |
+| `runtime/qauto/prueba.py` | El grabador: captura por paso, vídeo guiado de los hero y la regla de evidencias |
+| `runtime/qauto/consumo.py` | Tokens y coste por tarea. Tarifas en `PRECIOS`: si cambian, se cambian ahí con su fecha |
 | `runtime/qauto/panel.py` | Servidor local: solo lee el disco y habla con `motor` |
 | `runtime/qauto/web/` | Estilos y pantallas, sin dependencias |
 

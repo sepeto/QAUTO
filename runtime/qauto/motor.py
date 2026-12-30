@@ -25,7 +25,7 @@ from .estado import Estado, ahora
 RAIZ = Path(__file__).resolve().parent.parent.parent
 PERMITIDAS = ("Read", "Write", "Edit", "Glob", "Grep", "Agent", "Skill",
               *(f"{t}({c}:*)" for t in ("Bash", "PowerShell")
-                for c in ("python", "cd", "ls", "cat", "mkdir", "echo", "export", "curl")))
+                for c in ("python", "cd", "ls", "cat", "mkdir", "echo", "export", "curl", "head", "tail", "wc", "grep")))
 LIMITE_USD = (1.0, 200.0)
 _NO_HEREDAR = {"CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "CLAUDE_CODE_SSE_PORT", "CLAUDE_CODE_SESSION_ID", "QAUTO_SECRETO"}
 _PROCESOS: dict[int, subprocess.Popen] = {}
@@ -206,6 +206,11 @@ def _al_acabar(run: Path, d: dict) -> dict:
     d = _guardar(run, estado="terminado" if cerrado else "parado" if parado else "interrumpido", pid=None, fin=ahora(),
                  modelo=s.get("modelo") or d.get("modelo"), motivo=motivo,
                  coste_usd=coste if coste is not None else d.get("coste_previo") or None)
+    from . import consumo
+    try:
+        consumo.escribir(run)
+    except (OSError, ValueError, KeyError) as e:      # el detalle es un extra: no puede tumbar el cierre
+        print(f"consumo: no se pudo calcular ({e})")
     if cerrado:
         from . import informe
         informe.escribir(run)       # ya con el coste final

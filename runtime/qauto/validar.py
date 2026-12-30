@@ -60,7 +60,10 @@ def validar_run(run_dir) -> tuple[int, list[str]]:
         if nombre == "auditoria":
             problemas += _reglas_credibilidad(inst)
         if nombre == "resultados":
-            problemas += _reglas_procedencia(inst)
+            from .prueba import problemas_de_evidencia
+            jo = run_dir / "journeys.json"
+            jo = json.loads(jo.read_text(encoding="utf-8")).get("journeys", []) if jo.exists() else []
+            problemas += _reglas_procedencia(inst) + problemas_de_evidencia(run_dir, inst.get("resultados", []), jo)
     # relato.json (informe legible) valida si existe
     rl = run_dir / "relato.json"
     if rl.exists():

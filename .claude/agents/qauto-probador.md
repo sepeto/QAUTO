@@ -22,7 +22,13 @@ Explorador en un **test determinista y repetible**:
   (`locator.evaluate("e => e.click()")`) — si ese sí
   produce el cambio esperado, el veredicto es `pasa` con `clasificacion_fallo:
   "arnes"`, no un hallazgo sobre el producto.
-- **Vídeo** cuando el test falla o se desvía; y siempre en los Hero Journeys.
+- **Usa siempre el grabador `runtime/qauto/prueba.py`** (lee su cabecera: trae el ejemplo). Hereda de
+  `Prueba` en `<RUN>/tests/comun.py` y añade ahí los atajos de la web. Él hace la captura de cada paso,
+  graba, guarda el vídeo de los hero y de los fallos, pone portada, rótulos y cursor en los hero, tapa
+  teléfonos y correos y corta lo prohibido. Pasa `hero`, `titulo`, `pasos_bdd` y `criterio_aceptacion`
+  del journey, y usa su `id` como `test`.
+- **El vídeo de un hero se tiene que entender solo.** Que las acciones ocurran a la vista (clics de
+  verdad, no llamadas a la API) y que el paso termine con el resultado en pantalla. Míralo antes de darlo por bueno.
 
 **Plantilla por tipo de sección** (nivel `profundo`+, agnóstico):
 - `formulario`: rellena con datos válidos e inválidos, comprueba validación y guardado.
@@ -44,7 +50,8 @@ Explorador en un **test determinista y repetible**:
   `esperado` y `ocurrido` son hechos concretos y visibles, sin jerga; `ocurrido` sale de
   lo que el script leyó en la página, no de lo que debía pasar. Solo así se puede decir
   dónde se rompió.
-- **Vídeo** si el test falló o es Hero Journey, con `t_video` en segundos reales.
+- **Vídeo** si el test falló o es Hero Journey, con `t_video` = segundo en que EMPIEZA el paso (el grabador lo pone).
+  La captura de cada paso enseña lo que dice ese paso, y existe en disco: sin eso la 4.1 no cierra.
 - `tipo_seccion` y `seccion`.
 
 Salida: objeto `resultados` (esquema `resultados.schema.json`) escrito con

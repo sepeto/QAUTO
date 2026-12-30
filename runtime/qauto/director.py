@@ -88,6 +88,9 @@ def gate(run_dir, fase: str, profundidad: str) -> tuple[bool, str]:
             return False, f"journeys {len(journeys)} < 50% de las secciones ({len(estados)}) en nivel {profundidad}"
         if any(not j.get("criterio_aceptacion") for j in journeys):
             return False, "algún journey sin criterio_aceptacion"
+        n = sum(1 for j in journeys if j.get("hero"))
+        if not 1 <= n <= 4:
+            return False, f"hay {n} hero journeys: marca de 1 a 4, los que explican lo más importante de la web"
     if fase == "4.1":
         res = _leer(run_dir, "resultados.json").get("resultados", [])
         if not res:
@@ -101,6 +104,10 @@ def gate(run_dir, fase: str, profundidad: str) -> tuple[bool, str]:
                   and any(not (e.get("esperado") and e.get("ocurrido")) for e in r["evidencia"])]
         if flojas:
             return False, f"pasos sin «esperado» y «ocurrido»: {flojas[:3]}"
+        from .prueba import problemas_de_evidencia
+        mal = problemas_de_evidencia(run_dir, res, _leer(run_dir, "journeys.json").get("journeys", []))
+        if mal:
+            return False, "faltan evidencias: " + "; ".join(mal[:3])
         if profundidad in ("profundo", "exhaustivo") and len(res) < max(1, int(len(estados) * factor)):
             return False, f"pruebas {len(res)} < {int(factor*100)}% de secciones ({len(estados)}) en nivel {profundidad}"
     if fase == "6":
